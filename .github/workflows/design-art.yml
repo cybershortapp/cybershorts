@@ -1,0 +1,37 @@
+name: design-art
+# One-off: makes concept pictures for game mockups. Runs only on the design-art branch; no keys used.
+on:
+  push:
+    branches: [design-art]
+permissions:
+  contents: read
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Make pictures
+        run: |
+          mkdir out
+          STYLE="cinematic film still, photorealistic, moody teal and orange lighting, shallow depth of field, 35mm anamorphic, high detail, dramatic, no text, no logos, no watermark"
+          gen() { # name, seed, prompt
+            for i in 1 2 3 4; do
+              curl -sS -m 180 -G -o "out/$1.jpg" "https://image.pollinations.ai/prompt/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$3, $STYLE")" \
+                --data-urlencode "width=720" --data-urlencode "height=1280" --data-urlencode "seed=$2" --data-urlencode "nologo=true" --data-urlencode "model=flux" \
+                && [ "$(file -b --mime-type out/$1.jpg)" = "image/jpeg" ] && { echo "ok $1"; return 0; }
+              echo "retry $1 ($i)"; sleep 20
+            done
+            echo "::warning::failed $1"
+          }
+          gen handler 11 "portrait of a confident female cyber security analyst in her 30s wearing a headset in a dark security operations centre, blue monitor glow on her face, looking at camera"
+          gen scammer 22 "a hooded man in a dark cramped room lit by several computer monitors and a phone headset, rain on the window, neon city lights outside, face mostly in shadow"
+          gen victim 33 "an elderly woman sitting at a kitchen table at night holding a smartphone to her ear, worried expression, warm lamp light, rain outside the window"
+          gen boardroom 44 "a young finance employee alone in a glass office at night on a video call, large screen shows a businessman in a suit with a subtle digital glitch distortion across his face, city skyline behind"
+          gen airport 55 "a busy airport departure lounge at dusk, a traveller using a laptop in the foreground, behind him a man in a hoodie hunched over a small device with antennas, reflections on glass"
+          gen ransom 66 "a dark open-plan office at dawn where every computer screen glows deep red, a single IT worker silhouetted standing in the middle, dust in the air, ominous"
+          gen city 77 "aerial view of a city at night with glowing data lines connecting buildings, cyberpunk but realistic, fog, cinematic"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-art
+          path: out/
