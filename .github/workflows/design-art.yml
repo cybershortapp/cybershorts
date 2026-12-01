@@ -4,7 +4,7 @@ on:
   push:
     branches: [design-art]
 permissions:
-  contents: read
+  contents: write
 jobs:
   art:
     runs-on: ubuntu-latest
@@ -31,7 +31,11 @@ jobs:
           gen ransom 66 "a dark open-plan office at dawn where every computer screen glows deep red, a single IT worker silhouetted standing in the middle, dust in the air, ominous"
           gen city 77 "aerial view of a city at night with glowing data lines connecting buildings, cyberpunk but realistic, fog, cinematic"
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: design-art
-          path: out/
+      - name: Save to a branch
+        run: |
+          cd out
+          git init -q -b design-art-out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "concept pictures"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" design-art-out
