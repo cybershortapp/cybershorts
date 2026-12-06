@@ -391,58 +391,192 @@ DECK_PROMPT = """Write a trending deck: 6 swipeable slides that explain a cyber 
 right now, for ordinary readers. Use ONLY the facts in the stories and profile below (plus safety advice that is
 always true). Never invent numbers, victims, dates or quotes. British English. No em dashes.
 Slides in this order:
-1 cover: a punchy title (the group or topic name) and one line on why everyone is talking about it
-2 who or what it is
-3 how they get in or how it works
-4 what happened recently (from the stories, name the victims the stories name)
-5 how to stay safe (3 short points)
-6 your takeaway (one strong line people remember)
+{plan}
 Each slide also has:
+- "scene": what a picture for this slide shows, in max 20 words: objects, people and places only, never words,
+  letters, logos, brands or real people.
 - "when": a short time label for a timeline, like a year the stories give, "This week", "Today" or "Now".
   Empty if the stories give no time. Never guess a year.
 - "say": two comic speech bubbles telling that slide's part as a tiny scene, max 70 chars each. Bubble 1 is the
   attacker, a victim or the situation talking; bubble 2 is an ordinary person reacting or learning. Plain and fun.
 JSON: {"slides":[{"kicker":"max 24 chars, capitals","title":"max 60 chars","text":"max 170 chars or empty",
-"points":["max 80 chars each, 0 to 4 of them"],"when":"max 12 chars or empty","say":["bubble 1","bubble 2"]}]}"""
+"points":["max 80 chars each, 0 to 4 of them"],"when":"max 12 chars or empty","say":["bubble 1","bubble 2"],
+"scene":"max 20 words"}]}"""
+
+# the six slides for each kind of trending topic
+PLANS = {
+    "group": [("cover", "a punchy title (the group's name) and one line on why everyone is talking about it"),
+              ("who", "who they are"), ("how", "how they get in"),
+              ("recent", "what happened recently (from the stories, name the victims the stories name)"),
+              ("safe", "how to stay safe (3 short points)"), ("takeaway", "your takeaway (one strong line people remember)")],
+    "product": [("cover", "a punchy title (the product's name) and one line on why everyone is talking about it"),
+                ("what", "what the problem is, in plain words"), ("how", "how attackers use it"),
+                ("recent", "what happened recently (from the stories)"),
+                ("safe", "what to do now (3 short steps, e.g. update and restart)"), ("takeaway", "your takeaway")],
+    "scam": [("cover", "a punchy title naming the scam and one line on why it is everywhere right now"),
+             ("what", "what the scam looks like when it reaches you"), ("how", "the trick: how it fools people"),
+             ("recent", "where it is happening now (from the stories)"),
+             ("safe", "how to spot it and what to do (3 short points)"), ("takeaway", "your takeaway")],
+    "breach": [("cover", "a punchy title about the breach and one line on who it affects"),
+               ("what", "what happened"), ("taken", "what was taken or exposed (only what the stories say)"),
+               ("recent", "the latest from the stories"),
+               ("safe", "what to do now if you might be affected (3 or 4 short steps)"), ("takeaway", "your takeaway")],
+    "ai": [("cover", "a punchy title about this AI trick and one line on why it matters now"),
+           ("what", "what is new"), ("how", "how the trick works"), ("recent", "recent cases (from the stories)"),
+           ("safe", "how to protect yourself (3 short points, e.g. a family safe word)"), ("takeaway", "your takeaway")],
+    "sector": [("cover", "a punchy title naming the sector and one line on why it keeps being hit"),
+               ("what", "why attackers target it"), ("recent", "the recent attacks (from the stories, name the victims they name)"),
+               ("how", "how they get in"), ("safe", "what it means for you and how to stay safe (3 short points)"),
+               ("takeaway", "your takeaway")],
+    "law": [("cover", "a punchy title about the new rules and one line on why they matter"),
+            ("what", "what the rule says, in plain words"), ("who", "who it affects"), ("how", "what changes and when"),
+            ("safe", "what it means for you (3 short points)"), ("takeaway", "your takeaway")],
+    "week": [("cover", "a punchy title for this week in cyber and one line on the big theme"),
+             ("story1", "the biggest story of the week"), ("story2", "the second story"), ("story3", "the third story"),
+             ("safe", "this week's 3 safety actions"), ("takeaway", "your takeaway for the week")],
+}
+
 
 # the look of each new deck: hacker groups take turns between these, products between those
-GROUP_LOOKS = ["wanted", "case", "comic", "timeline"]
-PRODUCT_LOOKS = ["timeline", "case", "comic"]
+ART_LOOKS = ["cubist", "popart", "woodblock", "blueprint", "bauhaus", "pixel"]
+GROUP_LOOKS = ["wanted", "cubist", "case", "popart", "comic", "woodblock", "timeline", "blueprint", "bauhaus", "pixel"]
+PRODUCT_LOOKS = ["blueprint", "timeline", "popart", "case", "bauhaus", "comic", "pixel", "cubist", "woodblock"]
+ART_PROMPT = {
+    "cubist": "Cubist painting in the style of early 20th century analytical cubism, fragmented geometric planes, "
+              "ochre, blue and grey palette, oil on canvas texture: {scene}",
+    "popart": "Pop art comic illustration, bold black outlines, halftone dots, bright primary colours: {scene}",
+    "woodblock": "Japanese ukiyo-e woodblock print, flat colours, stylised waves and clouds: {scene}",
+    "blueprint": "Technical blueprint drawing, fine white line art on deep blue paper with a grid, engineering style: {scene}",
+    "bauhaus": "Bauhaus poster, simple geometric shapes, circles and rectangles in red, yellow, black and cream, flat: {scene}",
+    "pixel": "Retro 8-bit pixel art, limited palette, crisp pixels: {scene}",
+}
+ART_NO_TEXT = ", no text, no letters, no words, no logos, no watermark"
+
+SCAM_TYPES = {
+    "QR code scams": r"\bqr[- ]codes?\b|quishing",
+    "parcel delivery texts": r"\b(parcel|delivery|courier)\b.{0,40}\b(text|sms|scam|smish)",
+    "toll and parking fine texts": r"\b(toll|parking (fine|charge|ticket)|penalty charge)\b",
+    "fake job offers": r"\b(job|task|recruitment) (scam|offer)s?\b|fake (jobs?|recruiters?)",
+    "romance scams": r"romance scams?|pig[- ]butchering|dating scams?",
+    "investment and crypto scams": r"investment (scam|fraud)s?|crypto(currency)? (scam|fraud)s?",
+    "bank and police impersonation": r"\bimpersonat\w* (bank|police|hmrc|irs|officials?)|safe account|vishing",
+    "tech support scams": r"tech(nical)? support scams?|remote access scams?",
+    "WhatsApp account hijacks": r"whatsapp.{0,40}(hijack|takeover|scam|code)|hi mum",
+    "sextortion": r"sextortion",
+    "fake shops": r"fake (online )?(shops?|stores?|websites?)\b.{0,40}\b(black friday|christmas|sale|deals?)",
+}
+AI_RX = r"deepfake|voice[- ]clon|cloned voice|ai[- ]generated|generative ai|\bai (scam|voice|video|agent)s?\b|synthetic (voice|video|media)"
+SECTORS = {
+    "hospitals and health": r"\b(hospital|nhs|health ?care|clinic|patients?|pharmac)",
+    "schools and universities": r"\b(school|universit|college|pupils?|students?)\b",
+    "shops and retailers": r"\b(retailer|supermarket|shop(s|ping)?|store chain)\b",
+    "councils and government": r"\b(council|government|ministry|agency|municipal)\b",
+    "banks and finance": r"\b(bank|lender|insurer|financial|fintech)\b",
+    "airports and transport": r"\b(airport|airline|rail|transport|port|shipping)\b",
+    "factories and manufacturing": r"\b(manufactur|factory|plant|car maker|automaker)\b",
+    "phone and internet providers": r"\b(telecom|mobile operator|broadband|isp|carrier)\b",
+}
+LAW_RX = r"\b(law|bill|act|regulation|regulator|legislation|directive|ban(s|ned)?|mandatory|rules?)\b"
+
+
+def _people(value):
+    """'2.4 million' / '300,000' / '1.2bn' -> a number of people, or 0."""
+    m = re.match(r"\s*(?:over |more than |almost |nearly |about |around |up to )?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(million|billion|thousand|mn|m|bn|b|k)?\b",
+                 str(value or "").lower())
+    if not m or re.search(r"[£$€₹]", str(value)):
+        return 0
+    n = float(m.group(1).replace(",", ""))
+    return int(n * {"million": 1e6, "mn": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9, "thousand": 1e3, "k": 1e3}.get(m.group(2) or "", 1))
+
+
+def pick_topic(rows, recent_topics, now, known_products):
+    """The strongest trending topic in these stories: (key, kind, name, stories) or None.
+    Hacker group, big breach, scam wave, AI trick, product, sector, new rules; on Fridays the week in cyber."""
+    from zoneinfo import ZoneInfo
+    text = lambda r: f"{r.get('headline') or ''} {(r.get('technical') or '')[:600]}"
+    fresh = lambda key: key not in recent_topics
+    week = now.strftime("%G-W%V")
+    by_group, by_product, by_victim, by_scam, by_sector = {}, {}, {}, {}, {}
+    ai, law = [], []
+    for r in rows:
+        t = text(r)
+        if r.get("actor_group"):
+            by_group.setdefault(r["actor_group"], []).append(r)
+        for p in set(r.get("products") or []) & known_products:
+            by_product.setdefault(p, []).append(r)
+        victim = ((r.get("incident") or {}).get("victim") or "").strip()
+        if victim and r.get("category") in ("Breaches", "Ransomware"):
+            by_victim.setdefault(victim.lower(), []).append(r)
+        if r.get("category") == "Scams" or re.search(r"\bscam", t, re.I):
+            for name, rx in SCAM_TYPES.items():
+                if re.search(rx, t, re.I):
+                    by_scam.setdefault(name, []).append(r)
+        if re.search(AI_RX, t, re.I):
+            ai.append(r)
+        if r.get("category") in ("Breaches", "Ransomware"):
+            for name, rx in SECTORS.items():
+                if re.search(rx, r.get("headline") or "", re.I):
+                    by_sector.setdefault(name, []).append(r)
+        if r.get("category") == "Policy" and re.search(LAW_RX, r.get("headline") or "", re.I):
+            law.append(r)
+    most = lambda d: sorted(d.items(), key=lambda x: -len(x[1]))
+    for gid, items in most(by_group):
+        if len(items) >= 2 and fresh(gid):
+            return gid, "group", gid, items
+    for v, items in most(by_victim):
+        big = max((_people(i.get("value")) for r in items for i in ((r.get("incident") or {}).get("explainer") or {}).get("impact") or []
+                   if re.search(r"people|customers|users|patients|accounts|members|individuals|records", str(i.get("label")), re.I)), default=0)
+        if (len(items) >= 2 or big >= 1_000_000) and fresh(f"breach:{v}"):
+            return f"breach:{v}", "breach", items[0]["incident"]["victim"], items
+    for name, items in most(by_scam):
+        if len(items) >= 3 and fresh(f"scam:{name}"):
+            return f"scam:{name}", "scam", name, items
+    if len(ai) >= 2 and fresh(f"ai:{week}"):
+        return f"ai:{week}", "ai", "AI scams and deepfakes", ai
+    for p, items in most(by_product):
+        if len(items) >= 3 and fresh(p):
+            return p, "product", p, items
+    for name, items in most(by_sector):
+        if len(items) >= 3 and fresh(f"sector:{name}:{week}"):
+            return f"sector:{name}:{week}", "sector", name, items
+    if len(law) >= 2 and fresh(f"law:{week}"):
+        return f"law:{week}", "law", "the new cyber rules", law
+    return None
+
+
+def week_topic(db, now, recent_topics):
+    """Fridays (UK time), when nothing else trends: the week's five biggest stories."""
+    from zoneinfo import ZoneInfo
+    key = f"week:{now.strftime('%G-W%V')}"
+    if now.astimezone(ZoneInfo("Europe/London")).weekday() != 4 or key in recent_topics:
+        return None
+    rows = (db.table("stories").select("id,headline,technical,actor_group,products,image_url,country,source,category,severity,incident")
+            .gte("created_at", (now - timedelta(days=7)).isoformat()).order("created_at", desc=True).limit(300).execute().data)
+    rank = {"Critical": 0, "High": 1, "Medium": 2, "Info": 3}
+    rows = sorted([r for r in rows if not (r.get("source") or "").startswith("CyberSid") and r.get("category") not in ("Tips", "History")],
+                  key=lambda r: rank.get(r.get("severity"), 4))[:5]
+    return (key, "week", "the week in cyber", rows) if len(rows) >= 3 else None
 
 
 def make_trending(db, ai, budget, deadline):
-    """At most one new deck a day, about a group or product in several stories. Returns (note, ai_calls)."""
+    """At most one new deck a day, about the strongest trending topic (see pick_topic). Returns (note, ai_calls)."""
     now = datetime.now(timezone.utc)
     if budget < 1 or datetime.now(timezone.utc) > deadline:
         return "skipped (no AI left)", 0
     if db.table("decks").select("id").gte("created_at", (now - timedelta(hours=20)).isoformat()).execute().data:
         return "none due (one a day)", 0
     recent_topics = {d["topic"] for d in db.table("decks").select("topic").gte("created_at", (now - timedelta(days=7)).isoformat()).execute().data}
-    rows = (db.table("stories").select("id,headline,technical,actor_group,products,image_url,country,source,category")
+    rows = (db.table("stories").select("id,headline,technical,actor_group,products,image_url,country,source,category,incident")
             .gte("created_at", (now - timedelta(hours=48)).isoformat()).order("created_at", desc=True).limit(150).execute().data)
     rows = [r for r in rows if not (r.get("source") or "").startswith("CyberSid")]
     from tags import PRODUCTS
     known = {p["name"] for p in PRODUCTS}   # only real products from our list, never vendors or loose AI words
-    by_group, by_product = {}, {}
-    for r in rows:
-        if r.get("actor_group"):
-            by_group.setdefault(r["actor_group"], []).append(r)
-        for p in set(r.get("products") or []) & known:
-            by_product.setdefault(p, []).append(r)
-    topic, kind, picked = None, None, []
-    for gid, items in sorted(by_group.items(), key=lambda x: -len(x[1])):
-        if len(items) >= 2 and gid not in recent_topics:
-            topic, kind, picked = gid, "group", items
-            break
-    if not topic:
-        for p, items in sorted(by_product.items(), key=lambda x: -len(x[1])):
-            if len(items) >= 3 and p not in recent_topics:
-                topic, kind, picked = p, "product", items
-                break
-    if not topic:
+    found = pick_topic(rows, recent_topics, now, known) or week_topic(db, now, recent_topics)
+    if not found:
         return "none due (nothing trending)", 0
+    topic, kind, name, picked = found
     picked = picked[:6]
-    name, profile = topic, ""
+    profile = ""
     if kind == "group":
         g = db.table("threat_groups").select("name,aliases,summary,methods,campaigns").eq("id", topic).limit(1).execute().data
         if g:
@@ -452,7 +586,8 @@ def make_trending(db, ai, budget, deadline):
                        f"{(g.get('summary') or '')[:700]}\nKnown methods: {', '.join((g.get('methods') or [])[:8])}")
     listing = "\n".join(f"- {r['headline']}: {r['technical'][:500]}" for r in picked)
     try:
-        raw = ai.json(DECK_PROMPT, f"Topic: {name}{profile}\n\nStories:\n{listing}", 2200)
+        plan = "\n".join(f"{i + 1} {what}" for i, (_, what) in enumerate(PLANS[kind]))
+        raw = ai.json(DECK_PROMPT.replace("{plan}", plan), f"Topic: {name}{profile}\n\nStories:\n{listing}", 2400)
     except Exception as ex:
         return f"problem: {str(ex)[:80]}", 1
     raw = _as_dict(raw, "slides")
@@ -464,7 +599,8 @@ def make_trending(db, ai, budget, deadline):
         say = [_short(x, 80) for x in (s.get("say") or []) if isinstance(x, str) and x.strip()][:2]
         slides.append({"kicker": _short(s.get("kicker"), 28).upper(), "title": title, "text": _short(s.get("text"), 190),
                        "points": [_short(p, 90) for p in (s.get("points") or [])[:4] if p],
-                       "when": _short(s.get("when"), 14).upper(), "say": say if len(say) == 2 else []})
+                       "when": _short(s.get("when"), 14).upper(), "say": say if len(say) == 2 else [],
+                       "scene": _short(s.get("scene"), 160)})
     if len(slides) < 5:
         return "skipped (AI reply unusable)", 1
     pics = [r["image_url"] for r in picked if r.get("image_url")]
@@ -475,6 +611,16 @@ def make_trending(db, ai, budget, deadline):
     look = looks[now.date().toordinal() % len(looks)]
     if look == "comic" and sum(1 for s in slides if s["say"]) < len(slides) - 1:
         look = "case"   # a comic needs its speech bubbles
+    if look in ART_LOOKS:
+        # the art styles get their own pictures, painted in that style (about 4 a day, within the free limit)
+        painted = paint_slides(db, slides, look, deadline, topic)
+        if len(painted) >= 2:
+            for i, s in enumerate(slides):
+                s["image"] = painted[i % len(painted)]
+        else:
+            look = "timeline" if kind != "group" else "case"   # no pictures: a look that works with the story pictures
+    for s in slides:
+        s.pop("scene", None)
     slides[0]["style"] = look
     # the deck goes to the readers whose news it is: if most of its stories are from one country
     # (India or the UK), only that country sees it. Before, one worldwide story among five Indian
@@ -491,8 +637,31 @@ def make_trending(db, ai, budget, deadline):
         "expires_at": (now + timedelta(days=3)).isoformat(),
     }
     db.table("decks").upsert(deck).execute()
-    print(f"[deck] {name}: {len(slides)} slides from {len(picked)} stories, look: {look}")
-    return f"new deck: {name}", 1
+    print(f"[deck] {name} ({kind}): {len(slides)} slides from {len(picked)} stories, look: {look}")
+    return f"new deck: {name} ({kind}, {look})", 1
+
+
+def paint_slides(db, slides, look, deadline, topic):
+    """Up to 4 pictures in the deck's art style, from the slides' scenes. Returns their public links."""
+    from covers import CoverMaker
+    maker = CoverMaker(db)
+    maker.deadline = deadline.timestamp()
+    key = hashlib.sha1(topic.encode()).hexdigest()[:10]
+    out = []
+    for i, s in enumerate(slides[:4]):
+        scene = s.get("scene") or s.get("title") or ""
+        if not scene or datetime.now(timezone.utc) > deadline:
+            break
+        try:
+            url = maker.make(f"deck-{key}-{i}", ART_PROMPT[look].format(scene=scene) + ART_NO_TEXT)
+        except Exception as ex:
+            print(f"[deck] picture {i + 1}: {str(ex)[:80]}")
+            url = None
+        if url:
+            out.append(url)
+    if maker.errors:
+        print(f"[deck] picture notes: {'; '.join(maker.errors[:3])}")
+    return out
 
 
 if __name__ == "__main__":
