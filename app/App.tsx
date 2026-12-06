@@ -46,7 +46,7 @@ import { ErrorBoundary } from './src/components/ErrorBoundary';
 import { GameCard } from './src/components/Games';
 import { Header } from './src/components/Header';
 import { PlayHub } from './src/components/PlayHub';
-import { collectGroup } from './src/lib/newsGames';
+import { collectGroup, loadNewsGames } from './src/lib/newsGames';
 import { handleBack } from './src/lib/back';
 import { Preferences } from './src/components/Preferences';
 import { Welcome, welcomeDone } from './src/components/Welcome';
@@ -416,7 +416,16 @@ function Main() {
     if (loading || (filter !== 'All' && filter !== 'For you')) return;
     const countries = regionCountries(region);
     fetchDeck(countries).then(setDeck);
-    fetchGamePool(countries).then(setPool);
+    // the server's story games, mixed with today's news games (Cyberdle, Chain Breaker, Bigger or Smaller,
+    // Most Wanted): a news game first, then a story game, and so on
+    Promise.all([fetchGamePool(countries), loadNewsGames(countries).then((n) => n.games).catch(() => [] as PoolGame[])]).then(([story, news]) => {
+      const mixed: PoolGame[] = [];
+      for (let i = 0; i < Math.max(story.length, news.length); i++) {
+        if (news[i]) mixed.push(news[i]);
+        if (story[i]) mixed.push(story[i]);
+      }
+      setPool(mixed);
+    });
     fetchDailyCards(countries, storyFields()).then((d) => {
       const [tip, history] = cleanStories([d.tip, d.history].filter(Boolean) as Story[]).reduce<(Story | null)[]>(
         (acc, s) => (s.source === 'CyberSid Tips' ? [s, acc[1]] : [acc[0], s]), [null, null]);

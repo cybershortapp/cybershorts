@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
-import type { PoolGame } from './extras';
+import { gameSeen, type PoolGame } from './extras';
 import { regionCountries } from './region';
 import { supabase } from './supabase';
 import type { ChainStep, Incident } from './types';
@@ -183,31 +183,33 @@ export type NewsGames = { games: PoolGame[]; groupNames: Record<string, string>;
 
 let cache: { day: string; value: Promise<NewsGames> } | null = null;
 
-export function loadNewsGames(): Promise<NewsGames> {
-  const day = dayKey();
+/** Today's news games for these countries (the feed passes its region; the Play section uses the default). */
+export function loadNewsGames(countries: string[] = regionCountries()): Promise<NewsGames> {
+  const day = `${dayKey()}|${countries.join(',')}`;
   if (cache && cache.day === day) return cache.value;
-  const value = build().catch(() => ({ games: [cyberdleFor([])], groupNames: {}, groupTotal: 0 }));
+  const value = build(countries).catch(() => ({ games: [cyberdleFor([])], groupNames: {}, groupTotal: 0 }));
   cache = { day, value };
   // a failed load (offline) is tried again next time the Play section opens
   value.then((v) => { if (v.games.length <= 1) cache = null; });
   return value;
 }
 
-async function build(): Promise<NewsGames> {
+async function build(countries: string[]): Promise<NewsGames> {
   const since = new Date(Date.now() - 45 * 24 * 3600 * 1000).toISOString();
   const { data, error } = await supabase
     .from('stories')
     .select('id,headline,technical,incident,attack_chain,actor_group,created_at,source')
     .gte('created_at', since)
-    .in('country', regionCountries())
+    .in('country', countries)
     .order('created_at', { ascending: false })
     .limit(200);
   if (error || !Array.isArray(data)) throw new Error('no stories');
   const stories = (data as (NewsStory & { source: string })[]).filter((s) => s && s.id && s.headline && !(s.source ?? '').startsWith('CyberSid'));
   const games: PoolGame[] = [cyberdleFor(stories.slice(0, 80).map((s) => ({ headline: s.headline, text: s.technical ?? '' })))];
 
-  // Chain Breaker: the newest story whose chain has a plain title and a "how to stop it" for every step
+  // Chain Breaker: the newest story (not played already) whose chain has a plain title and a "how to stop it" for every step
   const chainStory = stories.find((s) => {
+    if (gameSeen(`chain-${s.id}`)) return false;
     const steps = s.incident?.explainer?.steps ?? [];
     const chain = s.attack_chain ?? [];
     return chain.length >= 3 && chain.length <= 6 && steps.length === chain.length && steps.every((x) => x?.title && x?.stop);
