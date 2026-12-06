@@ -2,7 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { supabase } from './supabase';
 
-export const GAME_STYLES = ['scam_or_legit', 'patch_or_panic', 'red_flags', 'real_link', 'order_steps', 'crack_meter', 'hot_seat', 'approve', 'home', 'overshare'] as const;
+export const GAME_STYLES = ['scam_or_legit', 'patch_or_panic', 'red_flags', 'real_link', 'order_steps', 'crack_meter', 'hot_seat', 'approve', 'home', 'overshare',
+  // release 1.0.7: news games built on the phone (lib/newsGames.ts); the server never sends these
+  'cyberdle', 'chain_breaker', 'bigger_smaller', 'most_wanted'] as const;
 export type GameStyle = (typeof GAME_STYLES)[number];
 // a style this app version can't draw yet (sent by a newer server) is simply left out
 const knownStyle = (s: unknown) => (GAME_STYLES as readonly unknown[]).includes(s);

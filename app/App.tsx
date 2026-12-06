@@ -46,6 +46,7 @@ import { ErrorBoundary } from './src/components/ErrorBoundary';
 import { GameCard } from './src/components/Games';
 import { Header } from './src/components/Header';
 import { PlayHub } from './src/components/PlayHub';
+import { collectGroup } from './src/lib/newsGames';
 import { handleBack } from './src/lib/back';
 import { Preferences } from './src/components/Preferences';
 import { Welcome, welcomeDone } from './src/components/Welcome';
@@ -488,6 +489,8 @@ function Main() {
     markCardRead();
     if (it.kind === 'game') markGameSeen(it.game.id);
     if (it.kind === 'deck') markDeckSeen(it.deck.id);
+    // reading a story that names a hacker group collects its Most Wanted card
+    if (it.kind === 'story' && it.story.actor_group) collectGroup(it.story.actor_group);
     if (it.kind === 'story' && (it.story.source === 'CyberSid Tips' || it.story.source === 'CyberSid History')) markPinnedSeen(it.story.id);
   }, [index, feed]);
 

@@ -78,6 +78,10 @@ export const BADGES: Record<string, { name: string; icon: string }> = {
   real_link: { name: 'Link Checker', icon: '🔗' },
   order_steps: { name: 'Breach-Proof', icon: '🧱' },
   crack_meter: { name: 'Uncrackable', icon: '🔐' },
+  cyberdle: { name: 'Word Wizard', icon: '🔤' },
+  chain_breaker: { name: 'Chain Snapper', icon: '⛓️' },
+  bigger_smaller: { name: 'Breach Sizer', icon: '📊' },
+  most_wanted: { name: 'Bounty Hunter', icon: '🎯' },
   streak7: { name: 'Week Streak', icon: '🔥' },
 };
 
