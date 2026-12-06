@@ -47,6 +47,11 @@ COMMON = """Rules:
 - No real phone numbers. Fake web addresses must look plausible but must not be the brand's real site
   (use typos, extra words or odd endings like .help .info .co, e.g. paypa1-secure.help).
 - Any people need made-up, unusual names, never real people, and never Dave, David, John, Sarah or Mike.
+- Players may not have read the story (games come up between other cards). Every question, message and answer
+  must make sense on its own from the game plus common sense. Never ask what the story said, who did it or what
+  happened in it.
+- Also put "setup" in the JSON: what happened in the news in 1 or 2 plain sentences (max 170 chars), so a player
+  who never read the story understands the game.
 - No em dashes. Reply with JSON only."""
 
 PROMPTS = {
@@ -352,7 +357,11 @@ def make_games(db, ai, budget, deadline):
                 print(f"[warn] game for {st['id'][:10]}: {str(ex)[:80]}")
                 continue
             try:
-                data = _check(style, _as_dict(raw, LIST_KEY[style]), st)
+                answer = _as_dict(raw, LIST_KEY[style])
+                data = _check(style, answer, st)
+                # what happened, shown above the game so it makes sense to someone who skipped the story
+                if data and isinstance(answer.get("setup"), str) and len(answer["setup"].strip()) >= 20:
+                    data["setup"] = _short(answer["setup"].strip(), 180)
             except Exception as ex:
                 print(f"[warn] game answer for {st['id'][:10]} unusable: {str(ex)[:60]}")
                 data = None
