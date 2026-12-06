@@ -260,4 +260,5 @@ export const FS = {
   typewriter: 'SpecialElite_400Regular',
   comic: 'Bangers_400Regular',
   comicBody: 'ComicNeue_700Bold',
+  pixel: 'PressStart2P_400Regular', // the 8-bit deck look
 };
