@@ -9,20 +9,28 @@ import { F, FS } from '../theme';
 import { Fit } from './Fit';
 
 /** The extra trending deck looks. The server picks one per deck; older decks keep the classic look. */
-export type DeckLook = 'wanted' | 'case' | 'timeline' | 'comic';
-export const DECK_LOOKS: DeckLook[] = ['wanted', 'case', 'timeline', 'comic'];
+export type DeckLook = 'wanted' | 'case' | 'timeline' | 'comic' | ArtLook;
+// release 1.0.7: art styles, with pictures the server paints in each style
+type ArtLook = 'cubist' | 'popart' | 'woodblock' | 'blueprint' | 'bauhaus' | 'pixel';
+export const DECK_LOOKS: DeckLook[] = ['wanted', 'case', 'timeline', 'comic', 'cubist', 'popart', 'woodblock', 'blueprint', 'bauhaus', 'pixel'];
 export const lookOf = (deck: Deck): DeckLook | null => {
   const st = deck.slides[0]?.style as DeckLook | undefined;
   return st && DECK_LOOKS.includes(st) ? st : null;
 };
 
-type SlideProps = { s: DeckSlide; k: number; n: number; deck: Deck; width: number };
+type SlideProps = { s: DeckSlide; k: number; n: number; deck: Deck; width: number; look?: DeckLook };
 
 const CHROME: Record<DeckLook, { bg: string[]; on: string; off: string; btn: string; btnText: string; font: string; size: number }> = {
   wanted: { bg: ['#3A2716', '#2B1D12'], on: '#E9D6AE', off: 'rgba(233,214,174,0.3)', btn: '#E9D6AE', btnText: '#2B1D12', font: FS.wanted, size: 16 },
   case: { bg: ['#3B2F25', '#1E1712'], on: '#C9A86A', off: 'rgba(201,168,106,0.3)', btn: '#C9A86A', btnText: '#1E1712', font: FS.typewriter, size: 16 },
   timeline: { bg: ['#0B1230', '#050816'], on: '#7DD3FC', off: 'rgba(125,211,252,0.25)', btn: '#FFFFFF', btnText: '#0B1230', font: F.head, size: 15 },
   comic: { bg: ['#FFE45C', '#FFD43B'], on: '#111111', off: 'rgba(17,17,17,0.25)', btn: '#111111', btnText: '#FFE45C', font: FS.comic, size: 19 },
+  cubist: { bg: ['#EADDC3', '#D9C29A'], on: '#2A2520', off: 'rgba(42,37,32,0.25)', btn: '#2A2520', btnText: '#EADDC3', font: FS.display, size: 15 },
+  popart: { bg: ['#FFDE2E', '#FFC928'], on: '#111111', off: 'rgba(17,17,17,0.25)', btn: '#E0201B', btnText: '#FFFFFF', font: FS.comic, size: 19 },
+  woodblock: { bg: ['#F1E6CC', '#E6D6B0'], on: '#1D2A44', off: 'rgba(29,42,68,0.25)', btn: '#1D2A44', btnText: '#F1E6CC', font: FS.ink, size: 17 },
+  blueprint: { bg: ['#0D4FA8', '#0A3F87'], on: '#EAF3FF', off: 'rgba(234,243,255,0.3)', btn: '#EAF3FF', btnText: '#0D4FA8', font: FS.monoBold, size: 14 },
+  bauhaus: { bg: ['#F4ECDC', '#EFE4CF'], on: '#151515', off: 'rgba(21,21,21,0.2)', btn: '#D7261E', btnText: '#FFFFFF', font: F.brand, size: 15 },
+  pixel: { bg: ['#1B1330', '#120C22'], on: '#FFCF3F', off: 'rgba(255,207,63,0.3)', btn: '#FFCF3F', btnText: '#1B1330', font: FS.pixel, size: 11 },
 };
 
 /** Plays an entrance each time a new slide shows (it is keyed by the slide number). */
@@ -52,13 +60,14 @@ export function LookDeck({ deck, look, width, height, onDone }: { deck: Deck; lo
   );
   const c = CHROME[look];
   const last = i === n - 1;
-  const Slide = { wanted: Wanted, case: CaseFile, timeline: Timeline, comic: Comic }[look];
+  const Slide = ART[look as ArtLook] ? ArtSlide : { wanted: Wanted, case: CaseFile, timeline: Timeline, comic: Comic }[look as 'wanted'];
   const label = last ? 'Back to the news' : i === 0 ? (look === 'comic' ? 'READ THE COMIC!' : 'Swipe or tap to start') : look === 'comic' ? 'NEXT PAGE!' : 'Next';
 
   return (
     <View style={{ width, height, borderRadius: 24, overflow: 'hidden' }} {...pan.panHandlers}>
       <LinearGradient colors={c.bg as [string, string]} style={StyleSheet.absoluteFill} />
-      {look === 'comic' && <Dots width={width} height={height} />}
+      {(look === 'comic' || look === 'popart') && <Dots width={width} height={height} colour={look === 'popart' ? 'rgba(17,17,17,0.12)' : undefined} />}
+      {look === 'blueprint' && <Grid width={width} height={height} />}
       <View style={styles.bars} pointerEvents="none">
         {deck.slides.map((_, k) => (
           <View key={k} style={[styles.bar, { backgroundColor: k <= i ? c.on : c.off }]} />
@@ -66,7 +75,7 @@ export function LookDeck({ deck, look, width, height, onDone }: { deck: Deck; lo
       </View>
       <View style={{ position: 'absolute', left: 14, right: 14, top: 64, bottom: 90 }}>
         <Fit min={0.75}>
-          <Slide key={look === 'timeline' ? 'tl' : i} s={deck.slides[i]} k={i} n={n} deck={deck} width={width - 28} />
+          <Slide key={look === 'timeline' ? 'tl' : i} s={deck.slides[i]} k={i} n={n} deck={deck} width={width - 28} look={look} />
         </Fit>
       </View>
       <View style={styles.buttons}>
@@ -81,9 +90,9 @@ export function LookDeck({ deck, look, width, height, onDone }: { deck: Deck; lo
   );
 }
 
-function Dots({ width, height }: { width: number; height: number }) {
+function Dots({ width, height, colour = '#E8B400' }: { width: number; height: number; colour?: string }) {
   const dots: ReactNode[] = [];
-  for (let y = 6; y < height; y += 14) for (let x = (y / 14) % 2 ? 6 : 13; x < width; x += 14) dots.push(<Circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} fill="#E8B400" />);
+  for (let y = 6; y < height; y += 14) for (let x = (y / 14) % 2 ? 6 : 13; x < width; x += 14) dots.push(<Circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} fill={colour} />);
   return (
     <Svg width={width} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
       {dots}
@@ -315,6 +324,71 @@ function Reader({ happy }: { happy: boolean }) {
       <Circle cx={48} cy={60} r={5} fill="#111" />
       <Circle cx={72} cy={60} r={5} fill="#111" />
       <Path d={happy ? 'M44 74 Q60 90 76 74' : 'M48 82 Q60 70 72 82'} fill="none" stroke="#111" strokeWidth={4} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------
+// Art looks (release 1.0.7): the painting on top, then the slide in the style's own lettering
+// ------------------------------------------------------------------------------------------------
+type ArtStyle = { ink: string; accent: string; title: string; titleSize: number; titleLine: number; body: string; bodySize: number; upper?: boolean };
+const ART: Record<ArtLook, ArtStyle> = {
+  cubist: { ink: '#2A2520', accent: '#9A5A1C', title: FS.display, titleSize: 27, titleLine: 31, body: FS.serif, bodySize: 14 },
+  popart: { ink: '#111111', accent: '#E0201B', title: FS.comic, titleSize: 32, titleLine: 34, body: F.label, bodySize: 14.5 },
+  woodblock: { ink: '#1D2A44', accent: '#B6352A', title: FS.ink, titleSize: 28, titleLine: 32, body: FS.serif, bodySize: 14 },
+  blueprint: { ink: '#EAF3FF', accent: '#9FD0FF', title: FS.monoBold, titleSize: 21, titleLine: 27, body: FS.mono, bodySize: 13 },
+  bauhaus: { ink: '#151515', accent: '#D7261E', title: F.head, titleSize: 27, titleLine: 29, body: F.label, bodySize: 14.5, upper: true },
+  pixel: { ink: '#FFF3C4', accent: '#FF7AB6', title: FS.pixel, titleSize: 14, titleLine: 22, body: FS.pixel, bodySize: 9.5 },
+};
+
+function ArtSlide({ s, k, look, width }: SlideProps) {
+  const a = useEntrance(380);
+  const L = look as ArtLook;
+  const st = ART[L];
+  const pic = Math.min(width, 340);
+  return (
+    <Animated.View style={{ opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }], gap: 8 }}>
+      {!!s.image && (
+        <View style={[
+          { width: pic, height: k === 0 ? pic * 0.86 : pic * 0.56, alignSelf: 'center', overflow: 'hidden' },
+          L === 'popart' && { borderWidth: 4, borderColor: '#111111', borderRadius: 4 },
+          L === 'woodblock' && { borderWidth: 3, borderColor: '#1D2A44' },
+          L === 'blueprint' && { borderWidth: 1, borderColor: 'rgba(234,243,255,0.6)' },
+          L === 'pixel' && { borderWidth: 4, borderColor: '#FFCF3F' },
+          L === 'cubist' && { borderRadius: 2, transform: [{ rotate: '-1.5deg' }] },
+          L === 'bauhaus' && { borderRadius: k % 2 ? 999 : 0, width: k % 2 ? pic * 0.56 : pic },
+        ]}>
+          <Image source={{ uri: s.image }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" />
+        </View>
+      )}
+      {L === 'bauhaus' && (
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          {['#D7261E', '#F2B705', '#151515'].map((c) => <View key={c} style={{ flex: 1, height: 9, backgroundColor: c }} />)}
+        </View>
+      )}
+      {!!s.kicker && <Text style={{ color: st.accent, fontFamily: L === 'pixel' ? FS.pixel : L === 'popart' ? FS.comic : F.head, fontSize: L === 'pixel' ? 9 : L === 'popart' ? 17 : 11.5, letterSpacing: L === 'pixel' ? 0 : 1.2 }}>{s.kicker}</Text>}
+      <View style={L === 'popart' ? { backgroundColor: '#FFFFFF', borderWidth: 3, borderColor: '#111111', paddingHorizontal: 10, paddingVertical: 6, alignSelf: 'flex-start', transform: [{ rotate: '-1.5deg' }], shadowColor: '#111', shadowOffset: { width: 4, height: 4 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 } : null}>
+        <Text style={{ color: st.ink, fontFamily: st.title, fontSize: st.titleSize, lineHeight: st.titleLine, textTransform: st.upper ? 'uppercase' : 'none' }}>{s.title}</Text>
+      </View>
+      {!!s.text && <Text style={{ color: st.ink, opacity: 0.9, fontFamily: st.body, fontSize: st.bodySize, lineHeight: st.bodySize * (L === 'pixel' ? 1.9 : 1.5) }}>{s.text}</Text>}
+      {(s.points ?? []).map((p, j) => (
+        <View key={j} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+          <View style={{ width: 8, height: 8, marginTop: L === 'pixel' ? 4 : 7, backgroundColor: st.accent, borderRadius: L === 'pixel' || L === 'blueprint' ? 0 : 4 }} />
+          <Text style={{ flex: 1, color: st.ink, fontFamily: st.body, fontSize: st.bodySize, lineHeight: st.bodySize * (L === 'pixel' ? 1.9 : 1.45) }}>{p}</Text>
+        </View>
+      ))}
+    </Animated.View>
+  );
+}
+
+/** Blueprint paper: a fine white grid behind the slide. */
+function Grid({ width, height }: { width: number; height: number }) {
+  const lines: ReactNode[] = [];
+  for (let x = 0; x < width; x += 18) lines.push(<Rect key={`x${x}`} x={x} y={0} width={1} height={height} fill="rgba(255,255,255,0.1)" />);
+  for (let y = 0; y < height; y += 18) lines.push(<Rect key={`y${y}`} x={0} y={y} width={width} height={1} fill="rgba(255,255,255,0.1)" />);
+  return (
+    <Svg width={width} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
+      {lines}
     </Svg>
   );
 }
