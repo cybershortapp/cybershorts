@@ -29,3 +29,11 @@ jobs:
           echo "::notice title=Their stories::$(ask "stories?select=id,category,created_at,country&id=in.($IDS)" | jq -c 'if type=="array" then map(.id[0:10]+" "+.category+" "+.country+" "+.created_at[5:16]) else . end')"
           echo "::notice title=Newest story ids::$(echo "$S" | cut -c1-120)"
           echo "::notice title=Trending decks::$(echo "$D" | jq -c '.')"
+          # pictures: how many of the newest stories have one, where they are kept, and whether they open
+          P=$(ask "stories?select=id,created_at,image_url&order=created_at.desc&limit=60")
+          echo "::notice title=Pictures on the newest 60 stories::$(echo "$P" | jq -c 'if type=="array" then {with: (map(select(.image_url))|length), without: (map(select(.image_url|not))|length), hosts: (map(.image_url // "none" | sub("^https?://";"") | split("/")[0]) | group_by(.) | map(.[0]+" x"+(length|tostring)))} else . end')"
+          echo "::notice title=Newest without a picture::$(echo "$P" | jq -c 'if type=="array" then map(select(.image_url|not)|.created_at[5:16])[0:15] else . end')"
+          for u in $(echo "$P" | jq -r 'map(select(.image_url)|.image_url)[0:8][]'); do
+            code=$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}' --max-time 20 "$u")
+            echo "::notice title=Picture check::$code $(echo "$u" | cut -c1-110)"
+          done
