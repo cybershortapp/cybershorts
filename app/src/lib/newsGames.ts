@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
-import { gameSeen, type PoolGame } from './extras';
+import { gameSeen, newsBrief, type PoolGame } from './extras';
 import { regionCountries } from './region';
 import { supabase } from './supabase';
 import type { ChainStep, Incident } from './types';
@@ -217,7 +217,7 @@ async function build(countries: string[]): Promise<NewsGames> {
   if (chainStory) {
     const ex = chainStory.incident!.explainer!;
     games.push({
-      id: `chain-${chainStory.id}`, story_id: chainStory.id, style: 'chain_breaker', headline: chainStory.headline,
+      id: `chain-${chainStory.id}`, story_id: chainStory.id, style: 'chain_breaker', headline: chainStory.headline, brief: newsBrief(null, chainStory.technical),
       data: { steps: ex.steps.map((x, i) => ({ title: x.title, stop: x.stop, stage: chainStory.attack_chain![i]?.stage ?? '' })), lesson: ex.lesson ?? '' },
     });
   }

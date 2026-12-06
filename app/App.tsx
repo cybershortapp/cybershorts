@@ -576,7 +576,7 @@ function Main() {
                 item.kind === 'deck' ? (
                   <DeckCard deck={item.deck} width={w} height={h} active={index === i} onDone={() => goNext(i)} />
                 ) : (
-                  <GameCard game={item.game} headline={item.game.headline} image={item.game.image} width={w} height={h} active={index === i} onDone={() => goNext(i)} onPlayed={() => markGameFinished(item.game.id)} />
+                  <GameCard game={item.game} headline={item.game.headline} brief={item.game.brief} image={item.game.image} width={w} height={h} active={index === i} onDone={() => goNext(i)} onPlayed={() => markGameFinished(item.game.id)} />
                 )
               }
             </ExtraPage>

@@ -97,8 +97,8 @@ function maxXp(g: Game) {
 }
 
 /** A game card: in the feed after its story, inside an attack chain, or in the Play section. */
-export function GameCard({ game, headline, width, height, active, foot, image, onDone, doneLabel, onPlayed }: {
-  game: Game; headline: string; width: number; height: number; active: boolean; foot?: string;
+export function GameCard({ game, headline, brief, width, height, active, foot, image, onDone, doneLabel, onPlayed }: {
+  game: Game; headline: string; brief?: string; width: number; height: number; active: boolean; foot?: string;
   image?: string | null; onDone?: () => void; doneLabel?: string; onPlayed?: () => void;
 }) {
   // played to the end (every game records its result once): tell the feed, which counts today's games
@@ -188,11 +188,18 @@ export function GameCard({ game, headline, width, height, active, foot, image, o
           <TopBar seconds={timed ? secs : null} lives={lives} done={prog.done} total={prog.total} xp={maxXp(game) + (timed ? SPEED_BONUS : 0)} ink={look.ink} chip={look.chip} hearts={look.hearts} />
         ) : null}
         <Text style={[styles.kicker, { color: look.kicker, marginTop: look.kit ? (compact ? 8 : 12) : 0 }]}>{NEWS_STYLES.has(game.style) ? 'NEWS GAME' : '30-SECOND GAME'}</Text>
-        <Text style={[styles.about, { color: look.sub }]} numberOfLines={2}>About: {headline}</Text>
+        {!brief && <Text style={[styles.about, { color: look.sub }]} numberOfLines={2}>About: {headline}</Text>}
         <Text style={[styles.title, { color: look.ink }, compact && { fontSize: 21, lineHeight: 25, marginTop: 4 }]} numberOfLines={3}>{title}</Text>
       </View>
       <Fit min={0.6}>
         <View style={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: 4 }}>
+          {/* what happened, so the game makes sense even to someone who skipped the story */}
+          {!!brief && (
+            <View style={[styles.brief, { backgroundColor: look.chip }]}>
+              <Text style={[styles.briefLabel, { color: look.kicker }]}>IN THE NEWS</Text>
+              <Text style={[styles.briefText, { color: look.ink }]} numberOfLines={4}>{brief}</Text>
+            </View>
+          )}
           <HudContext.Provider value={hud}>
             <Body key={run} game={game} active={active && !win} image={image} />
           </HudContext.Provider>
@@ -342,6 +349,9 @@ const styles = StyleSheet.create({
   head: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 10 },
   kicker: { fontFamily: F.brand, fontSize: 11, letterSpacing: 1.4 },
   about: { fontFamily: F.medium, fontSize: 12, lineHeight: 16, marginTop: 3 },
+  brief: { borderRadius: 14, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 10 },
+  briefLabel: { fontFamily: F.brand, fontSize: 10, letterSpacing: 1.1 },
+  briefText: { fontFamily: F.label, fontSize: 13, lineHeight: 18, marginTop: 2 },
   title: { fontFamily: F.brand, fontSize: 26, lineHeight: 30, letterSpacing: -0.7, marginTop: 6 },
   foot: { textAlign: 'center', fontFamily: F.medium, fontSize: 11.5, paddingTop: 6, paddingBottom: 12 },
   fuseTrack: { height: 10, borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.14)', overflow: 'hidden' },

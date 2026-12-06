@@ -107,13 +107,28 @@ export function markDeckSeen(id: string) {
 // ---- release 1.0.4 (second pass): games for everyone, tip and history at the right time ----
 
 /** Recent games for this region, newest first, each with the headline (and picture) of the story it's about. */
-export type PoolGame = Game & { headline: string; image?: string | null };
+export type PoolGame = Game & { headline: string; image?: string | null; brief?: string };
+
+/** What happened in the news, in a sentence or two, so a game makes sense to someone who skipped the story. */
+export function newsBrief(setup: unknown, text: string | null | undefined, max = 190): string {
+  if (typeof setup === 'string' && setup.trim().length >= 20) return setup.trim().slice(0, max);
+  const t = (text ?? '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  const parts = t.match(/[^.!?]+[.!?]+/g) ?? [t];
+  let out = '';
+  for (const p of parts) {
+    const next = `${out} ${p.trim()}`.trim();
+    if (next.length > max) break;
+    out = next;
+  }
+  return out || `${t.slice(0, max - 3).replace(/\s+\S*$/, '')}...`;
+}
 export async function fetchGamePool(countries: string[]): Promise<PoolGame[]> {
   try {
     const since = new Date(Date.now() - 4 * 24 * 3600 * 1000).toISOString();
     const { data, error } = await supabase
       .from('games')
-      .select('id,story_id,style,data,created_at,stories!inner(headline,country,image_url)')
+      .select('id,story_id,style,data,created_at,stories!inner(headline,country,image_url,technical)')
       .gte('created_at', since)
       .in('stories.country', countries)
       .order('created_at', { ascending: false })
@@ -121,7 +136,7 @@ export async function fetchGamePool(countries: string[]): Promise<PoolGame[]> {
     if (error || !Array.isArray(data)) return [];
     return (data as any[])
       .filter((g) => g && g.id && knownStyle(g.style) && g.data && g.stories)
-      .map((g) => ({ id: g.id, story_id: g.story_id, style: g.style, data: g.data, headline: g.stories.headline ?? '', image: g.stories.image_url ?? null }));
+      .map((g) => ({ id: g.id, story_id: g.story_id, style: g.style, data: g.data, headline: g.stories.headline ?? '', image: g.stories.image_url ?? null, brief: newsBrief(g.data?.setup, g.stories.technical) }));
   } catch {
     return [];
   }
