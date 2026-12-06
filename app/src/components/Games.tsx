@@ -10,6 +10,7 @@ import { F } from '../theme';
 import { Fit } from './Fit';
 import { type Finish, GAME_SECONDS, type Hud, HudContext, INK, LIVES, TopBar, useHud, type WinInfo, WinScreen } from './GameKit';
 import { Approve, HotSeat, Overshare } from './GamesPlus';
+import { BiggerSmaller, ChainBreaker, Cyberdle, MostWanted } from './NewsGames';
 import { FlagMail, HouseLock, LinkCheck, linkTitle, ScamSwipe, StepSlots, VaultCrack } from './GamesVisual';
 import { XpPop } from './XpPop';
 
@@ -27,6 +28,10 @@ const NAMES: Record<Style, string> = {
   approve: "Don't approve",
   home: 'Digital home',
   overshare: 'Overshare',
+  cyberdle: 'Cyberdle',
+  chain_breaker: 'Chain Breaker',
+  bigger_smaller: 'Bigger or Smaller',
+  most_wanted: 'Most Wanted',
 };
 
 const TITLES: Record<Style, string> = {
@@ -40,6 +45,10 @@ const TITLES: Record<Style, string> = {
   approve: "Don't tap Approve",
   home: 'Lock up your\ndigital home',
   overshare: 'Overshare detective',
+  cyberdle: "Cyberdle: guess\ntoday's cyber word",
+  chain_breaker: 'Rebuild the attack,\nthen break it',
+  bigger_smaller: 'Which breach hit\nmore people?',
+  most_wanted: 'Most Wanted:\nname the group',
 };
 
 /**
@@ -48,6 +57,7 @@ const TITLES: Record<Style, string> = {
  */
 /** Quick-judgement games keep the 30-second ring: beat it for a speed bonus. The others have no clock. */
 const TIMED = new Set<Style>(['scam_or_legit', 'real_link']);
+const NEWS_STYLES = new Set<Style>(['cyberdle', 'chain_breaker', 'bigger_smaller', 'most_wanted']);
 export const SPEED_BONUS = 20;
 const LOOK: Record<Style, { bg: [string, string]; ink: string; sub: string; chip: string; kicker: string; kit: boolean; hearts: boolean }> = {
   scam_or_legit: { bg: ['#FFF3E8', '#FFE3EC'], ink: INK, sub: 'rgba(21,23,43,0.6)', chip: 'rgba(255,255,255,0.8)', kicker: '#E8590C', kit: true, hearts: true },
@@ -60,6 +70,10 @@ const LOOK: Record<Style, { bg: [string, string]; ink: string; sub: string; chip
   hot_seat: { bg: ['#0D1325', '#0A0F1E'], ink: '#FFFFFF', sub: 'rgba(255,255,255,0.6)', chip: 'rgba(255,255,255,0.12)', kicker: '#7DD3FC', kit: false, hearts: false },
   approve: { bg: ['#120B2E', '#0B0720'], ink: '#FFFFFF', sub: 'rgba(255,255,255,0.6)', chip: 'rgba(255,255,255,0.12)', kicker: '#F0ABFC', kit: false, hearts: false },
   overshare: { bg: ['#F8FAFC', '#EEF2F7'], ink: '#0F172A', sub: '#64748B', chip: 'rgba(255,255,255,0.9)', kicker: '#B45309', kit: false, hearts: false },
+  cyberdle: { bg: ['#EEF4FF', '#F6F0FF'], ink: INK, sub: 'rgba(21,23,43,0.6)', chip: 'rgba(255,255,255,0.85)', kicker: '#2563F5', kit: true, hearts: false },
+  chain_breaker: { bg: ['#E9FBF6', '#F3FBFF'], ink: INK, sub: 'rgba(21,23,43,0.6)', chip: 'rgba(255,255,255,0.85)', kicker: '#0F766E', kit: true, hearts: true },
+  bigger_smaller: { bg: ['#FFF4EC', '#F7F2FF'], ink: INK, sub: 'rgba(21,23,43,0.6)', chip: 'rgba(255,255,255,0.85)', kicker: '#EA580C', kit: true, hearts: true },
+  most_wanted: { bg: ['#F4EEFF', '#EEF6FF'], ink: INK, sub: 'rgba(21,23,43,0.6)', chip: 'rgba(255,255,255,0.85)', kicker: '#7C3AED', kit: true, hearts: true },
 };
 
 /** The most XP a game can give, shown in the top bar so there's something to play for. */
@@ -73,6 +87,10 @@ function maxXp(g: Game) {
     case 'order_steps': return 120;
     case 'hot_seat': return 300;
     case 'approve': return 200;
+    case 'cyberdle': return 140;
+    case 'chain_breaker': return 20 * (d.steps?.length ?? 4) + 40;
+    case 'bigger_smaller': return 30 * Math.min(5, (d.items?.length ?? 6) - 1);
+    case 'most_wanted': return 40 * (d.rounds?.length ?? 3);
     case 'overshare': return 40 * (1 + (d.posts?.filter?.((p: { risky?: boolean }) => p.risky).length ?? 4));
     default: return 100;
   }
@@ -92,6 +110,7 @@ export function GameCard({ game, headline, width, height, active, foot, image, o
   const Body = {
     scam_or_legit: ScamSwipe, patch_or_panic: PatchOrPanic, red_flags: FlagMail, real_link: LinkCheck, order_steps: StepSlots,
     crack_meter: VaultCrack, hot_seat: HotSeat, approve: Approve, home: HouseLock, overshare: Overshare,
+    cyberdle: Cyberdle, chain_breaker: ChainBreaker, bigger_smaller: BiggerSmaller, most_wanted: MostWanted,
   }[game.style];
   const look = LOOK[game.style];
   const [run, setRun] = useState(0);
@@ -168,7 +187,7 @@ export function GameCard({ game, headline, width, height, active, foot, image, o
         {look.kit ? (
           <TopBar seconds={timed ? secs : null} lives={lives} done={prog.done} total={prog.total} xp={maxXp(game) + (timed ? SPEED_BONUS : 0)} ink={look.ink} chip={look.chip} hearts={look.hearts} />
         ) : null}
-        <Text style={[styles.kicker, { color: look.kicker, marginTop: look.kit ? (compact ? 8 : 12) : 0 }]}>30-SECOND GAME</Text>
+        <Text style={[styles.kicker, { color: look.kicker, marginTop: look.kit ? (compact ? 8 : 12) : 0 }]}>{NEWS_STYLES.has(game.style) ? 'NEWS GAME' : '30-SECOND GAME'}</Text>
         <Text style={[styles.about, { color: look.sub }]} numberOfLines={2}>About: {headline}</Text>
         <Text style={[styles.title, { color: look.ink }, compact && { fontSize: 21, lineHeight: 25, marginTop: 4 }]} numberOfLines={3}>{title}</Text>
       </View>

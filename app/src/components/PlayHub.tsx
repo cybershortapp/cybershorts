@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 
 import type { GameStyle, PoolGame } from '../lib/extras';
 import { BADGES, getProgress, levelOf, markDone, rankOf, streakOf, totalPlays, useProgress } from '../lib/progress';
+import { loadNewsGames, type NewsGames, useWanted } from '../lib/newsGames';
 import { READY } from '../lib/readyGames';
 import { F } from '../theme';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -27,6 +28,10 @@ const INFO: Record<GameStyle, { name: string; icon: IconName; tint: [string, str
   approve: { name: "Don't tap Approve", icon: 'cellphone-message', tint: ['#F0ABFC', '#7C3AED'] },
   home: { name: 'Lock up your digital home', icon: 'home-lock', tint: ['#FDE68A', '#B45309'] },
   overshare: { name: 'Overshare detective', icon: 'account-search', tint: ['#FDA4AF', '#BE185D'] },
+  cyberdle: { name: 'Cyberdle', icon: 'alphabetical-variant', tint: ['#93C5FD', '#2563F5'] },
+  chain_breaker: { name: 'Chain Breaker', icon: 'link-variant-off', tint: ['#5EEAD4', '#0F766E'] },
+  bigger_smaller: { name: 'Bigger or Smaller', icon: 'scale-unbalanced', tint: ['#FDBA74', '#C2410C'] },
+  most_wanted: { name: 'Most Wanted', icon: 'card-account-details-star', tint: ['#D8B4FE', '#6D28D9'] },
 };
 
 /** backRef: the Android back button asks the hub first (it closes an open game). */
@@ -38,6 +43,13 @@ export function PlayHub({ backRef }: { backRef: MutableRefObject<() => boolean> 
   const [box, setBox] = useState({ w: 0, h: 0 });
   const { width } = useWindowDimensions();
   const playsAtOpen = useRef(0);
+  const [news, setNews] = useState<NewsGames | null>(null);
+  const wanted = useWanted();
+  useEffect(() => {
+    let live = true;
+    loadNewsGames().then((n) => { if (live) setNews(n); });
+    return () => { live = false; };
+  }, []);
   const done = new Set(p.done ?? []);
   const panelW = Math.min(width - (width >= 600 ? 48 : 24), 760);
   // four badges to a row, each wide enough for its name on two lines
@@ -131,6 +143,32 @@ export function PlayHub({ backRef }: { backRef: MutableRefObject<() => boolean> 
           Earn XP with the games between the news cards and inside each attack chain. Play every day to keep your streak.
         </Text>
       </View>
+      <Text style={[styles.section, { marginTop: 18 }]}>Today's news games</Text>
+      {!news ? (
+        <Text style={[styles.empty, { marginBottom: 8 }]}>Loading today's games...</Text>
+      ) : (
+        news.games.map((g) => <Row key={g.id} g={g} about={g.headline} done={done.has(g.id)} onPress={() => start(g)} />)
+      )}
+      {news && (
+        <View style={styles.wanted}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <MaterialCommunityIcons name="card-account-details-star" size={18} color="#D8B4FE" />
+            <Text style={{ flex: 1, color: '#FFFFFF', fontFamily: F.head, fontSize: 14 }}>Your Most Wanted collection</Text>
+            <Text style={{ color: '#D8B4FE', fontFamily: F.head, fontSize: 13 }}>
+              {Object.keys(wanted).length}{news.groupTotal ? ` of ${news.groupTotal}` : ''}
+            </Text>
+          </View>
+          {Object.keys(wanted).length ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {Object.entries(wanted).map(([id, w]) => (
+                <Text key={id} style={styles.card}>{w.name || news.groupNames[id] || id}</Text>
+              ))}
+            </View>
+          ) : (
+            <Text style={[styles.empty, { fontSize: 12.5, marginTop: 6 }]}>Name a group in Most Wanted, or read a story about one, to collect its card.</Text>
+          )}
+        </View>
+      )}
       <Text style={[styles.section, { marginTop: 18 }]}>Always ready</Text>
       {READY.map((g) => <Row key={g.id} g={g} about={g.headline} done={done.has(g.id)} onPress={() => start(g)} />)}
       <Text style={[styles.empty, { marginTop: 14 }]}>Your XP, streak and badges are kept on this phone only.</Text>
@@ -171,5 +209,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', marginBottom: 8 },
   rowIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   how: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14, padding: 12, borderRadius: 16, backgroundColor: 'rgba(74,222,128,0.08)', borderWidth: 1, borderColor: 'rgba(74,222,128,0.25)' },
+  wanted: { padding: 12, borderRadius: 18, backgroundColor: 'rgba(124,58,237,0.14)', borderWidth: 1, borderColor: 'rgba(196,181,253,0.3)', marginTop: 4 },
+  card: { color: '#FFFFFF', fontFamily: F.label, fontSize: 12, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4, overflow: 'hidden' },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 10, paddingVertical: 10 },
 });
