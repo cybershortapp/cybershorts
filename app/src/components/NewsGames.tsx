@@ -97,11 +97,27 @@ export function Cyberdle({ game }: GameProps) {
   const rows = Array.from({ length: TRIES }, (_, r) => (r < guesses.length ? guesses[r] : r === guesses.length ? cur : ''));
   return (
     <View style={{ flexGrow: 1 }}>
-      <Animated.View style={{ gap: 5, alignSelf: 'center', width: '100%', maxWidth: 280, transform: [{ translateX: shake }] }}>
+      {!over && (
+        <View style={{ gap: 6, marginBottom: 10 }}>
+          <View style={styles.clue}>
+            <MaterialCommunityIcons name="lightbulb-on-outline" size={16} color="#92600A" />
+            <Text style={styles.clueText}>Clue: {clue}{guesses.length >= 3 ? ` It starts with ${word[0]}.` : ''}</Text>
+          </View>
+          <View style={styles.legend}>
+            <Text style={styles.legendText}>Type a {word.length}-letter word, tap</Text>
+            <MaterialCommunityIcons name="keyboard-return" size={14} color="rgba(21,23,43,0.6)" />
+            <Text style={styles.legendText}> </Text>
+            <View style={[styles.dot, { backgroundColor: MARK_BG.hit }]} /><Text style={styles.legendText}>right place</Text>
+            <View style={[styles.dot, { backgroundColor: MARK_BG.near }]} /><Text style={styles.legendText}>wrong place</Text>
+            <View style={[styles.dot, { backgroundColor: MARK_BG.miss }]} /><Text style={styles.legendText}>not in word</Text>
+          </View>
+        </View>
+      )}
+      <Animated.View style={{ gap: 4, alignSelf: 'center', transform: [{ translateX: shake }] }}>
         {rows.map((g, r) => {
           const m = r < guesses.length ? marks(g, word) : null;
           return (
-            <View key={r} style={{ flexDirection: 'row', gap: 5 }}>
+            <View key={r} style={{ flexDirection: 'row', gap: 4 }}>
               {Array.from({ length: word.length }, (_, i) => (
                 <View key={i} style={[styles.tile, m ? { backgroundColor: MARK_BG[m[i]], borderColor: MARK_BG[m[i]] } : g[i] ? { borderColor: INK } : null]}>
                   <Text style={[styles.tileText, m && { color: '#FFFFFF' }]}>{g[i] ?? ''}</Text>
@@ -111,12 +127,6 @@ export function Cyberdle({ game }: GameProps) {
           );
         })}
       </Animated.View>
-      {!over && guesses.length >= 3 && !!clue && (
-        <View style={styles.clue}>
-          <MaterialCommunityIcons name="lightbulb-on-outline" size={16} color="#92600A" />
-          <Text style={styles.clueText}>Clue: {clue}</Text>
-        </View>
-      )}
       {over ? (
         <View style={{ marginTop: 12, gap: 10 }}>
           <Feedback good={won} title={won ? `You got it: ${word}` : `It was ${word}`} text={`${clue}${news ? `\nIn the news: ${news}` : ''}`} k={guesses.length} />
@@ -130,7 +140,7 @@ export function Cyberdle({ game }: GameProps) {
           />
         </View>
       ) : (
-        <View style={{ marginTop: 12, gap: 6 }}>
+        <View style={{ marginTop: 10, gap: 5 }}>
           {KEYS.map((row) => (
             <View key={row} style={{ flexDirection: 'row', gap: 4, justifyContent: 'center' }}>
               {row.split('').map((k) => {
@@ -418,11 +428,14 @@ export function MostWanted({ game }: GameProps) {
 const styles = StyleSheet.create({
   next: { alignSelf: 'center', minHeight: 46, borderRadius: 23, paddingHorizontal: 24, backgroundColor: INK, justifyContent: 'center' },
   nextText: { color: '#FFFFFF', fontFamily: F.head, fontSize: 14.5 },
-  tile: { flex: 1, aspectRatio: 1, maxWidth: 52, borderRadius: 8, borderWidth: 2, borderColor: 'rgba(21,23,43,0.15)', backgroundColor: 'rgba(255,255,255,0.75)', alignItems: 'center', justifyContent: 'center' },
-  tileText: { color: INK, fontFamily: F.brand, fontSize: 21 },
-  clue: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', marginTop: 10, padding: 10, borderRadius: 12, backgroundColor: '#FEF3C7' },
+  tile: { width: 34, height: 34, borderRadius: 7, borderWidth: 2, borderColor: 'rgba(21,23,43,0.15)', backgroundColor: 'rgba(255,255,255,0.75)', alignItems: 'center', justifyContent: 'center' },
+  tileText: { color: INK, fontFamily: F.brand, fontSize: 17 },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4 },
+  legendText: { color: 'rgba(21,23,43,0.6)', fontFamily: F.label, fontSize: 11.5 },
+  dot: { width: 10, height: 10, borderRadius: 3, marginLeft: 4 },
+  clue: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', padding: 10, borderRadius: 12, backgroundColor: '#FEF3C7' },
   clueText: { flex: 1, color: '#3D2E00', fontFamily: F.label, fontSize: 13, lineHeight: 18 },
-  key: { flex: 1, maxWidth: 34, height: 42, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.9)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(21,23,43,0.1)' },
+  key: { flex: 1, maxWidth: 32, height: 38, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.9)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(21,23,43,0.1)' },
   keyText: { color: INK, fontFamily: F.head, fontSize: 15 },
   help: { color: 'rgba(21,23,43,0.65)', fontFamily: F.label, fontSize: 13 },
   rail: { position: 'absolute', left: 15, top: 18, bottom: 18, width: 2, backgroundColor: 'rgba(14,159,110,0.3)' },
