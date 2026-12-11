@@ -1,0 +1,52 @@
+name: Academy voice
+
+# Records the free Fast Track course narration with Azure neural voices (the voices Microsoft Edge reads aloud with).
+# Runs by hand only. "samples" records a short paragraph in each candidate voice; "full" records every lesson.
+# The audio is saved on the academy-voice branch, never on main.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "samples (short voice samples) or full (whole course)"
+        type: choice
+        options: [samples, full]
+        default: samples
+      voice:
+        description: "Narrator voice, for example en-GB-RyanNeural"
+        default: en-GB-RyanNeural
+
+permissions:
+  contents: write
+
+concurrency: academy-voice
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: academy-voice
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && (sudo apt-get install -y -qq libasound2t64 || sudo apt-get install -y -qq libasound2)
+      - run: pip install azure-cognitiveservices-speech
+      - name: Record
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+        run: python academy/voice.py "$MODE" "$VOICE"
+      - name: Save the audio on the academy-voice branch
+        env:
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add academy/audio
+          git commit -m "Academy narration: $MODE $VOICE" || echo "nothing new"
+          git push origin HEAD:academy-voice
