@@ -1,0 +1,9465 @@
+{
+"G": [
+[
+"ok",
+"Correct.",
+"narrator"
+],
+[
+"no",
+"Not quite.",
+"narrator"
+],
+[
+"spotok",
+"Well spotted.",
+"narrator"
+],
+[
+"spotno",
+"Not this one.",
+"narrator"
+],
+[
+"allok",
+"Spot on. You found them all.",
+"narrator"
+],
+[
+"part",
+"Not quite. Here is the full picture.",
+"narrator"
+],
+[
+"done",
+"Well done. That is one real step that protects you from today.",
+"narrator"
+],
+[
+"later",
+"No problem. You can come back to this card any time.",
+"narrator"
+]
+],
+"lessons": {
+"1.1.1": {
+"op": [
+[
+"o",
+"Lesson one. Cyber risk in everyday life.",
+"narrator"
+],
+[
+"k",
+"3 new messages on your phone. One of them is a trap.",
+"narrator"
+]
+],
+"c0": [
+[
+"s0.0",
+"Meet Maya. It is Tuesday evening, and she is waiting for a new pair of running shoes.",
+"narrator"
+],
+[
+"s1.0",
+"Her phone buzzes.",
+"narrator"
+],
+[
+"s2.0",
+"A delivery company says her parcel is on hold. There is a small fee, and only twelve hours to pay it.",
+"narrator"
+],
+[
+"s3.0",
+"It's only a small fee. I'll just pay it and get my shoes.",
+"maya"
+],
+[
+"s4.0",
+"The link opens a payment page. It asks for her card number, expiry date and security code.",
+"narrator"
+],
+[
+"s5.0",
+"Then Maya pauses. She never chose this delivery company. And why the rush?",
+"narrator"
+],
+[
+"s6.0",
+"So she opens the shop's own app instead. Her parcel is out for delivery, and nothing is owed.",
+"narrator"
+],
+[
+"s7.0",
+"The text was a scam, sent to a million phones at once. Anyone who entered their card details could have lost far more than one ninety-nine.",
+"narrator"
+],
+[
+"s8.0",
+"Maya reports the text and deletes it. A ten-second pause was all it took.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Which of these are true about Maya's story?",
+"narrator"
+],
+[
+"b0",
+"Select all the statements that are true.",
+"narrator"
+],
+[
+"o0",
+"Paying a small fee online carries no risk",
+"narrator"
+],
+[
+"o1",
+"Checking in the shop's own app was the safe move",
+"narrator"
+],
+[
+"o2",
+"The 12-hour deadline was a warning sign",
+"narrator"
+],
+[
+"o3",
+"The text was genuine because it mentioned a real parcel",
+"narrator"
+],
+[
+"o4",
+"The same text was sent to huge numbers of people",
+"narrator"
+],
+[
+"w",
+"Scams use small fees and tight deadlines to rush you. The text mentioned a parcel because many people are expecting one. Checking through a route you choose, like the shop's own app, revealed the truth.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Three messages arrive today",
+"narrator"
+],
+[
+"b0",
+"Imagine your phone receives these three messages. Two are genuine. One is a scam. Tap the one you think is the scam.",
+"narrator"
+],
+[
+"m0",
+"A message from Larkfield Bank. New sign-in to your account from a new device. If this was not you, call the number on the back of your card.",
+"narrator"
+],
+[
+"m1",
+"A message from Parcel Services. Your parcel is on hold due to an unpaid delivery fee. Pay within 12 hours or it will be returned: parcel help redelivery dot com",
+"narrator"
+],
+[
+"m2",
+"A message from Sam. Are we still on for dinner on Friday?",
+"narrator"
+],
+[
+"w",
+"The parcel text is the scam. It rushes you (\"within 12 hours\"), asks for a payment, and links to a website that does not belong to any delivery company. The bank message is genuine: it tells you to call the number on your own card, not a number it gives you.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"So what is cyber risk?",
+"narrator"
+],
+[
+"b0",
+"Cyber risk is the chance of losing money, information or access to your accounts because of something that happens online.",
+"narrator"
+],
+[
+"b1",
+"The parcel text you just spotted is a cyber risk. If you had paid that small fee, the fake website would have collected your card details. Within hours, criminals could have used them for much larger payments.",
+"narrator"
+],
+[
+"b2",
+"Cyber risk is not only about computers. It includes your phone, your email, your bank app, your social media and even the smart speaker in your kitchen.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"It usually looks ordinary",
+"narrator"
+],
+[
+"b0",
+"Forget the image of a hacker in a hoodie typing green code. For most people, cyber risk arrives in ordinary forms:",
+"narrator"
+],
+[
+"b1.0",
+"A message. A text, email, phone call or social media message asking you to act.",
+"narrator"
+],
+[
+"b1.1",
+"A website. A fake shop, a fake login page or a fake investment platform.",
+"narrator"
+],
+[
+"b1.2",
+"A password. One that is reused, easy to guess, or stolen in a data breach.",
+"narrator"
+],
+[
+"b1.3",
+"A device. An old phone or laptop that has not been updated for months.",
+"narrator"
+],
+[
+"b2",
+"Most of this course is about recognising these four, because that is where nearly all everyday attacks begin.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Which of these is a cyber risk?",
+"narrator"
+],
+[
+"o0",
+"A slow wifi connection",
+"narrator"
+],
+[
+"o1",
+"Your phone battery running low",
+"narrator"
+],
+[
+"o2",
+"Using the same password for every account",
+"narrator"
+],
+[
+"w",
+"If one website loses that password in a data breach, criminals can try it on your email, bank and shopping accounts. Reused passwords are one of the most common ways accounts are taken over.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Cyber risk means losing money, information or access because of something that happens online.",
+"narrator"
+],
+[
+"b0.1",
+"It usually looks ordinary: a message, a website, a password or a device.",
+"narrator"
+]
+]
+},
+"1.1.2": {
+"op": [
+[
+"o",
+"Lesson two. Why criminals target you.",
+"narrator"
+],
+[
+"k",
+"Sending scam text to 1,000,000 numbers... Cost: almost nothing. Replies needed: a handful.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"\"Why would anyone target me?\"",
+"narrator"
+],
+[
+"b0",
+"It is the most common thing people say. It is also exactly why scams work.",
+"narrator"
+],
+[
+"b1",
+"Criminals rarely pick one person and study them. They send the same scam to millions of people at once, using automated tools. Sending a million texts or emails costs them very little. They only need a tiny fraction of people to respond.",
+"narrator"
+],
+[
+"b2",
+"So being targeted says nothing about you. You are not chosen because you look naive or rich. You are simply one of millions of numbers or email addresses on a list.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"What you have that they want",
+"narrator"
+],
+[
+"b0",
+"Everyone has something of value to a criminal, even people who feel they have little money:",
+"narrator"
+],
+[
+"b1.0",
+"Your money. Bank accounts, cards, savings and pensions.",
+"narrator"
+],
+[
+"b1.1",
+"Your accounts. Email, social media, shopping and streaming accounts can be sold or used to scam your friends.",
+"narrator"
+],
+[
+"b1.2",
+"Your identity. Your name, date of birth and address can be used to open loans or accounts in your name.",
+"narrator"
+],
+[
+"b1.3",
+"Your devices. A hacked phone or laptop gives access to your contacts, photos and codes.",
+"narrator"
+],
+[
+"b2",
+"Your email account deserves special care. It is the key to almost everything else, because password reset links are sent there.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Why did the parcel scam reach your phone?",
+"narrator"
+],
+[
+"o0",
+"A criminal picked you personally",
+"narrator"
+],
+[
+"o1",
+"Your phone has a virus",
+"narrator"
+],
+[
+"o2",
+"It was sent to huge numbers of phones at once",
+"narrator"
+],
+[
+"w",
+"Scams are sent at huge scale. Receiving one does not mean your phone is hacked or that anyone singled you out.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Criminals target everyone, at scale, not only the rich or famous.",
+"narrator"
+],
+[
+"b0.1",
+"Your money, accounts, identity and devices are all valuable to them.",
+"narrator"
+],
+[
+"b0.2",
+"Your email account is the key to your other accounts, so it needs the most protection.",
+"narrator"
+]
+]
+},
+"1.1.3": {
+"op": [
+[
+"o",
+"Lesson three. Four habits that protect you.",
+"narrator"
+],
+[
+"k",
+"Four simple habits. Most attacks stop right here.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Four habits stop most attacks",
+"narrator"
+],
+[
+"b0",
+"You do not need to be a technical expert to stay safe. National cyber security agencies around the world, including the UK's National Cyber Security Centre and the US Cybersecurity and Infrastructure Security Agency, give everyday advice that comes down to a small set of habits.",
+"narrator"
+],
+[
+"b1",
+"In this course we use four. You will build on each one in later chapters.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Habit 1: Pause and check",
+"narrator"
+],
+[
+"b0",
+"Almost every scam needs you to act quickly: pay now, click now, share a code now. Urgency is the criminal's favourite tool, because it stops you thinking.",
+"narrator"
+],
+[
+"b1",
+"If a message or call rushes you, stop. Then check it another way, using contact details you already trust, such as the number on your bank card or the official app.",
+"narrator"
+],
+[
+"b2",
+"Good to know. Chapter 2 shows you how to check any message, call or website.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Habit 2: Lock your accounts",
+"narrator"
+],
+[
+"b0",
+"Use a different password for each important account, and turn on 2-step verification. With 2-step verification, a stolen password on its own is not enough to get in.",
+"narrator"
+],
+[
+"b1",
+"Good to know. Chapter 4 walks you through this step by step.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Habit 3: Keep things updated",
+"narrator"
+],
+[
+"b0",
+"Updates fix security weaknesses that criminals know how to use. An old phone or laptop that never updates is like a house with a broken lock that everyone knows about.",
+"narrator"
+],
+[
+"b1",
+"Turning on automatic updates is one of the most effective things you can do, and it takes about two minutes.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Habit 4: Back up what matters",
+"narrator"
+],
+[
+"b0",
+"Photos, documents and messages can be lost to a stolen phone, a broken laptop or ransomware. A backup is a second copy kept somewhere else, usually in the cloud.",
+"narrator"
+],
+[
+"b1",
+"If the worst happens, a backup turns a disaster into an inconvenience.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Turn on automatic updates now",
+"narrator"
+],
+[
+"b0",
+"Take two minutes to protect your phone today.",
+"narrator"
+],
+[
+"b1.0",
+"Open Settings on your phone.",
+"narrator"
+],
+[
+"b1.1",
+"Find Software update (iPhone: General, then Software Update) or System update (Android).",
+"narrator"
+],
+[
+"b1.2",
+"Turn on automatic updates.",
+"narrator"
+],
+[
+"b1.3",
+"If an update is waiting, install it tonight while your phone charges.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"A text says your account will close in 1 hour unless you pay now. What do you do?",
+"narrator"
+],
+[
+"o0",
+"Reply to the text to ask if it is real",
+"narrator"
+],
+[
+"o1",
+"Pause, and check with the company using contact details you already have",
+"narrator"
+],
+[
+"o2",
+"Pay quickly to keep the account open",
+"narrator"
+],
+[
+"w",
+"Habit 1. Rushing you is the trick. Replying goes straight back to the criminal, so always check using details you find yourself.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Which single step makes a stolen password much less useful to a criminal?",
+"narrator"
+],
+[
+"o0",
+"Clearing your browser history",
+"narrator"
+],
+[
+"o1",
+"Changing your phone wallpaper",
+"narrator"
+],
+[
+"o2",
+"Turning on 2-step verification",
+"narrator"
+],
+[
+"w",
+"Habit 2. With 2-step verification, a password alone is not enough to get into your account.",
+"narrator"
+]
+],
+"c8": [
+[
+"h",
+"Your phone shows \"Update available\". What is the best response?",
+"narrator"
+],
+[
+"o0",
+"Ignore it, updates only add new features",
+"narrator"
+],
+[
+"o1",
+"Wait until the phone stops working",
+"narrator"
+],
+[
+"o2",
+"Install it soon, because updates fix security weaknesses",
+"narrator"
+],
+[
+"w",
+"Habit 3. Many updates exist purely to close security gaps that criminals already know about.",
+"narrator"
+]
+],
+"c9": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Pause and check anything that rushes you.",
+"narrator"
+],
+[
+"b0.1",
+"Lock your accounts with unique passwords and 2-step verification.",
+"narrator"
+],
+[
+"b0.2",
+"Keep your devices updated, and back up what matters.",
+"narrator"
+]
+]
+},
+"1.2.1": {
+"op": [
+[
+"o",
+"Lesson one. Scams are an industry.",
+"narrator"
+],
+[
+"k",
+"Shift starts 09:00. Scripts loaded. Targets assigned. This is not a lone hacker.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Not a lone hacker",
+"narrator"
+],
+[
+"b0",
+"Modern online crime is rarely one person working alone. It is closer to a business, with managers, workers, suppliers and even customer support.",
+"narrator"
+],
+[
+"b1",
+"Some groups run call centres where staff follow scripts to impersonate banks. Some build fake websites and rent them to other criminals. Others specialise in buying and selling stolen card details or passwords. In parts of the world, large compounds house hundreds of people sending scam messages all day, some of them trafficked and forced to work there.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Crime as a service",
+"narrator"
+],
+[
+"b0",
+"Criminals no longer need technical skills. They can buy ready-made \"kits\" that include fake login pages, scam text templates and lists of phone numbers. Researchers call this crime as a service.",
+"narrator"
+],
+[
+"b1",
+"This is why scams have become so common and so polished. The person messaging you may be following a tested script that has already worked thousands of times.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"How big is the problem?",
+"narrator"
+],
+[
+"b0",
+"Reliable global totals are hard to measure, because most victims never report. One of the best-documented sources is the FBI's Internet Crime Complaint Center in the United States.",
+"narrator"
+],
+[
+"b1",
+"In its 2025 report, it received just over 1 million complaints, with reported losses of about 20.9 billion US dollars. Investment scams caused the largest losses, about 8.6 billion US dollars.",
+"narrator"
+],
+[
+"b2",
+"That is one country, and only the cases people reported. Similar patterns appear in reports from the UK, India, Australia, Canada and elsewhere.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Which statement best describes modern online crime?",
+"narrator"
+],
+[
+"o0",
+"Often organised groups that run scams like a business",
+"narrator"
+],
+[
+"o1",
+"Mostly teenagers experimenting at home",
+"narrator"
+],
+[
+"o2",
+"Only a risk for large companies",
+"narrator"
+],
+[
+"w",
+"Much online crime is organised and industrial. That is why scams are so polished, and why they reach so many people.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Online crime is often run like a business, with scripts, tools and division of labour.",
+"narrator"
+],
+[
+"b0.1",
+"Ready-made scam kits mean criminals need no technical skill.",
+"narrator"
+],
+[
+"b0.2",
+"Reported losses are in the billions each year, and most cases are never reported.",
+"narrator"
+]
+]
+},
+"1.2.2": {
+"op": [
+[
+"o",
+"Lesson two. What they want from you.",
+"narrator"
+],
+[
+"k",
+"One password stolen. Now watch what it unlocks.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Money, now or later",
+"narrator"
+],
+[
+"b0",
+"Some scams want your money immediately: a fake fee, a fake investment, a payment to a \"safe account\". Others aim for money later, by stealing details they can use or sell.",
+"narrator"
+],
+[
+"b1",
+"Criminals often turn one success into many. A stolen email account is used to reset other passwords. A stolen social media account is used to message your friends with a new scam, because they trust you.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"What happens to stolen details",
+"narrator"
+],
+[
+"b0",
+"It helps to know where your information goes after it is stolen:",
+"narrator"
+],
+[
+"b1.0",
+"Card details are used for online purchases or sold in bulk.",
+"narrator"
+],
+[
+"b1.1",
+"Passwords are tested automatically on hundreds of other websites, hoping you reused them.",
+"narrator"
+],
+[
+"b1.2",
+"Personal details such as your date of birth and address are used to pass security checks or open accounts in your name.",
+"narrator"
+],
+[
+"b1.3",
+"Accounts such as email, WhatsApp or Instagram are used to scam your contacts.",
+"narrator"
+],
+[
+"b2",
+"This is why a \"small\" leak matters. Each piece helps criminals unlock the next.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"A criminal steals the password for your online shopping account. What are they most likely to try next?",
+"narrator"
+],
+[
+"o0",
+"The same email and password on your email, bank and social media accounts",
+"narrator"
+],
+[
+"o1",
+"Nothing, a shopping account is not valuable",
+"narrator"
+],
+[
+"o2",
+"Phoning the shop to complain",
+"narrator"
+],
+[
+"w",
+"Automated tools test stolen passwords on many other websites. This is called credential stuffing, and it only works when passwords are reused.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Criminals want money now, or details they can use or sell later.",
+"narrator"
+],
+[
+"b0.1",
+"One stolen account is often used to unlock others or to scam your contacts.",
+"narrator"
+]
+]
+},
+"1.2.3": {
+"op": [
+[
+"o",
+"Lesson three. Where your details come from.",
+"narrator"
+],
+[
+"k",
+"They know your name, your number and your bank. Here is how.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"You did not \"give\" them your number",
+"narrator"
+],
+[
+"b0",
+"People often wonder how a scammer knew their name, phone number or even which bank they use. Usually it came from one of these places:",
+"narrator"
+],
+[
+"b1.0",
+"Data breaches. Companies are hacked and customer lists are leaked or sold.",
+"narrator"
+],
+[
+"b1.1",
+"Public information. Social media profiles, business websites and online directories.",
+"narrator"
+],
+[
+"b1.2",
+"Guesswork at scale. Messages sent to every possible number, with a common bank name, knowing many people will bank there.",
+"narrator"
+],
+[
+"b1.3",
+"Earlier scams. Fake surveys, competitions and quizzes that collect details.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"When a message knows things about you",
+"narrator"
+],
+[
+"b0",
+"A message that uses your name, address or part of your card number feels genuine. Criminals know this, which is why they use leaked details.",
+"narrator"
+],
+[
+"b1",
+"Knowing your details does not prove a message is genuine. It only proves the sender has your details.",
+"narrator"
+],
+[
+"b2",
+"Your bank, delivery company or government will never ask you to confirm your full password, PIN or a security code by text, email or phone.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Check if your email has been in a breach",
+"narrator"
+],
+[
+"b0",
+"A free, widely respected service called Have I Been Pwned lets you check whether your email address appears in known data breaches. It was created by security researcher Troy Hunt and is used by governments and companies.",
+"narrator"
+],
+[
+"b1",
+"If your email shows up, do not panic. It is very common. It simply means you should make sure the passwords for those sites are not used anywhere else. You will do this properly in Chapter 4.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A text uses your full name and says \"Your Larkfield Bank card has been suspended\". Does knowing your name and bank mean it is genuine?",
+"narrator"
+],
+[
+"o0",
+"Yes, scammers could not know my name and bank",
+"narrator"
+],
+[
+"o1",
+"Only if it also includes a link",
+"narrator"
+],
+[
+"o2",
+"No, criminals often have details from data breaches or simply guess common banks",
+"narrator"
+],
+[
+"w",
+"Personal details are widely leaked and traded. Check by contacting your bank through its official app or the number on your card.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"What is the main reason online criminals contact so many people?",
+"narrator"
+],
+[
+"o0",
+"Sending scams at scale costs little, and only a few replies are needed",
+"narrator"
+],
+[
+"o1",
+"They have personally researched each person",
+"narrator"
+],
+[
+"o2",
+"It is required by law",
+"narrator"
+],
+[
+"w",
+"Scale is the business model. Every message costs them almost nothing.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Which account should you protect most carefully?",
+"narrator"
+],
+[
+"o0",
+"Your main email account",
+"narrator"
+],
+[
+"o1",
+"An old forum account",
+"narrator"
+],
+[
+"o2",
+"A free game account",
+"narrator"
+],
+[
+"w",
+"Password reset links go to your email. Whoever controls your email can often take over your other accounts.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Your details usually come from breaches, public information or mass guessing.",
+"narrator"
+],
+[
+"b0.1",
+"A message that knows your details is not proof that it is genuine.",
+"narrator"
+],
+[
+"b0.2",
+"Your email account is the master key, so protect it first.",
+"narrator"
+]
+]
+},
+"1.3.1": {
+"op": [
+[
+"o",
+"Lesson one. What social engineering is.",
+"narrator"
+],
+[
+"k",
+"Breaking a lock is hard. Persuading someone to open the door is easy.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Hacking people, not computers",
+"narrator"
+],
+[
+"b0",
+"Social engineering means manipulating people into doing something that helps a criminal, such as sharing a password, sending money or installing software.",
+"narrator"
+],
+[
+"b1",
+"It is far easier to trick a person into opening the door than to break the lock. That is why most everyday cyber crime is social engineering, not technical hacking.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Clever people fall for scams too",
+"narrator"
+],
+[
+"b0",
+"Falling for a scam is not about intelligence. Doctors, lawyers, bankers and even security professionals have been caught.",
+"narrator"
+],
+[
+"b1",
+"Scams work by targeting normal human reactions: wanting to help, trusting authority, fearing loss, hoping for a good deal. These are not weaknesses. They are part of being a decent, functioning person. Criminals simply turn them against us.",
+"narrator"
+],
+[
+"b2",
+"Understanding this matters for two reasons. It helps you stay alert without feeling paranoid. And if it ever happens to you or someone you love, you will know it is the criminal who is to blame.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"What the research says",
+"narrator"
+],
+[
+"b0",
+"Professor Frank Stajano of the University of Cambridge and Paul Wilson, co-presenter of the BBC programme The Real Hustle, studied dozens of real scams. They found that almost all of them rely on a small set of psychological principles.",
+"narrator"
+],
+[
+"b1",
+"Their paper, \"Understanding scam victims: seven principles for systems security\", was published by the Association for Computing Machinery in 2011. The next two lessons explain these principles in everyday terms.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Why do scams often work on intelligent, educated people?",
+"narrator"
+],
+[
+"o0",
+"Because those people are careless",
+"narrator"
+],
+[
+"o1",
+"Because scams only use advanced technology",
+"narrator"
+],
+[
+"o2",
+"Because scams target normal human reactions such as trust, fear and kindness",
+"narrator"
+],
+[
+"w",
+"Scams exploit reactions that everyone has. Knowing this is the first step to noticing them.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Social engineering means manipulating people rather than breaking technology.",
+"narrator"
+],
+[
+"b0.1",
+"Scams work by exploiting normal human reactions, not a lack of intelligence.",
+"narrator"
+]
+]
+},
+"1.3.2": {
+"op": [
+[
+"o",
+"Lesson two. Pressure: authority, fear and time.",
+"narrator"
+],
+[
+"k",
+"\"This is the fraud team. Do not hang up.\" Feel the pressure building?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Authority",
+"narrator"
+],
+[
+"b0",
+"We are raised to cooperate with authority: the police, the bank, the tax office, the boss. Criminals impersonate these figures because people rarely question them.",
+"narrator"
+],
+[
+"b1",
+"A caller who says \"This is the fraud department\" or an email that appears to come from your manager borrows that authority instantly.",
+"narrator"
+],
+[
+"b2",
+"Good to know. Real authorities can always be contacted through their official numbers. A genuine caller will never object to you hanging up and calling back.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Time pressure",
+"narrator"
+],
+[
+"b0",
+"When we are rushed, we stop reasoning carefully and act on instinct. The researchers call this the time principle.",
+"narrator"
+],
+[
+"b1",
+"That is why scams say \"within 12 hours\", \"your account closes today\" or \"act now before the money is gone\". The deadline is the trick.",
+"narrator"
+],
+[
+"b2",
+"Real organisations give you time. Pressure to act immediately is one of the strongest warning signs of a scam.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Fear and distraction",
+"narrator"
+],
+[
+"b0",
+"Fear makes people act before thinking: fear of losing money, of being arrested, of a relative being hurt.",
+"narrator"
+],
+[
+"b1",
+"Criminals also use distraction. If your attention is fixed on a frightening problem or an exciting prize, you are less likely to notice the details that would give the scam away, such as an odd web address or a strange request.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Spot the pressure",
+"narrator"
+],
+[
+"b0",
+"Read this call transcript. Notice how much pressure it uses.",
+"narrator"
+],
+[
+"m0",
+"Good morning, this is the fraud team at your bank. We have stopped a suspicious payment of 2,400 from your account, and we believe someone is trying to empty it right now. To protect your money, we need to move it to a secure account today. Please do not hang up, and do not tell anyone at your branch, as staff may be involved.",
+"caller"
+],
+[
+"f0",
+"Authority: claims to be the bank's fraud team.",
+"narrator"
+],
+[
+"f1",
+"Fear: someone is \"emptying\" your account.",
+"narrator"
+],
+[
+"f2",
+"Time: it must happen \"today\" and you must not hang up.",
+"narrator"
+],
+[
+"f3",
+"Isolation: \"do not tell anyone\" stops you getting a second opinion.",
+"narrator"
+],
+[
+"f4",
+"The request: move your money. No genuine bank will ever ask you to do this.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Which line in a message is the strongest warning sign?",
+"narrator"
+],
+[
+"o0",
+"\"Here is our official website address\"",
+"narrator"
+],
+[
+"o1",
+"\"You must act within the next hour\"",
+"narrator"
+],
+[
+"o2",
+"\"Thank you for being a customer\"",
+"narrator"
+],
+[
+"w",
+"Deadlines that force a fast decision are a classic pressure tactic.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Criminals borrow authority by impersonating banks, police, governments and bosses.",
+"narrator"
+],
+[
+"b0.1",
+"Time pressure, fear and distraction stop you thinking clearly.",
+"narrator"
+],
+[
+"b0.2",
+"A request to keep it secret is a major warning sign.",
+"narrator"
+]
+]
+},
+"1.3.3": {
+"op": [
+[
+"o",
+"Lesson three. Desire: greed, kindness and the crowd.",
+"narrator"
+],
+[
+"k",
+"Double your money. Everyone is joining. Why does that feel so tempting?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Need and greed",
+"narrator"
+],
+[
+"b0",
+"Our needs and desires make us vulnerable. Someone who is short of money, lonely or hoping for a better life is more likely to believe an offer that promises exactly that.",
+"narrator"
+],
+[
+"b1",
+"Fake investments, prize draws, cheap tickets and \"work from home\" jobs all play on this. The offer is designed to match what you want.",
+"narrator"
+],
+[
+"b2",
+"If an offer seems too good to be true, it almost always is.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Kindness",
+"narrator"
+],
+[
+"b0",
+"Most people want to help. Scammers pose as a friend who has lost their phone, a charity after a disaster, or a stranger who urgently needs a favour.",
+"narrator"
+],
+[
+"b1",
+"The \"Hi Mum, I've got a new number\" scam works because parents want to help their children. Kindness is a strength, so protect it by checking before you help.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"The herd",
+"narrator"
+],
+[
+"b0",
+"We take comfort from what other people do. If many people seem to be investing, reviewing or joining, we assume it is safe.",
+"narrator"
+],
+[
+"b1",
+"Criminals fake this with fake reviews, fake followers, fake testimonials and group chats full of accomplices who claim to be making money.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Dishonesty",
+"narrator"
+],
+[
+"b0",
+"Some scams invite you to do something slightly improper: buy \"cheap\" goods that are clearly too cheap, avoid a fee, or take part in a \"secret\" opportunity.",
+"narrator"
+],
+[
+"b1",
+"Once you have bent a rule, you may feel too embarrassed to report what happened. The criminal is counting on that silence.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A group chat is full of people posting screenshots of big profits from an investment app. What principle is the scammer using?",
+"narrator"
+],
+[
+"o0",
+"Authority",
+"narrator"
+],
+[
+"o1",
+"Kindness",
+"narrator"
+],
+[
+"o2",
+"The herd: making something look popular so it feels safe",
+"narrator"
+],
+[
+"w",
+"Group chats and reviews can be filled with fake members. Popularity is easy to fake online.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Offers that match your needs or desires can switch off your caution.",
+"narrator"
+],
+[
+"b0.1",
+"Kindness and helpfulness are exploited by impersonation scams.",
+"narrator"
+],
+[
+"b0.2",
+"Fake crowds, reviews and testimonials make scams look safe.",
+"narrator"
+],
+[
+"b0.3",
+"Scams that involve bending a rule rely on your embarrassment.",
+"narrator"
+]
+]
+},
+"1.3.4": {
+"op": [
+[
+"o",
+"Lesson four. Stop, check, then act.",
+"narrator"
+],
+[
+"k",
+"New scams appear every week. One routine beats almost all of them.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"One routine beats almost every scam",
+"narrator"
+],
+[
+"b0",
+"You cannot memorise every scam. New ones appear every week. But nearly all of them need the same thing from you: a quick action before you have time to check.",
+"narrator"
+],
+[
+"b1",
+"So the defence is a routine, not a list. Many national campaigns use a version of it. We call it Stop, Check, then Act.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Step 1: Stop",
+"narrator"
+],
+[
+"b0",
+"When something asks you to pay, click, share or install, stop for a moment. Notice how you feel. Rushed, frightened or excited? That feeling is a signal.",
+"narrator"
+],
+[
+"b1",
+"Breaking the contact is always allowed. You can hang up a call, close an email or ignore a message. A genuine organisation will still be there tomorrow.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Step 2: Check",
+"narrator"
+],
+[
+"b0",
+"Check the request using a route you choose, not one the message gives you:",
+"narrator"
+],
+[
+"b1.0",
+"Call the number on the back of your card or on the company's official website.",
+"narrator"
+],
+[
+"b1.1",
+"Open the official app yourself, rather than tapping a link.",
+"narrator"
+],
+[
+"b1.2",
+"Contact the friend or relative on the number you already have saved.",
+"narrator"
+],
+[
+"b1.3",
+"Ask someone you trust for a second opinion.",
+"narrator"
+],
+[
+"b2",
+"Never use the phone number, link or email address inside a suspicious message to check whether it is genuine.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Step 3: Then act",
+"narrator"
+],
+[
+"b0",
+"Only act once you are confident it is genuine. If you are still unsure, do not act. That is always the safe choice.",
+"narrator"
+],
+[
+"b1",
+"And if you have already acted and feel something is wrong, act fast in a different way: contact your bank straight away. Chapter 6 covers exactly what to do.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Practise the routine",
+"narrator"
+],
+[
+"b0",
+"Think of the last unexpected message you received that asked you to do something. It might have been a delivery text, a bank alert or a friend asking for a favour.",
+"narrator"
+],
+[
+"b1.0",
+"Stop: what did it ask you to do, and how quickly?",
+"narrator"
+],
+[
+"b1.1",
+"Check: how could you have checked it without using the details in the message?",
+"narrator"
+],
+[
+"b1.2",
+"Then act: what would you do differently next time, if anything?",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Your \"bank\" calls and asks you to move your savings to a safe account. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Do it quickly, the bank knows best",
+"narrator"
+],
+[
+"o1",
+"Ask the caller for their staff number, then do it",
+"narrator"
+],
+[
+"o2",
+"Hang up, then call your bank using the number on your card",
+"narrator"
+],
+[
+"w",
+"No genuine bank will ever ask you to move money to a \"safe account\". Hang up and call the number you already trust.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"A message says your account is locked and gives a link to unlock it. How should you check if it is genuine?",
+"narrator"
+],
+[
+"o0",
+"Reply STOP to the message",
+"narrator"
+],
+[
+"o1",
+"Open the official app or website yourself, without using the link",
+"narrator"
+],
+[
+"o2",
+"Tap the link and see if the page looks official",
+"narrator"
+],
+[
+"w",
+"Use a route you choose. Fake pages can look identical to real ones.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"A friend messages from an unknown number asking to borrow money urgently. What is the best first step?",
+"narrator"
+],
+[
+"o0",
+"Call your friend on the number you already have saved",
+"narrator"
+],
+[
+"o1",
+"Send a small amount to be safe",
+"narrator"
+],
+[
+"o2",
+"Ask them a question only they would know, by text",
+"narrator"
+],
+[
+"w",
+"Check by a different route. A criminal controlling the chat may be able to answer questions using information found online.",
+"narrator"
+]
+],
+"c8": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"You cannot learn every scam, but one routine beats almost all of them.",
+"narrator"
+],
+[
+"b0.1",
+"Stop when something asks you to pay, click, share or install.",
+"narrator"
+],
+[
+"b0.2",
+"Check using a route you choose, never the one in the message.",
+"narrator"
+],
+[
+"b0.3",
+"Then act, only when you are confident. If unsure, do nothing.",
+"narrator"
+]
+]
+},
+"2.1.1": {
+"op": [
+[
+"o",
+"Lesson one. What phishing is.",
+"narrator"
+],
+[
+"k",
+"Casting the net: 5,000,000 emails sent. Waiting for someone to bite.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Fishing for your details",
+"narrator"
+],
+[
+"b0",
+"Phishing is a message that pretends to be from someone you trust, to trick you into giving away information, paying money or opening something harmful.",
+"narrator"
+],
+[
+"b1",
+"The name comes from \"fishing\": criminals cast a wide net with millions of emails and wait to see who bites. The same trick by text is often called smishing, and by phone vishing.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"What a phishing email wants",
+"narrator"
+],
+[
+"b0",
+"Every phishing email wants you to do one of four things:",
+"narrator"
+],
+[
+"b1.0",
+"Click a link to a fake login page that steals your password.",
+"narrator"
+],
+[
+"b1.1",
+"Open an attachment that installs harmful software.",
+"narrator"
+],
+[
+"b1.2",
+"Pay a fake invoice, fee or fine.",
+"narrator"
+],
+[
+"b1.3",
+"Reply with personal details, or start a conversation that leads to one of the above.",
+"narrator"
+],
+[
+"b2",
+"If you know what it wants, you know where to look.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Common disguises",
+"narrator"
+],
+[
+"b0",
+"Phishing emails borrow the look of organisations you deal with every day:",
+"narrator"
+],
+[
+"b1.0",
+"Your bank or a payment service: \"unusual activity on your account\".",
+"narrator"
+],
+[
+"b1.1",
+"A delivery company: \"we missed you, pay to rebook\".",
+"narrator"
+],
+[
+"b1.2",
+"A tax or government office: \"you are owed a refund\".",
+"narrator"
+],
+[
+"b1.3",
+"An online shop or streaming service: \"your payment failed\".",
+"narrator"
+],
+[
+"b1.4",
+"Your email provider: \"your mailbox is full\".",
+"narrator"
+],
+[
+"b1.5",
+"Your workplace: \"please review this shared document\".",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"An email says your streaming subscription payment failed and asks you to update your card details using a link. What is it most likely trying to do?",
+"narrator"
+],
+[
+"o0",
+"Steal your card details through a fake payment page",
+"narrator"
+],
+[
+"o1",
+"Check that your email address works",
+"narrator"
+],
+[
+"o2",
+"Help you keep your subscription",
+"narrator"
+],
+[
+"w",
+"\"Payment failed\" emails are a common disguise. Check by opening the app or website yourself.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Phishing pretends to be someone you trust to get information, money or access.",
+"narrator"
+],
+[
+"b0.1",
+"It wants you to click, open, pay or reply.",
+"narrator"
+],
+[
+"b0.2",
+"It often copies banks, delivery firms, governments, shops and employers.",
+"narrator"
+]
+]
+},
+"2.1.2": {
+"op": [
+[
+"o",
+"Lesson two. Check any email in five places.",
+"narrator"
+],
+[
+"k",
+"Suspicious email detected. Running the five-point check...",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"The five-point check",
+"narrator"
+],
+[
+"b0",
+"Security teams check suspicious emails in a consistent order. You can do the same in under a minute:",
+"narrator"
+],
+[
+"b1.0",
+"Sender: who really sent it?",
+"narrator"
+],
+[
+"b1.1",
+"Greeting and tone: does it sound like this organisation?",
+"narrator"
+],
+[
+"b1.2",
+"Request: what does it want you to do, and how urgently?",
+"narrator"
+],
+[
+"b1.3",
+"Links: where do they actually go?",
+"narrator"
+],
+[
+"b1.4",
+"Attachments: were you expecting this file?",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"1. The sender",
+"narrator"
+],
+[
+"b0",
+"The display name can say anything, such as \"Larkfield Bank Security\". What matters is the email address behind it.",
+"narrator"
+],
+[
+"b1",
+"Tap or hover over the sender's name to see the full address. Look for:",
+"narrator"
+],
+[
+"b2.0",
+"Misspellings, such as larkfie1d bank dot com with the number 1 instead of the letter l.",
+"narrator"
+],
+[
+"b2.1",
+"Extra words, such as larkfield bank secure login dot com.",
+"narrator"
+],
+[
+"b2.2",
+"Free email services, such as a \"bank\" writing from a personal webmail address.",
+"narrator"
+],
+[
+"b3",
+"Good to know. A correct-looking address is not full proof, because addresses can be faked. But a wrong address is strong proof of a scam.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"2 and 3. Greeting, tone and request",
+"narrator"
+],
+[
+"b0",
+"Genuine organisations usually address you by name and write in a calm, consistent style. Phishing often uses \"Dear Customer\", odd phrasing or a tone that does not match the company.",
+"narrator"
+],
+[
+"b1",
+"Be careful: AI tools now help criminals write in perfect, natural language. Good grammar no longer proves an email is genuine.",
+"narrator"
+],
+[
+"b2",
+"The request is the most reliable test. Be suspicious of any email that asks you to log in through a link, confirm payment details, pay to release something, or act within hours.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"4. Links",
+"narrator"
+],
+[
+"b0",
+"On a computer, hover your mouse over a link without clicking. The real web address appears at the bottom of the screen. On a phone, press and hold the link to preview it.",
+"narrator"
+],
+[
+"b1",
+"Read the address from right to left, starting just before the first single slash. The part just before .com, .co dot uk, .in or similar is who really owns the page.",
+"narrator"
+],
+[
+"b2.0",
+"larkfieldbank dot com slash login is owned by larkfieldbank dot com.",
+"narrator"
+],
+[
+"b2.1",
+"larkfieldbank dot com dot account check dot net slash login is owned by account check dot net. That is a trick.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"5. Attachments",
+"narrator"
+],
+[
+"b0",
+"Attachments can contain harmful software. Be especially careful with files you were not expecting, files that ask you to \"enable content\" or \"enable macros\", and compressed files such as .zip.",
+"narrator"
+],
+[
+"b1",
+"If a document claims to be an invoice, a shared file or a voicemail and you were not expecting it, check with the sender by another route before opening it.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Read this email like an analyst",
+"narrator"
+],
+[
+"m0",
+"Email from Larkfield Bank Security. Subject: Action required: account restricted. Dear Customer,  We detected unusual sign-in activity and have temporarily restricted your account. To avoid permanent suspension, verify your identity within 24 hours.  [Verify my account]  Larkfield Bank Security Team",
+"narrator"
+],
+[
+"f0",
+"Sender: larkfield bank secure dot com is not the bank's real address.",
+"narrator"
+],
+[
+"f1",
+"Greeting: \"Dear Customer\" instead of your name.",
+"narrator"
+],
+[
+"f2",
+"Pressure: \"within 24 hours\" and \"permanent suspension\".",
+"narrator"
+],
+[
+"f3",
+"Request: verify your identity through a button, which leads to a fake login page.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Which web address belongs to Larkfield Bank, assuming the bank's real site is larkfieldbank dot com?",
+"narrator"
+],
+[
+"o0",
+"larkfield bank dot login verify dot com",
+"narrator"
+],
+[
+"o1",
+"larkfieldbank dot com dot secure check dot net slash login",
+"narrator"
+],
+[
+"o2",
+"larkfieldbank dot com slash help slash security",
+"narrator"
+],
+[
+"w",
+"Read right to left from the first single slash. Only larkfieldbank dot com slash help slash security is owned by larkfieldbank dot com. The others belong to secure check dot net and login verify dot com.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Check sender, greeting, request, links and attachments.",
+"narrator"
+],
+[
+"b0.1",
+"The email address behind the display name matters more than the name itself.",
+"narrator"
+],
+[
+"b0.2",
+"Read web addresses from right to left to see who really owns the page.",
+"narrator"
+],
+[
+"b0.3",
+"Good grammar no longer proves an email is genuine.",
+"narrator"
+]
+]
+},
+"2.1.3": {
+"op": [
+[
+"o",
+"Lesson three. Real or phishing?.",
+"narrator"
+],
+[
+"k",
+"Three emails. One is a trap. Time to test your eye.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Which email is the phishing attempt?",
+"narrator"
+],
+[
+"b0",
+"Two of these are genuine. Tap the phishing email.",
+"narrator"
+],
+[
+"m0",
+"Email from Orbit Streaming. Subject: Your receipt. Hi Priya, thanks for your payment. Your plan renews on 3 March. You can manage your plan in the Orbit app under Account.",
+"narrator"
+],
+[
+"m1",
+"Email from Orbit Streaming. Subject: Payment declined: update now. Dear Member, your last payment was declined. Update your card within 48 hours to avoid losing access: [Update payment]",
+"narrator"
+],
+[
+"m2",
+"Email from Library Services. Subject: Your books are due. Hi Tom, 2 items are due back on Friday. You can renew them in your library account.",
+"narrator"
+],
+[
+"w",
+"The second email is the phishing attempt. The sender's address is not the company's normal one, it uses \"Dear Member\", it sets a deadline, and it asks you to enter card details through a button. The genuine emails give information and point you to the official app or account.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"One more: which one is safe?",
+"narrator"
+],
+[
+"b0",
+"This time, tap the genuine email.",
+"narrator"
+],
+[
+"m0",
+"Email from IT Helpdesk. Subject: Mailbox full. Your mailbox is 99% full. Sign in within 2 hours to keep receiving email: [Sign in]",
+"narrator"
+],
+[
+"m1",
+"Email from Kim Lee. Subject: Notes from Tuesday. Hi, as promised, here are my notes from Tuesday's meeting. Shout if anything is missing.",
+"narrator"
+],
+[
+"m2",
+"Email from Tax Refund Office. Subject: You are owed a refund. You are eligible for a tax refund of 612.40. Claim within 3 days: [Claim refund]",
+"narrator"
+],
+[
+"w",
+"Kim's email is the genuine one: a colleague you know, writing about something expected, with no pressure or login request. \"Mailbox full\" and \"tax refund\" emails are two of the most common phishing disguises.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"How to report phishing",
+"narrator"
+],
+[
+"b0",
+"Reporting takes seconds and helps take scam websites down for everyone. Most email apps have a Report phishing or Report junk option. Many countries also run a national reporting address.",
+"narrator"
+],
+[
+"b1",
+"Good to know. In Chapter 6 you will choose your country and see exactly where to report.",
+"narrator"
+],
+[
+"b2",
+"After reporting, delete the email. If you clicked a link or entered details, follow the steps in Chapter 6 straight away.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What is the most reliable way to check if a link in an email is genuine?",
+"narrator"
+],
+[
+"o0",
+"Check whether the grammar is correct",
+"narrator"
+],
+[
+"o1",
+"Preview the link and read the web address from right to left",
+"narrator"
+],
+[
+"o2",
+"See if the email has the company logo",
+"narrator"
+],
+[
+"w",
+"Logos are easy to copy and AI writes good grammar. The real web address shows who owns the page.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"An unexpected email has an attachment called \"Invoice_Overdue.zip\". What should you do?",
+"narrator"
+],
+[
+"o0",
+"Forward it to friends to ask what they think",
+"narrator"
+],
+[
+"o1",
+"Open it to see what you owe",
+"narrator"
+],
+[
+"o2",
+"Do not open it, and check with the supposed sender using contact details you already have",
+"narrator"
+],
+[
+"w",
+"Unexpected attachments, especially compressed .zip files, are a common way to deliver harmful software.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"An email from \"your bank\" addresses you by your full name. Does that prove it is genuine?",
+"narrator"
+],
+[
+"o0",
+"No, names are easily available from data breaches",
+"narrator"
+],
+[
+"o1",
+"Yes, scammers do not know names",
+"narrator"
+],
+[
+"w",
+"Personal details are widely leaked. Always check the sender, request and links.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Practise the five-point check until it becomes automatic.",
+"narrator"
+],
+[
+"b0.1",
+"Report phishing using your email app's report option or your national service.",
+"narrator"
+],
+[
+"b0.2",
+"If you clicked or entered details, act fast using Chapter 6.",
+"narrator"
+]
+]
+},
+"2.2.1": {
+"op": [
+[
+"o",
+"Lesson one. The most common scam texts.",
+"narrator"
+],
+[
+"k",
+"\"Your parcel is on hold.\" The most common lie in your pocket.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Why texts work so well",
+"narrator"
+],
+[
+"b0",
+"Texts arrive on the device you carry everywhere. They are short, so there is less to check. And on many phones, a scam text can appear in the same conversation thread as genuine messages from that company, because criminals can fake the sender name.",
+"narrator"
+],
+[
+"b1",
+"A text appearing in the same thread as real messages from your bank does not prove it is genuine.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"The usual suspects",
+"narrator"
+],
+[
+"b0",
+"Most scam texts follow a handful of patterns:",
+"narrator"
+],
+[
+"b1.0",
+"Delivery: a missed parcel or unpaid fee, with a link.",
+"narrator"
+],
+[
+"b1.1",
+"Bank: a suspicious payment, asking you to call a number or tap a link.",
+"narrator"
+],
+[
+"b1.2",
+"Road toll or parking: an unpaid charge with a penalty.",
+"narrator"
+],
+[
+"b1.3",
+"Tax or government: a refund, a fine or a benefit payment.",
+"narrator"
+],
+[
+"b1.4",
+"Account problem: your streaming, phone or utility account is suspended.",
+"narrator"
+],
+[
+"b1.5",
+"Prize or reward: you have won, or have unclaimed loyalty points.",
+"narrator"
+],
+[
+"b2",
+"Each one creates a small, believable problem and offers a quick fix through a link.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Spot the warning signs",
+"narrator"
+],
+[
+"m0",
+"A message from plus, four four, seven seven oh oh, nine oh oh three one eight. ROAD-TOLL NOTICE: You have an unpaid toll balance. To avoid a penalty fee, pay today: tolls pay online dot info slash pay",
+"narrator"
+],
+[
+"f0",
+"Sender: an ordinary mobile number, not an official short code.",
+"narrator"
+],
+[
+"f1",
+"Pressure: \"pay today\" to avoid a penalty.",
+"narrator"
+],
+[
+"f2",
+"Link: tolls pay online dot info is not an official government or toll operator website.",
+"narrator"
+],
+[
+"f3",
+"Vague details: no vehicle, date or location is mentioned.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A text with your bank's name says \"New payee added. If this was not you, call oh eight oh oh, oh oh oh, oh oh oh oh\". What should you do?",
+"narrator"
+],
+[
+"o0",
+"Call your bank using the number on the back of your card",
+"narrator"
+],
+[
+"o1",
+"Call the number in the text straight away",
+"narrator"
+],
+[
+"o2",
+"Reply NO to the text",
+"narrator"
+],
+[
+"w",
+"The number in the text may connect to criminals pretending to be your bank. Use a number you already trust.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Scam texts create a small, believable problem with a quick fix.",
+"narrator"
+],
+[
+"b0.1",
+"The sender name can be faked, even in an existing thread.",
+"narrator"
+],
+[
+"b0.2",
+"Use your own trusted contact details, never those in the text.",
+"narrator"
+]
+]
+},
+"2.2.2": {
+"op": [
+[
+"o",
+"Lesson two. \"Hi Mum\" and stolen accounts.",
+"narrator"
+],
+[
+"k",
+"\"Hi Mum, I lost my phone. This is my new number.\" Would you check?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"The \"Hi Mum\" scam",
+"narrator"
+],
+[
+"b0",
+"A message arrives from an unknown number: \"Hi Mum, I dropped my phone in the bath. This is my new number.\" After a friendly chat comes the request: an urgent bill or payment they cannot make because their banking app is not set up on the new phone.",
+"narrator"
+],
+[
+"b1",
+"It works because parents want to help, and because the story explains everything: why the number is new and why they cannot pay themselves.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"How to check",
+"narrator"
+],
+[
+"b0",
+"Call your child, or whoever it claims to be, on their old number. If they really lost their phone, ask a question in a voice call, or contact someone they live or work with.",
+"narrator"
+],
+[
+"b1",
+"Never send money to a new number until you have spoken to the person by voice on a number you already know.",
+"narrator"
+],
+[
+"b2",
+"Good to know. Chapter 5 shows how to set up a family code word for exactly these situations.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"How messaging accounts get stolen",
+"narrator"
+],
+[
+"b0",
+"Messaging apps such as WhatsApp use a 6-digit code sent by text to set up your account on a new phone. Criminals want that code.",
+"narrator"
+],
+[
+"b1",
+"The trick: a friend's account, already hijacked, messages you: \"Sorry, I sent you a code by mistake, can you send it to me?\" The code is actually for your account. If you share it, the criminal takes over your account and uses it to scam your contacts.",
+"narrator"
+],
+[
+"b2",
+"Never share a verification code with anyone, not even a friend, a family member or someone claiming to be from the company.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Lock your messaging account",
+"narrator"
+],
+[
+"b0",
+"Most messaging apps have an extra PIN that protects your account even if someone gets your text code. In WhatsApp it is called Two-step verification.",
+"narrator"
+],
+[
+"b1.0",
+"Open your messaging app's Settings.",
+"narrator"
+],
+[
+"b1.1",
+"Go to Account (or Privacy or Security).",
+"narrator"
+],
+[
+"b1.2",
+"Turn on Two-step verification or PIN, and set a PIN you will remember.",
+"narrator"
+],
+[
+"b1.3",
+"Add a recovery email if offered.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A friend messages: \"I sent my code to you by mistake, can you forward it?\" What is happening?",
+"narrator"
+],
+[
+"o0",
+"Your friend made an honest mistake",
+"narrator"
+],
+[
+"o1",
+"Someone is trying to take over your account using your verification code",
+"narrator"
+],
+[
+"o2",
+"Your phone has a virus",
+"narrator"
+],
+[
+"w",
+"The code is for your account. The \"friend\" is probably an account the criminal already controls.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"An unknown number says \"Hi Dad, new phone, can you pay this bill for me today?\" What is the safest response?",
+"narrator"
+],
+[
+"o0",
+"Call your child on their old number before doing anything",
+"narrator"
+],
+[
+"o1",
+"Pay it, but only a small amount",
+"narrator"
+],
+[
+"o2",
+"Ask by message for their middle name",
+"narrator"
+],
+[
+"w",
+"Check by voice using a number you already have. Basic personal details can often be found online.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Why does a scam text sometimes appear in the same thread as real texts from your bank?",
+"narrator"
+],
+[
+"o0",
+"Because your phone has been hacked",
+"narrator"
+],
+[
+"o1",
+"Because criminals can fake the sender name, so phones group it with real messages",
+"narrator"
+],
+[
+"o2",
+"Because the bank sent it",
+"narrator"
+],
+[
+"w",
+"Sender names can be faked. The thread is not proof the message is genuine.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"\"Hi Mum\" scams use a new number and an urgent request. Check by voice on the old number.",
+"narrator"
+],
+[
+"b0.1",
+"Never share a verification code with anyone.",
+"narrator"
+],
+[
+"b0.2",
+"Turn on your messaging app's two-step verification PIN.",
+"narrator"
+]
+]
+},
+"2.3.1": {
+"op": [
+[
+"o",
+"Lesson one. Who is really calling?.",
+"narrator"
+],
+[
+"k",
+"Incoming call: Your Bank. Or is it?",
+"narrator"
+]
+],
+"c0": [
+[
+"s0.0",
+"Meet Dev. He runs a small café, and tonight he is doing his accounts at the kitchen table.",
+"narrator"
+],
+[
+"s1.0",
+"His phone rings. The screen says Larkfield Bank.",
+"narrator"
+],
+[
+"s2.0",
+"Hello Mr Shah, this is Daniel from the Larkfield fraud team. We have just stopped a suspicious payment from your account.",
+"caller"
+],
+[
+"s3.0",
+"We believe someone has access to your account right now. To protect your money, we need to move it to a secure account today.",
+"caller"
+],
+[
+"s4.0",
+"Please stay on the line, and do not speak to anyone at your branch. We think a member of staff may be involved.",
+"caller"
+],
+[
+"s5.0",
+"Authority. Fear. A deadline. And a request to keep it secret. Dev remembers one simple rule.",
+"narrator"
+],
+[
+"s6.0",
+"I am going to hang up and call the number on my card.",
+"dev"
+],
+[
+"s6.1",
+"Sir, if you hang up now, your money will be gone!",
+"caller"
+],
+[
+"s7.0",
+"Dev hangs up. Using his partner's phone, he calls the number printed on the back of his bank card.",
+"narrator"
+],
+[
+"s8.0",
+"There is no suspicious payment on your account, Mr Shah. That call was not from us. We will never ask you to move your money.",
+"bank"
+],
+[
+"s9.0",
+"The caller had faked the bank's name on Dev's screen. By hanging up and calling back, Dev kept his savings safe.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Which of these are true about Dev's call?",
+"narrator"
+],
+[
+"b0",
+"Select all the statements that are true.",
+"narrator"
+],
+[
+"o0",
+"Dev should have stayed on the line to be polite",
+"narrator"
+],
+[
+"o1",
+"The bank's name on the screen did not prove who was calling",
+"narrator"
+],
+[
+"o2",
+"The caller knew Dev's name, so the call must have been genuine",
+"narrator"
+],
+[
+"o3",
+"Calling back on a different phone was a smart move",
+"narrator"
+],
+[
+"o4",
+"A request to move money to a \"secure account\" is always a scam",
+"narrator"
+],
+[
+"w",
+"Caller ID can be faked, and personal details are easy for criminals to get. No genuine bank asks you to move money to keep it safe. Hanging up and calling the number on your card, ideally from another phone, is the safest response.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"The most common calls",
+"narrator"
+],
+[
+"b0",
+"Phone scams usually pretend to be someone you would normally trust:",
+"narrator"
+],
+[
+"b1.0",
+"Your bank's fraud team, warning of suspicious payments.",
+"narrator"
+],
+[
+"b1.1",
+"Technical support, saying your computer has a virus or your internet will be cut off.",
+"narrator"
+],
+[
+"b1.2",
+"Police or government, claiming you owe tax, a fine, or are linked to a crime.",
+"narrator"
+],
+[
+"b1.3",
+"A delivery company or phone provider, with a problem only you can fix.",
+"narrator"
+],
+[
+"b1.4",
+"A relative in trouble, sometimes using an AI-cloned voice, which Module 2.5 covers.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Caller ID can be faked",
+"narrator"
+],
+[
+"b0",
+"Criminals can make any number appear on your screen, including your bank's real number. This is called number spoofing.",
+"narrator"
+],
+[
+"b1",
+"So even if your phone displays the correct number, or the caller's name, it proves nothing.",
+"narrator"
+],
+[
+"b2",
+"The number on your screen is not proof of who is calling.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"What they ask you to do",
+"narrator"
+],
+[
+"b0",
+"Phone scammers usually want one of these:",
+"narrator"
+],
+[
+"b1.0",
+"Move money to a \"safe account\" to protect it.",
+"narrator"
+],
+[
+"b1.1",
+"Share a code sent to your phone \"to verify your identity\" or \"to cancel a payment\".",
+"narrator"
+],
+[
+"b1.2",
+"Install an app that lets them see or control your screen, often called remote access.",
+"narrator"
+],
+[
+"b1.3",
+"Buy gift cards or cryptocurrency to pay a fine or fee.",
+"narrator"
+],
+[
+"b1.4",
+"Hand over a card to a courier who comes to your door.",
+"narrator"
+],
+[
+"b2",
+"Genuine banks, police and governments will not ask you to do any of these.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Your phone shows your bank's real number and the caller asks for the code they just sent you \"to stop a fraudulent payment\". What is happening?",
+"narrator"
+],
+[
+"o0",
+"It is fine because the number matches",
+"narrator"
+],
+[
+"o1",
+"The bank is protecting you",
+"narrator"
+],
+[
+"o2",
+"It is a scam: the number is spoofed and the code will let them make a payment or access your account",
+"narrator"
+],
+[
+"w",
+"Caller ID can be faked, and codes should never be read out to a caller. The code is usually what approves the criminal's payment.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Phone scammers impersonate banks, tech support, police, governments and relatives.",
+"narrator"
+],
+[
+"b0.1",
+"Caller ID can be faked, so the number on screen proves nothing.",
+"narrator"
+],
+[
+"b0.2",
+"Moving money, sharing codes, installing apps, buying gift cards and handing over cards are all red flags.",
+"narrator"
+]
+]
+},
+"2.3.2": {
+"op": [
+[
+"o",
+"Lesson two. Hang up and call back.",
+"narrator"
+],
+[
+"k",
+"One habit defeats every phone scam. Ready to hang up?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"The golden rule",
+"narrator"
+],
+[
+"b0",
+"If an unexpected call asks you to do anything with money, codes, apps or personal details: hang up and call back on a number you trust.",
+"narrator"
+],
+[
+"b1",
+"Use the number on the back of your card, on a bill, or on the organisation's official website, typed in yourself.",
+"narrator"
+],
+[
+"b2",
+"A genuine caller will understand. Banks themselves recommend this.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Why calling back needs care",
+"narrator"
+],
+[
+"b0",
+"Some criminals stay on the line after you hang up a landline, so that when you dial again, you reach them. To be safe:",
+"narrator"
+],
+[
+"b1.0",
+"Call back from a different phone if you can.",
+"narrator"
+],
+[
+"b1.1",
+"Or wait at least five minutes, or call someone you know first to make sure the line is clear.",
+"narrator"
+],
+[
+"b2",
+"In the UK, you can also call one five nine, a number that connects you safely to many major banks.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Tech support and remote access",
+"narrator"
+],
+[
+"b0",
+"A pop-up or call says your computer is infected and gives a support number. They then ask you to install an app so they can \"fix\" it.",
+"narrator"
+],
+[
+"b1",
+"Once installed, these apps let the criminal see your screen, open your banking, and sometimes hide what they are doing.",
+"narrator"
+],
+[
+"b2",
+"Genuine companies do not call you out of the blue about a virus. Never install software because a caller or pop-up asks you to.",
+"narrator"
+],
+[
+"b3",
+"If a frightening pop-up appears in your web browser, close the browser. If it will not close, restart your device.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Read the script",
+"narrator"
+],
+[
+"m0",
+"Hello, I'm calling from Technical Support. Your router is sending error messages and your internet will be disconnected in 24 hours. I can fix it now if you go to your computer and download a small support tool. Are you at your computer?",
+"caller"
+],
+[
+"f0",
+"Unexpected contact: your provider would not call you about errors like this.",
+"narrator"
+],
+[
+"f1",
+"Pressure: disconnection in 24 hours.",
+"narrator"
+],
+[
+"f2",
+"Request: install a \"support tool\", which gives them remote control.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A caller says they are from the police and you must pay a fine with gift cards today. What do you do?",
+"narrator"
+],
+[
+"o0",
+"Pay, to avoid arrest",
+"narrator"
+],
+[
+"o1",
+"Hang up. No genuine authority takes payment in gift cards",
+"narrator"
+],
+[
+"o2",
+"Ask for their badge number, then pay",
+"narrator"
+],
+[
+"w",
+"Gift cards are untraceable and are a scammer's favourite payment method. Real authorities never ask for them.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"After hanging up on a suspicious caller using your landline, what is the safest way to call your bank?",
+"narrator"
+],
+[
+"o0",
+"Use a different phone, or wait a few minutes before calling the number on your card",
+"narrator"
+],
+[
+"o1",
+"Redial straight away on the same landline",
+"narrator"
+],
+[
+"o2",
+"Call the number the caller gave you",
+"narrator"
+],
+[
+"w",
+"Criminals sometimes keep the line open. A different phone, or a short wait, avoids reaching them again.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"A caller asks you to install an app so they can fix a problem on your phone. What is the risk?",
+"narrator"
+],
+[
+"o0",
+"The app may give them control of your device and access to your banking",
+"narrator"
+],
+[
+"o1",
+"The app will slow down your phone",
+"narrator"
+],
+[
+"o2",
+"There is no risk if they sound professional",
+"narrator"
+],
+[
+"w",
+"Remote access apps let the caller see and control your screen. Only install them if you contacted a company you trust yourself.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Hang up and call back on a number you trust.",
+"narrator"
+],
+[
+"b0.1",
+"Use a different phone or wait a few minutes after a suspicious call.",
+"narrator"
+],
+[
+"b0.2",
+"Never install software because a caller or pop-up asks you to.",
+"narrator"
+]
+]
+},
+"2.4.1": {
+"op": [
+[
+"o",
+"Lesson one. Is this website real?.",
+"narrator"
+],
+[
+"k",
+"Copying a website takes minutes. Spotting the copy takes seconds.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Fake sites look perfect",
+"narrator"
+],
+[
+"b0",
+"Copying a website's design takes minutes. Fake shops, fake bank logins and fake government pages can look pixel-perfect. So the design tells you nothing.",
+"narrator"
+],
+[
+"b1",
+"What you can check is the web address. As you learned in Module 2.1, the part just before .com, .co dot uk, .in or similar shows who owns the site.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Lookalike addresses",
+"narrator"
+],
+[
+"b0",
+"Criminals register addresses that look almost right at a glance:",
+"narrator"
+],
+[
+"b1.0",
+"Swapped letters: larkfeild instead of larkfield.",
+"narrator"
+],
+[
+"b1.1",
+"Numbers for letters: 1 for l, 0 for o.",
+"narrator"
+],
+[
+"b1.2",
+"Extra words: larkfield support dot com, larkfield login dot net.",
+"narrator"
+],
+[
+"b1.3",
+"Different endings: larkfield dot co instead of larkfield dot com.",
+"narrator"
+],
+[
+"b2",
+"Good to know. For sites you use regularly, such as your bank, save a bookmark or use the official app. Then you never need to search or type the address again.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"The padlock does not mean safe",
+"narrator"
+],
+[
+"b0",
+"The padlock symbol in your browser means the connection is encrypted: nobody can read the data travelling between you and that website.",
+"narrator"
+],
+[
+"b1",
+"It does not mean the website is honest. Most scam websites have a padlock too, because getting one is free and easy.",
+"narrator"
+],
+[
+"b2",
+"A padlock means \"private connection\", not \"trustworthy website\".",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Beware sponsored search results",
+"narrator"
+],
+[
+"b0",
+"When you search for a company, the top results are often adverts. Criminals sometimes buy adverts that copy real companies, especially for banks, airlines, government services and customer support numbers.",
+"narrator"
+],
+[
+"b1",
+"Scroll past results labelled \"Sponsored\" or \"Ad\" when looking for an official website or phone number, or go to the address you already know.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"What does the padlock in your browser's address bar tell you?",
+"narrator"
+],
+[
+"o0",
+"Your connection to the site is encrypted, but the site itself could still be a scam",
+"narrator"
+],
+[
+"o1",
+"The website is safe to shop on",
+"narrator"
+],
+[
+"o2",
+"The website is approved by the government",
+"narrator"
+],
+[
+"w",
+"A padlock only protects data in transit. Scam sites routinely have one.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Fake websites can look identical to real ones. Check the address, not the design.",
+"narrator"
+],
+[
+"b0.1",
+"Watch for swapped letters, extra words and different endings.",
+"narrator"
+],
+[
+"b0.2",
+"A padlock does not make a website honest.",
+"narrator"
+],
+[
+"b0.3",
+"Use bookmarks or official apps for important sites, and be careful with sponsored results.",
+"narrator"
+]
+]
+},
+"2.4.2": {
+"op": [
+[
+"o",
+"Lesson two. Q R codes and fake adverts.",
+"narrator"
+],
+[
+"k",
+"Scan to pay. But where does this code really go?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Q R codes are just links",
+"narrator"
+],
+[
+"b0",
+"A Q R code is simply a web link in picture form. The problem is that you cannot read it before you scan it.",
+"narrator"
+],
+[
+"b1",
+"Criminals stick fake Q R codes on parking meters, electric car chargers, restaurant tables and posters, often right on top of the real one. They also put Q R codes in emails and letters, because security filters struggle to read them. This is sometimes called quishing.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Safer scanning",
+"narrator"
+],
+[
+"b0.0",
+"Check physical codes for a sticker placed over the original.",
+"narrator"
+],
+[
+"b0.1",
+"After scanning, read the web address your phone shows before opening it.",
+"narrator"
+],
+[
+"b0.2",
+"For parking and charging, use the official app or pay at the machine where possible.",
+"narrator"
+],
+[
+"b0.3",
+"Be extra suspicious of Q R codes in unexpected emails, letters or parcels.",
+"narrator"
+],
+[
+"b0.4",
+"Never enter payment or login details on a page you reached from a Q R code unless you are sure it is genuine.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Fake adverts on social media",
+"narrator"
+],
+[
+"b0",
+"Social media adverts promote fake shops, fake investment schemes and fake giveaways, sometimes using famous faces without permission. Some use AI-generated video of celebrities or news presenters.",
+"narrator"
+],
+[
+"b1",
+"An advert appearing on a well-known platform does not mean the platform has checked it.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Which Q R code situation is risky?",
+"narrator"
+],
+[
+"b0",
+"Tap the situation that should make you most suspicious.",
+"narrator"
+],
+[
+"m0",
+"Restaurant. A Q R code printed on the restaurant's menu opens the menu on the restaurant's own website.",
+"narrator"
+],
+[
+"m1",
+"Parking meter. A Q R code sticker on a parking meter opens a payment page called parkfast pay dot net. Underneath, the edge of another sticker is visible.",
+"narrator"
+],
+[
+"m2",
+"Your bank's letter. A letter you requested from your bank includes a Q R code to download its official app from your phone's app store.",
+"narrator"
+],
+[
+"w",
+"The parking meter is the risk: a sticker placed over another sticker, leading to an unfamiliar payment site. Use the official parking app or pay at the machine instead.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"You scan a Q R code on a parking meter. What should you check before paying?",
+"narrator"
+],
+[
+"o0",
+"The web address shown, and whether the code is a sticker over another one",
+"narrator"
+],
+[
+"o1",
+"That the page has a nice design",
+"narrator"
+],
+[
+"o2",
+"Nothing, Q R codes are always safe",
+"narrator"
+],
+[
+"w",
+"Q R codes are links. Check where they go before entering payment details.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"You need your airline's customer service number. What is the safest way to find it?",
+"narrator"
+],
+[
+"o0",
+"Use the airline's official app or the website address you already know",
+"narrator"
+],
+[
+"o1",
+"Ask in a social media comments section",
+"narrator"
+],
+[
+"o2",
+"Click the first search result, even if it says \"Sponsored\"",
+"narrator"
+],
+[
+"w",
+"Criminals buy adverts and post fake numbers in comments. Go straight to the official source.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Which web address is most likely to be fake, if the real shop is northgear dot com?",
+"narrator"
+],
+[
+"o0",
+"shop dot northgear dot com",
+"narrator"
+],
+[
+"o1",
+"northgear dot com slash sale",
+"narrator"
+],
+[
+"o2",
+"northgear outlet sale dot com",
+"narrator"
+],
+[
+"w",
+"Subdomains such as shop dot northgear dot com still belong to northgear dot com. A different address like northgear outlet sale dot com does not.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Q R codes are hidden links. Check the address before acting.",
+"narrator"
+],
+[
+"b0.1",
+"Watch for stickers on parking meters and chargers.",
+"narrator"
+],
+[
+"b0.2",
+"Adverts and sponsored results can be fake, even on trusted platforms.",
+"narrator"
+]
+]
+},
+"2.5.1": {
+"op": [
+[
+"o",
+"Lesson one. What AI changes.",
+"narrator"
+],
+[
+"k",
+"Voice cloned from a 30-second video. Face generated on a live call.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Better scams, same goal",
+"narrator"
+],
+[
+"b0",
+"AI tools help criminals in three main ways:",
+"narrator"
+],
+[
+"b1.0",
+"Writing: fluent, personalised messages in any language, with no spelling mistakes.",
+"narrator"
+],
+[
+"b1.1",
+"Voices: a convincing copy of someone's voice from a short clip, such as a social media video.",
+"narrator"
+],
+[
+"b1.2",
+"Faces and video: realistic images, fake profiles and even live video of a real person.",
+"narrator"
+],
+[
+"b2",
+"What AI does not change is the goal. The criminal still needs you to pay, click, share or install. So Stop, Check, then Act still works.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"A real case",
+"narrator"
+],
+[
+"b0",
+"In early 2024, an employee at the Hong Kong office of Arup, a large international engineering firm, joined a video call with what appeared to be the company's chief financial officer and several colleagues.",
+"narrator"
+],
+[
+"b1",
+"Every other person on the call was fake, created with AI. Following their instructions, the employee made 15 transfers totalling about 200 million Hong Kong dollars, roughly 25 million US dollars, before the fraud was discovered by contacting the company's headquarters.",
+"narrator"
+],
+[
+"b2",
+"The employee had been suspicious of the first message. The video call removed that doubt.",
+"narrator"
+],
+[
+"b3",
+"Seeing and hearing someone is no longer proof that it is really them.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Voice cloning at home",
+"narrator"
+],
+[
+"b0",
+"The same technology is used against families. A parent receives a call in their child's voice: crying, in trouble, needing money urgently. Sometimes a second voice takes over, claiming to be a police officer, lawyer or kidnapper.",
+"narrator"
+],
+[
+"b1",
+"The voice can be cloned from videos posted online. The panic is real, which is exactly what the criminal wants.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"In the Arup case, what finally revealed the fraud?",
+"narrator"
+],
+[
+"o0",
+"Contacting the company's headquarters through a normal route",
+"narrator"
+],
+[
+"o1",
+"The video quality was poor",
+"narrator"
+],
+[
+"o2",
+"The employee recognised a fake face",
+"narrator"
+],
+[
+"w",
+"The deepfakes were convincing. Checking through a separate, trusted route is what exposed the fraud.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"AI makes messages, voices and video more convincing.",
+"narrator"
+],
+[
+"b0.1",
+"The criminal's goal stays the same, so your routine still works.",
+"narrator"
+],
+[
+"b0.2",
+"A familiar face or voice is no longer proof of identity.",
+"narrator"
+]
+]
+},
+"2.5.2": {
+"op": [
+[
+"o",
+"Lesson two. Defending against AI scams.",
+"narrator"
+],
+[
+"k",
+"Seeing is no longer believing. So how do you know who is real?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Verify through a second channel",
+"narrator"
+],
+[
+"b0",
+"If a call, video or message asks for money or sensitive information, verify it in a different way:",
+"narrator"
+],
+[
+"b1.0",
+"Hang up and call the person on the number you already have saved.",
+"narrator"
+],
+[
+"b1.1",
+"Message them on a different app.",
+"narrator"
+],
+[
+"b1.2",
+"Contact another family member or colleague who is with them.",
+"narrator"
+],
+[
+"b2",
+"This simple step defeated the most sophisticated deepfake scams on record.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Agree a family code word",
+"narrator"
+],
+[
+"b0",
+"The FBI advises families to create a secret word or phrase that only they know, to confirm identity in an emergency.",
+"narrator"
+],
+[
+"b1",
+"Choose something that is not online anywhere: not a pet's name, birthday or street. Agree it in person. If someone calls claiming to be a relative in trouble, ask for the word.",
+"narrator"
+],
+[
+"b2",
+"Good to know. You will set up a full family plan in Chapter 5.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Clues that sometimes help",
+"narrator"
+],
+[
+"b0",
+"Deepfakes keep improving, so do not rely on spotting them. But these clues can raise your suspicion:",
+"narrator"
+],
+[
+"b1.0",
+"Lips slightly out of time with speech, or unnatural blinking.",
+"narrator"
+],
+[
+"b1.1",
+"Odd details: hands, teeth, ears, glasses, jewellery or shadows.",
+"narrator"
+],
+[
+"b1.2",
+"A flat or strangely even voice, or unusual word choices.",
+"narrator"
+],
+[
+"b1.3",
+"Reluctance to do something unpredictable, such as turning their head or answering a personal question.",
+"narrator"
+],
+[
+"b2",
+"Treat these as bonus clues. The real defence is checking through a second channel.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Reduce your voice footprint",
+"narrator"
+],
+[
+"b0",
+"You do not need to delete your social media. But small steps reduce what criminals can copy:",
+"narrator"
+],
+[
+"b1.0",
+"Review who can see videos where you or your children speak.",
+"narrator"
+],
+[
+"b1.1",
+"Set accounts with lots of family videos to private or friends-only.",
+"narrator"
+],
+[
+"b1.2",
+"Use the voicemail greeting your phone provides, rather than recording your own voice.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"You get a video call from your manager asking for an urgent, confidential payment. The face and voice look right. What do you do?",
+"narrator"
+],
+[
+"o0",
+"Ask them to show their ID card on camera",
+"narrator"
+],
+[
+"o1",
+"End the call and confirm with your manager through a separate, known channel",
+"narrator"
+],
+[
+"o2",
+"Make the payment, because you can see them",
+"narrator"
+],
+[
+"w",
+"Video can be faked. A separate check through a known route is the reliable defence.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"What makes a good family code word?",
+"narrator"
+],
+[
+"o0",
+"A random word or phrase agreed in person and never posted online",
+"narrator"
+],
+[
+"o1",
+"Your street name",
+"narrator"
+],
+[
+"o2",
+"Your pet's name",
+"narrator"
+],
+[
+"w",
+"Anything that appears online, like a pet's name, can be found by a criminal. The word must be secret.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Your mother receives a call in your voice saying you have been arrested and need money. What should she do first?",
+"narrator"
+],
+[
+"o0",
+"Pay, in case it is true",
+"narrator"
+],
+[
+"o1",
+"Ask the \"police officer\" on the line for advice",
+"narrator"
+],
+[
+"o2",
+"Hang up and call you on your normal number, or ask for the family code word",
+"narrator"
+],
+[
+"w",
+"Voice cloning makes the call sound real. Checking with you directly is the fastest way to know the truth.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Verify any request for money or information through a second channel.",
+"narrator"
+],
+[
+"b0.1",
+"Agree a family code word, in person, that is never online.",
+"narrator"
+],
+[
+"b0.2",
+"Deepfake clues help, but checking is the real defence.",
+"narrator"
+]
+]
+},
+"3.1.1": {
+"op": [
+[
+"o",
+"Lesson one. Fake shops and too-good deals.",
+"narrator"
+],
+[
+"k",
+"New phone. Half price. Only 2 left. Sound familiar?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"How fake shops work",
+"narrator"
+],
+[
+"b0",
+"Fake shops take your payment and send nothing, send a cheap copy, or simply collect your card details for later use. They often appear around big shopping events and holidays, and promote themselves through social media adverts and sponsored search results.",
+"narrator"
+],
+[
+"b1",
+"Many are built in minutes from templates, then shut down and reopened under a new name a few weeks later.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Warning signs of a fake shop",
+"narrator"
+],
+[
+"b0.0",
+"Prices far below everywhere else, especially for popular brands, electronics or concert tickets.",
+"narrator"
+],
+[
+"b0.1",
+"A very new website, with no history and no reviews outside the site itself.",
+"narrator"
+],
+[
+"b0.2",
+"Little contact information: no address, no phone number, only a form.",
+"narrator"
+],
+[
+"b0.3",
+"Payment by bank transfer, cryptocurrency or gift card only, or a discount for paying that way.",
+"narrator"
+],
+[
+"b0.4",
+"Copied text and photos, sometimes with the name of a different shop left in by mistake.",
+"narrator"
+],
+[
+"b0.5",
+"Countdown timers and \"only 2 left\" banners designed to rush you.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Check before you buy",
+"narrator"
+],
+[
+"b0",
+"Before buying from a shop you do not know:",
+"narrator"
+],
+[
+"b1.0",
+"Search for the shop's name plus words like \"reviews\" or \"scam\".",
+"narrator"
+],
+[
+"b1.1",
+"Look for independent reviews on other websites, not only reviews on the shop itself.",
+"narrator"
+],
+[
+"b1.2",
+"Check that a real address and customer service contact are listed.",
+"narrator"
+],
+[
+"b1.3",
+"Pay by credit card or a well-known payment service that offers buyer protection.",
+"narrator"
+],
+[
+"b2",
+"Good to know. Some countries offer free website-checking tools from consumer organisations. Your bank may also have advice on its website.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A website sells the latest phone at half the usual price, and offers an extra 10% off for paying by bank transfer. What is the biggest warning sign?",
+"narrator"
+],
+[
+"o0",
+"The website sells phones",
+"narrator"
+],
+[
+"o1",
+"The website has nice photos",
+"narrator"
+],
+[
+"o2",
+"The very low price combined with pressure to pay by bank transfer",
+"narrator"
+],
+[
+"w",
+"Bank transfers are hard to reverse. A shop that pushes you away from card payment is a strong warning sign.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Fake shops use low prices, adverts and urgency.",
+"narrator"
+],
+[
+"b0.1",
+"Check independent reviews and contact details before buying.",
+"narrator"
+],
+[
+"b0.2",
+"Pay with methods that offer buyer protection.",
+"narrator"
+]
+]
+},
+"3.1.2": {
+"op": [
+[
+"o",
+"Lesson two. Marketplace buying and selling.",
+"narrator"
+],
+[
+"k",
+"\"My courier will collect. Just click to accept payment.\" Spot the trick.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"When you are buying",
+"narrator"
+],
+[
+"b0",
+"Marketplaces connect you with private sellers, so protections are often weaker than in shops.",
+"narrator"
+],
+[
+"b1.0",
+"See the item in person where possible, especially for expensive items, and pay when you collect it.",
+"narrator"
+],
+[
+"b1.1",
+"Never pay a deposit to \"hold\" an item for someone you have not met.",
+"narrator"
+],
+[
+"b1.2",
+"Stay on the platform for messages and payments. Scammers often move you to another app or ask for payment outside the platform, where protections do not apply.",
+"narrator"
+],
+[
+"b1.3",
+"Be wary of rented homes and pets advertised at low prices with an urgent deposit. These are common scams.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"When you are selling",
+"narrator"
+],
+[
+"b0",
+"Sellers are targeted too:",
+"narrator"
+],
+[
+"b1.0",
+"Fake payment screenshots or emails claiming money has been sent. Always check your actual bank or payment app before handing anything over.",
+"narrator"
+],
+[
+"b1.1",
+"Overpayment: the buyer \"accidentally\" pays too much and asks you to refund the difference. The original payment later disappears.",
+"narrator"
+],
+[
+"b1.2",
+"\"Courier\" collection: a buyer cannot meet but will send a courier, and you need to pay a fee or click a link to \"receive\" the money.",
+"narrator"
+],
+[
+"b1.3",
+"Requests for codes: a buyer asks for a code sent to your phone \"to verify you are real\". This code is often used to take over your account.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"A buyer's message",
+"narrator"
+],
+[
+"m0",
+"A message from Buyer: Alex_88. Hi, I'll take the bike for the full price. I'm working away so my courier will collect. I've paid through the secure delivery service, just click here to accept the payment and confirm your bank details: secure delivery payments dot net",
+"narrator"
+],
+[
+"f0",
+"No viewing: the buyer does not want to see the item.",
+"narrator"
+],
+[
+"f1",
+"Unusual process: a \"secure delivery service\" you have never used.",
+"narrator"
+],
+[
+"f2",
+"Link outside the platform: leads to a fake payment page.",
+"narrator"
+],
+[
+"f3",
+"Request: your bank details, entered on a criminal's website.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A buyer sends a screenshot showing they have paid you. What should you do before handing over the item?",
+"narrator"
+],
+[
+"o0",
+"Ask them to send another screenshot",
+"narrator"
+],
+[
+"o1",
+"Trust the screenshot",
+"narrator"
+],
+[
+"o2",
+"Check that the money has actually arrived in your own bank or payment app",
+"narrator"
+],
+[
+"w",
+"Screenshots and emails are easy to fake. Only your own account shows the truth.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A seller asks you to pay a deposit by bank transfer to hold a rental flat you have not viewed. What is safest?",
+"narrator"
+],
+[
+"o0",
+"Pay quickly before someone else does",
+"narrator"
+],
+[
+"o1",
+"Pay half the deposit",
+"narrator"
+],
+[
+"o2",
+"Do not pay until you have viewed it and confirmed the landlord or agent is genuine",
+"narrator"
+],
+[
+"w",
+"Fake rental listings are common. Urgency and deposits for unseen property are major warning signs.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Why do scammers often ask to continue the conversation on a different messaging app?",
+"narrator"
+],
+[
+"o0",
+"Because the marketplace app is broken",
+"narrator"
+],
+[
+"o1",
+"Because it moves you away from the marketplace's protections and monitoring",
+"narrator"
+],
+[
+"o2",
+"Because it is faster",
+"narrator"
+],
+[
+"w",
+"Staying on the platform keeps you protected and leaves a record the platform can act on.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"When buying, see items in person and stay on the platform.",
+"narrator"
+],
+[
+"b0.1",
+"When selling, check your real account before handing anything over.",
+"narrator"
+],
+[
+"b0.2",
+"Never click payment links from buyers or share codes.",
+"narrator"
+]
+]
+},
+"3.2.1": {
+"op": [
+[
+"o",
+"Lesson one. How a romance scam unfolds.",
+"narrator"
+],
+[
+"k",
+"Week 1: good morning messages. Week 8: a request for money.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"It starts with kindness",
+"narrator"
+],
+[
+"b0",
+"Romance scammers build what feels like a real relationship, usually on dating apps, social media or even through a \"wrong number\" message. They are patient and attentive. Many work from scripts, sometimes in teams, and talk to many victims at once.",
+"narrator"
+],
+[
+"b1",
+"Their profile is often built with stolen or AI-generated photos, and a story that explains why they cannot meet: working overseas, on an oil rig, in the military, or travelling for business.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"The typical stages",
+"narrator"
+],
+[
+"b0.0",
+"Contact: a friendly message or a match.",
+"narrator"
+],
+[
+"b0.1",
+"Grooming: daily conversation, compliments, shared plans for the future. They quickly suggest moving to a private messaging app.",
+"narrator"
+],
+[
+"b0.2",
+"The crisis or opportunity: a medical bill, a stuck shipment, a travel fee, a legal problem, or an investment they want to share with you.",
+"narrator"
+],
+[
+"b0.3",
+"The ask: money, gift cards, cryptocurrency, or help receiving and sending money.",
+"narrator"
+],
+[
+"b0.4",
+"Repeat: more crises, each one more urgent. If you hesitate, they may express hurt, anger or threaten to end the relationship.",
+"narrator"
+],
+[
+"b1",
+"Never send money to someone you have only met online, however real the relationship feels.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"The investment twist",
+"narrator"
+],
+[
+"b0",
+"Increasingly, romance scams lead to investment fraud. The new partner shows you their trading success and offers to teach you. You invest small amounts on a platform they recommend and see impressive \"profits\". Then you are encouraged to invest more. When you try to withdraw, there are fees, taxes or excuses.",
+"narrator"
+],
+[
+"b1",
+"The platform is fake. The profits were never real. You will learn more in Module 3.3.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"After weeks of daily messages, an online partner you have never met asks for help paying a hospital bill abroad. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Send money, because you know them well",
+"narrator"
+],
+[
+"o1",
+"Send gift cards instead of cash",
+"narrator"
+],
+[
+"o2",
+"Do not send money, and talk to someone you trust about the situation",
+"narrator"
+],
+[
+"w",
+"Requests for money from someone you have not met in person are the defining sign of a romance scam.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Romance scammers are patient and build real-feeling relationships.",
+"narrator"
+],
+[
+"b0.1",
+"They always have a reason not to meet, and eventually a reason to need money.",
+"narrator"
+],
+[
+"b0.2",
+"Many romance scams now lead into fake investments.",
+"narrator"
+]
+]
+},
+"3.2.2": {
+"op": [
+[
+"o",
+"Lesson two. Warning signs and helping others.",
+"narrator"
+],
+[
+"k",
+"Same photo. Five different names. Here is how to tell.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Warning signs",
+"narrator"
+],
+[
+"b0.0",
+"They will not video call, or the video always fails, or looks oddly still.",
+"narrator"
+],
+[
+"b0.1",
+"Their photos appear elsewhere online under a different name. A reverse image search can show this.",
+"narrator"
+],
+[
+"b0.2",
+"They declare strong feelings very quickly.",
+"narrator"
+],
+[
+"b0.3",
+"Their story has small inconsistencies.",
+"narrator"
+],
+[
+"b0.4",
+"They ask you to keep the relationship or the money secret.",
+"narrator"
+],
+[
+"b0.5",
+"They want payment in gift cards, cryptocurrency or transfers to other people.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Helping someone you are worried about",
+"narrator"
+],
+[
+"b0",
+"If you think a friend or relative is in a romance scam, approach gently. They may feel love, shame or anger, and the scammer may have warned them that family will not understand.",
+"narrator"
+],
+[
+"b1.0",
+"Listen without judging or mocking.",
+"narrator"
+],
+[
+"b1.1",
+"Ask open questions: \"Have you met in person?\" \"Have they asked for money?\"",
+"narrator"
+],
+[
+"b1.2",
+"Offer to do a reverse image search together.",
+"narrator"
+],
+[
+"b1.3",
+"Encourage them to stop sending money and to speak to their bank.",
+"narrator"
+],
+[
+"b1.4",
+"Report the profile to the platform and the scam to the authorities.",
+"narrator"
+],
+[
+"b2",
+"Remind them that these scams are run by professionals, and that it is not their fault.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Try a reverse image search",
+"narrator"
+],
+[
+"b0",
+"Knowing how to do this helps you and others.",
+"narrator"
+],
+[
+"b1.0",
+"Save or screenshot a profile photo.",
+"narrator"
+],
+[
+"b1.1",
+"Open an image search tool, such as Google Lens or a similar service in your browser.",
+"narrator"
+],
+[
+"b1.2",
+"Upload the photo and look for the same image under different names.",
+"narrator"
+],
+[
+"b1.3",
+"If the same face appears with other names, that is a strong sign the profile is fake.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What is a reverse image search useful for?",
+"narrator"
+],
+[
+"o0",
+"Making photos clearer",
+"narrator"
+],
+[
+"o1",
+"Finding out if a profile photo appears elsewhere under different names",
+"narrator"
+],
+[
+"o2",
+"Hiding your own photos",
+"narrator"
+],
+[
+"w",
+"Romance scammers often steal photos. Finding them elsewhere is strong evidence of a fake profile.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Your aunt says her online partner will finally visit, but first needs money for a visa. She is offended when you question it. What is the best approach?",
+"narrator"
+],
+[
+"o0",
+"Ignore it, it is her business",
+"narrator"
+],
+[
+"o1",
+"Listen calmly, ask open questions, and help her check the facts without judgement",
+"narrator"
+],
+[
+"o2",
+"Tell her she is foolish",
+"narrator"
+],
+[
+"w",
+"Judgement makes people defensive. Patient, kind support gives them space to see the warning signs.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Which request should end any online relationship conversation about money?",
+"narrator"
+],
+[
+"o0",
+"\"What are your hobbies?\"",
+"narrator"
+],
+[
+"o1",
+"\"Can we talk on the phone?\"",
+"narrator"
+],
+[
+"o2",
+"\"Please keep this between us and send it in gift cards\"",
+"narrator"
+],
+[
+"w",
+"Secrecy and untraceable payment methods are hallmarks of scams.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Watch for no video calls, stolen photos, fast feelings and secrecy.",
+"narrator"
+],
+[
+"b0.1",
+"Support others with patience, not judgement.",
+"narrator"
+],
+[
+"b0.2",
+"Reverse image searches can expose fake profiles.",
+"narrator"
+]
+]
+},
+"3.3.1": {
+"op": [
+[
+"o",
+"Lesson one. How investment scams work.",
+"narrator"
+],
+[
+"k",
+"Balance: up 340% this month. Withdrawals: unavailable.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"The biggest losses",
+"narrator"
+],
+[
+"b0",
+"In the FBI's 2025 Internet Crime Report, investment fraud caused the largest losses of any category in the United States: about 8.6 billion US dollars. Cryptocurrency investment fraud alone accounted for about 7.2 billion US dollars.",
+"narrator"
+],
+[
+"b1",
+"Similar patterns are reported by authorities in the UK, Europe, India and Australia. These scams often take life savings and pensions.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"How they find you",
+"narrator"
+],
+[
+"b0",
+"Investment scams start in many places:",
+"narrator"
+],
+[
+"b1.0",
+"Social media adverts, often with AI-generated videos of celebrities or business leaders recommending a scheme.",
+"narrator"
+],
+[
+"b1.1",
+"Group chats on messaging apps, full of members celebrating profits. Many members are fake.",
+"narrator"
+],
+[
+"b1.2",
+"Romance or friendship, as you saw in the previous module.",
+"narrator"
+],
+[
+"b1.3",
+"Cold calls and emails offering exclusive opportunities.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"The fake platform",
+"narrator"
+],
+[
+"b0",
+"Most modern investment scams use a professional-looking website or app. You deposit money and see your balance grow quickly. You may even be allowed to withdraw a small amount, to build trust.",
+"narrator"
+],
+[
+"b1",
+"Then you are encouraged to invest more. When you try to take out a larger sum, problems begin: \"tax\", \"fees\", \"account upgrades\" or \"verification\" must be paid first. Every payment brings a new excuse.",
+"narrator"
+],
+[
+"b2",
+"The numbers on a fake platform are just numbers on a screen. The money has already gone.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"You invested a small amount and your balance doubled in a week. Now the platform says you must pay a 20% \"release fee\" before withdrawing. What is happening?",
+"narrator"
+],
+[
+"o0",
+"You should pay quickly before the fee rises",
+"narrator"
+],
+[
+"o1",
+"The platform is following normal rules",
+"narrator"
+],
+[
+"o2",
+"This is a classic sign of a fake platform. Stop paying and seek help",
+"narrator"
+],
+[
+"w",
+"Genuine investments do not require upfront fees to release your own money. Each fee leads to another.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Investment scams cause the largest losses of any scam type.",
+"narrator"
+],
+[
+"b0.1",
+"They start with adverts, group chats, relationships and cold contact.",
+"narrator"
+],
+[
+"b0.2",
+"Fake platforms show fake profits, then demand fees to withdraw.",
+"narrator"
+]
+]
+},
+"3.3.2": {
+"op": [
+[
+"o",
+"Lesson two. Checking an investment.",
+"narrator"
+],
+[
+"k",
+"A famous face says invest now. Check before you trust.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Warning signs",
+"narrator"
+],
+[
+"b0.0",
+"Guaranteed or very high returns with \"no risk\".",
+"narrator"
+],
+[
+"b0.1",
+"Pressure to decide quickly, or an \"exclusive\" offer for a lucky few.",
+"narrator"
+],
+[
+"b0.2",
+"Celebrity endorsements in adverts or videos.",
+"narrator"
+],
+[
+"b0.3",
+"Payment in cryptocurrency, or to a personal account.",
+"narrator"
+],
+[
+"b0.4",
+"Someone you met online acting as your mentor or coach.",
+"narrator"
+],
+[
+"b0.5",
+"Remote access requested to \"help set up your account\".",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"How to check",
+"narrator"
+],
+[
+"b0",
+"Before investing with any company or platform:",
+"narrator"
+],
+[
+"b1.0",
+"Check whether it is authorised by your country's financial regulator. Most regulators have a free online register, and many publish warning lists of known scam firms.",
+"narrator"
+],
+[
+"b1.1",
+"Search the company name with \"scam\", \"review\" and \"complaints\".",
+"narrator"
+],
+[
+"b1.2",
+"Talk to someone independent: a trusted friend, your bank or a regulated financial adviser.",
+"narrator"
+],
+[
+"b1.3",
+"Never invest because of an advert on social media, however famous the face in it.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Beware recovery scams",
+"narrator"
+],
+[
+"b0",
+"After losing money, victims are often contacted by someone offering to recover it, for a fee. They may claim to be lawyers, investigators, government agencies or \"crypto recovery experts\". Some say they are working with the police.",
+"narrator"
+],
+[
+"b1",
+"These are almost always the same criminals, or their partners, returning for more.",
+"narrator"
+],
+[
+"b2",
+"Genuine authorities will not charge you a fee to recover lost money.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"An advert on social media shows a famous business leader recommending a new trading platform. What should you assume?",
+"narrator"
+],
+[
+"o0",
+"It is likely a scam, possibly using an AI-generated video",
+"narrator"
+],
+[
+"o1",
+"It must be genuine because it is on a big platform",
+"narrator"
+],
+[
+"o2",
+"It is safe if the video looks real",
+"narrator"
+],
+[
+"w",
+"Fake celebrity endorsements, often using deepfakes, are one of the most common ways investment scams find victims.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"What is the best first check before investing with a company?",
+"narrator"
+],
+[
+"o0",
+"See if it offers a bonus for signing up",
+"narrator"
+],
+[
+"o1",
+"Check that it is authorised on your country's financial regulator register",
+"narrator"
+],
+[
+"o2",
+"Look at its social media followers",
+"narrator"
+],
+[
+"w",
+"Regulators keep official registers and warning lists. Followers and bonuses are easy to fake.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"After losing money to a scam, you get a call offering to recover it for an upfront fee. What is this likely to be?",
+"narrator"
+],
+[
+"o0",
+"Your bank helping you",
+"narrator"
+],
+[
+"o1",
+"A recovery scam targeting you a second time",
+"narrator"
+],
+[
+"o2",
+"A genuine recovery service",
+"narrator"
+],
+[
+"w",
+"Recovery scams target people who have already lost money. Do not pay anyone to recover funds.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Guaranteed returns, pressure, celebrity ads and online mentors are warning signs.",
+"narrator"
+],
+[
+"b0.1",
+"Check your financial regulator's register before investing.",
+"narrator"
+],
+[
+"b0.2",
+"Anyone charging a fee to recover lost money is almost certainly a scammer.",
+"narrator"
+]
+]
+},
+"3.4.1": {
+"op": [
+[
+"o",
+"Lesson one. Fake jobs and task scams.",
+"narrator"
+],
+[
+"k",
+"\"Earn money in 1 hour a day. No experience needed.\" What is the catch?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Offers that find you",
+"narrator"
+],
+[
+"b0",
+"Genuine employers rarely contact strangers on messaging apps with job offers. Scam job offers often arrive unexpectedly by text or WhatsApp: \"Hi, I'm a recruiter, we have a flexible online job paying well for 1 hour a day.\"",
+"narrator"
+],
+[
+"b1",
+"Other fake jobs appear on genuine job sites, with real-looking company names.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"The task scam",
+"narrator"
+],
+[
+"b0",
+"A common scam asks you to complete simple online \"tasks\": liking videos, rating products or boosting apps. You are added to a group chat where others celebrate their earnings.",
+"narrator"
+],
+[
+"b1",
+"At first you are paid small amounts. Then you are told to pay in to unlock higher-paying task sets, often using cryptocurrency. Your account shows growing earnings, but to withdraw you must pay more. It never ends.",
+"narrator"
+],
+[
+"b2",
+"A real job never asks you to pay to work or to unlock your earnings.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Other fake job warning signs",
+"narrator"
+],
+[
+"b0.0",
+"Interviews only by text chat, with no video or phone call.",
+"narrator"
+],
+[
+"b0.1",
+"Very high pay for easy work.",
+"narrator"
+],
+[
+"b0.2",
+"Requests for your bank details, ID documents or payment before you have a signed contract.",
+"narrator"
+],
+[
+"b0.3",
+"Upfront fees for training, equipment, visas or background checks.",
+"narrator"
+],
+[
+"b0.4",
+"Being sent a cheque to buy equipment and asked to send back the difference.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A new online job pays you small amounts for rating products, then says you must deposit money to unlock a bonus task. What is this?",
+"narrator"
+],
+[
+"o0",
+"A task scam. Stop and do not deposit anything",
+"narrator"
+],
+[
+"o1",
+"A good chance to earn more",
+"narrator"
+],
+[
+"o2",
+"A normal probation period",
+"narrator"
+],
+[
+"w",
+"Paying to unlock work or earnings is the defining sign of a task scam.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Unexpected job offers on messaging apps are a major warning sign.",
+"narrator"
+],
+[
+"b0.1",
+"Task scams pay small amounts first, then demand deposits.",
+"narrator"
+],
+[
+"b0.2",
+"Real employers do not ask you to pay to work.",
+"narrator"
+]
+]
+},
+"3.4.2": {
+"op": [
+[
+"o",
+"Lesson two. Never be a money mule.",
+"narrator"
+],
+[
+"k",
+"\"Just let money pass through your account.\" It is not as harmless as it sounds.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"What is a money mule?",
+"narrator"
+],
+[
+"b0",
+"A money mule is someone who lets criminals move money through their bank account, often without understanding it is a crime.",
+"narrator"
+],
+[
+"b1",
+"Criminals need ordinary bank accounts to move stolen money and hide where it came from. They recruit people with offers like \"earn money by receiving and forwarding payments\", \"payment processing agent\", or simply \"lend me your account for a few days\".",
+"narrator"
+],
+[
+"b2",
+"Students, young people and people new to a country are common targets.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Why it matters",
+"narrator"
+],
+[
+"b0",
+"Letting your account be used to move criminal money is money laundering in many countries, even if you did not know where the money came from. Consequences can include:",
+"narrator"
+],
+[
+"b1.0",
+"Your bank account being closed.",
+"narrator"
+],
+[
+"b1.1",
+"Difficulty opening accounts, getting a phone contract or a loan for years.",
+"narrator"
+],
+[
+"b1.2",
+"Criminal prosecution.",
+"narrator"
+],
+[
+"b2",
+"And the money you move often came from other scam victims.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Safe habits when job hunting",
+"narrator"
+],
+[
+"b0.0",
+"Research the company independently, using its official website and phone number.",
+"narrator"
+],
+[
+"b0.1",
+"Prefer roles where you meet or video call a real person.",
+"narrator"
+],
+[
+"b0.2",
+"Never share your bank login, card or PIN with an employer.",
+"narrator"
+],
+[
+"b0.3",
+"Never receive money into your account to forward it to others.",
+"narrator"
+],
+[
+"b0.4",
+"If something feels wrong, stop and ask someone you trust.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A \"recruiter\" offers you a commission to receive payments into your account and forward them to other accounts. What is this?",
+"narrator"
+],
+[
+"o0",
+"Money mule recruitment, which can be a serious crime",
+"narrator"
+],
+[
+"o1",
+"An easy part-time job",
+"narrator"
+],
+[
+"o2",
+"A normal finance role",
+"narrator"
+],
+[
+"w",
+"Moving money for others through your own account is how criminals launder stolen money.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Which job offer detail is the biggest warning sign?",
+"narrator"
+],
+[
+"o0",
+"A clear job description",
+"narrator"
+],
+[
+"o1",
+"The company has an office address",
+"narrator"
+],
+[
+"o2",
+"You must pay for training before you can start",
+"narrator"
+],
+[
+"w",
+"Upfront fees for training, equipment or checks are a classic fake job sign.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"A friend says you can earn quick money by \"lending\" your bank account for a few days. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Refuse, because it could make you part of money laundering",
+"narrator"
+],
+[
+"o1",
+"Agree, it is only for a few days",
+"narrator"
+],
+[
+"o2",
+"Agree, but only for small amounts",
+"narrator"
+],
+[
+"w",
+"Any arrangement where others control or use your account is a serious risk, both financially and legally.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Never let anyone use your bank account to move money.",
+"narrator"
+],
+[
+"b0.1",
+"Money muling can lead to account closure and prosecution.",
+"narrator"
+],
+[
+"b0.2",
+"Research employers independently and never pay to get a job.",
+"narrator"
+]
+]
+},
+"4.1.1": {
+"op": [
+[
+"o",
+"Lesson one. How passwords get stolen.",
+"narrator"
+],
+[
+"k",
+"1 leaked password. Tested on five oh oh websites. Automatically.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Four common ways",
+"narrator"
+],
+[
+"b0",
+"Criminals rarely \"guess\" your password by hand. They use:",
+"narrator"
+],
+[
+"b1.0",
+"Data breaches: a website is hacked and its list of emails and passwords is leaked or sold.",
+"narrator"
+],
+[
+"b1.1",
+"Phishing: you type your password into a fake login page.",
+"narrator"
+],
+[
+"b1.2",
+"Guessing tools: software that tries common passwords like \"123456\", \"password\" or \"football1\" against many accounts.",
+"narrator"
+],
+[
+"b1.3",
+"Malware: harmful software on a device that records what you type.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Credential stuffing",
+"narrator"
+],
+[
+"b0",
+"When passwords leak, criminals feed the email and password pairs into automated tools that try them on hundreds of other websites. This is called credential stuffing.",
+"narrator"
+],
+[
+"b1",
+"If you used the same password on a small website that was breached and on your email, the criminal now has your email too. From there, they can reset the passwords of your other accounts.",
+"narrator"
+],
+[
+"b2",
+"One reused password can unlock your whole digital life.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Your password for a small online forum leaks in a data breach. You use the same password for your email. What is the risk?",
+"narrator"
+],
+[
+"o0",
+"Criminals can use it to get into your email, and from there reset other accounts",
+"narrator"
+],
+[
+"o1",
+"Only the forum account is affected",
+"narrator"
+],
+[
+"o2",
+"None, the forum is not important",
+"narrator"
+],
+[
+"w",
+"Credential stuffing tools automatically try leaked passwords on email, banking and shopping sites.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Passwords are stolen through breaches, phishing, guessing tools and malware.",
+"narrator"
+],
+[
+"b0.1",
+"Leaked passwords are tested automatically on many other sites.",
+"narrator"
+],
+[
+"b0.2",
+"Reusing passwords lets one breach spread to all your accounts.",
+"narrator"
+]
+]
+},
+"4.1.2": {
+"op": [
+[
+"o",
+"Lesson two. What makes a password strong.",
+"narrator"
+],
+[
+"k",
+"P@ssw0rd! is weak. Three random words are strong. Here is why.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Length beats complexity",
+"narrator"
+],
+[
+"b0",
+"For years we were told to use short passwords full of symbols, like P@ssw0rd!, and to change them every few months. Research showed this made passwords harder to remember but not much harder for computers to crack.",
+"narrator"
+],
+[
+"b1",
+"Current standards have changed. The US National Institute of Standards and Technology (NIST), whose guidance is used around the world, now says:",
+"narrator"
+],
+[
+"b2.0",
+"Length matters most. Where a password is the only thing protecting an account, it should be at least 15 characters.",
+"narrator"
+],
+[
+"b2.1",
+"No forced complexity rules. Mixing symbols and numbers is optional, not required.",
+"narrator"
+],
+[
+"b2.2",
+"No routine changes. Change a password when there is a reason, such as a breach, not on a timer.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Three random words",
+"narrator"
+],
+[
+"b0",
+"The UK's National Cyber Security Centre recommends a simple method: combine three random words.",
+"narrator"
+],
+[
+"b1",
+"For example: lantern harbour biscuit or CopperRainTulip. These are long, hard for computers to guess, and easy for you to remember.",
+"narrator"
+],
+[
+"b2",
+"Avoid words that relate to you, such as your children's names, your football team or your birthday, because these can be found online.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Unique for every important account",
+"narrator"
+],
+[
+"b0",
+"The most important rule is that every important account has its own password. At minimum, make these unique:",
+"narrator"
+],
+[
+"b1.0",
+"Your main email account.",
+"narrator"
+],
+[
+"b1.1",
+"Your bank and payment accounts.",
+"narrator"
+],
+[
+"b1.2",
+"Your phone account, such as Apple ID or Google account.",
+"narrator"
+],
+[
+"b1.3",
+"Your main social media accounts.",
+"narrator"
+],
+[
+"b1.4",
+"Your main shopping accounts that store card details.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"According to current NIST guidance, which of these is the strongest choice for an account protected only by a password?",
+"narrator"
+],
+[
+"o0",
+"Summer2026",
+"narrator"
+],
+[
+"o1",
+"harbour lantern biscuit",
+"narrator"
+],
+[
+"o2",
+"Tr0ub4dor!",
+"narrator"
+],
+[
+"w",
+"Length matters most. Three random words give a long password that is easy to remember. \"Summer2026\" is a common pattern guessing tools try early.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Long passwords are stronger than short complex ones.",
+"narrator"
+],
+[
+"b0.1",
+"Three random words are an easy way to make a strong password.",
+"narrator"
+],
+[
+"b0.2",
+"Every important account needs its own unique password.",
+"narrator"
+]
+]
+},
+"4.1.3": {
+"op": [
+[
+"o",
+"Lesson three. Password managers.",
+"narrator"
+],
+[
+"k",
+"Dozens of accounts. One password to remember. Here is how.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"The easy way to be secure",
+"narrator"
+],
+[
+"b0",
+"Nobody can remember dozens of unique passwords. A password manager remembers them for you.",
+"narrator"
+],
+[
+"b1",
+"It is an app that stores your passwords in an encrypted vault, protected by one strong main password. It can create long random passwords, fill them in automatically, and warn you about reused or leaked ones.",
+"narrator"
+],
+[
+"b2",
+"Most phones and browsers include one already: Apple Passwords on iPhone, Google Password Manager on Android and Chrome, and others in Microsoft Edge and Firefox. Independent password managers are also available.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"A bonus protection against phishing",
+"narrator"
+],
+[
+"b0",
+"A password manager only fills in your password on the real website it was saved for. If you land on a fake page that looks like your bank, it will not offer to fill anything in.",
+"narrator"
+],
+[
+"b1",
+"That silence is a helpful warning sign.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Common worries",
+"narrator"
+],
+[
+"b0.0",
+"\"What if the password manager is hacked?\" Reputable managers encrypt your vault so that even the company cannot read it. The risk of reusing passwords is far higher.",
+"narrator"
+],
+[
+"b0.1",
+"\"What if I forget the main password?\" Choose three random words you will remember, and set up the recovery options the app offers.",
+"narrator"
+],
+[
+"b0.2",
+"\"Is it safe to let my browser save passwords?\" Yes, for most people, as long as your device has a screen lock and your account has 2-step verification.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Check your passwords",
+"narrator"
+],
+[
+"b0.0",
+"Open your phone or browser's password manager. On iPhone, open the Passwords app. On Android or Chrome, go to Google Password Manager.",
+"narrator"
+],
+[
+"b0.1",
+"Look for a security recommendations or password checkup section.",
+"narrator"
+],
+[
+"b0.2",
+"Note any accounts marked as reused or compromised.",
+"narrator"
+],
+[
+"b0.3",
+"Change the password for your email account first, then your bank and phone account.",
+"narrator"
+],
+[
+"b0.4",
+"Optional: check your email address at haveibeenpwned dot com to see which breaches it appears in.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"What is the main benefit of a password manager?",
+"narrator"
+],
+[
+"o0",
+"It stops all phishing emails",
+"narrator"
+],
+[
+"o1",
+"It means you only need one password for every site",
+"narrator"
+],
+[
+"o2",
+"It lets you use a different strong password on every site without remembering them",
+"narrator"
+],
+[
+"w",
+"You remember one strong main password, and the manager handles a unique password for every account.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"When should you change a password, according to current guidance?",
+"narrator"
+],
+[
+"o0",
+"Every 30 days",
+"narrator"
+],
+[
+"o1",
+"Never",
+"narrator"
+],
+[
+"o2",
+"When there is a reason, such as a breach or suspected compromise",
+"narrator"
+],
+[
+"w",
+"Routine forced changes lead to weaker passwords. Change them when there is a reason to.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Your password manager does not offer to fill in your bank password on a page that looks exactly like your bank. What might this mean?",
+"narrator"
+],
+[
+"o0",
+"You need to update your bank app",
+"narrator"
+],
+[
+"o1",
+"The password manager is broken",
+"narrator"
+],
+[
+"o2",
+"The page may be a fake site with a different web address",
+"narrator"
+],
+[
+"w",
+"Password managers match the real web address. If it stays silent, check the address carefully.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"A password manager creates, stores and fills unique passwords.",
+"narrator"
+],
+[
+"b0.1",
+"It can help reveal fake websites.",
+"narrator"
+],
+[
+"b0.2",
+"Start with your email, bank and phone accounts.",
+"narrator"
+]
+]
+},
+"4.2.1": {
+"op": [
+[
+"o",
+"Lesson one. How 2-step verification works.",
+"narrator"
+],
+[
+"k",
+"Password stolen. Sign-in blocked. Second step required.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Something you know, something you have",
+"narrator"
+],
+[
+"b0",
+"2-step verification (also called two-factor or multi-factor authentication) means you need two different things to sign in: usually your password plus a code or approval from your phone.",
+"narrator"
+],
+[
+"b1",
+"A criminal with your stolen password still cannot get in, because they do not have your phone.",
+"narrator"
+],
+[
+"b2",
+"National cyber agencies, including the UK's NCSC and the US CISA, list turning it on as one of the most important steps anyone can take.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"The options, from good to best",
+"narrator"
+],
+[
+"b0.0",
+"Text message codes: a code is sent by S M S. Much better than nothing, but texts can be intercepted, or your number can be moved to a criminal's SIM card.",
+"narrator"
+],
+[
+"b0.1",
+"Authenticator apps: an app on your phone shows a code that changes every 30 seconds. Stronger than text messages.",
+"narrator"
+],
+[
+"b0.2",
+"Push approvals: your phone asks \"Is this you trying to sign in?\" Convenient, but only approve requests you started yourself.",
+"narrator"
+],
+[
+"b0.3",
+"Passkeys and security keys: the strongest option, covered in the next lesson.",
+"narrator"
+],
+[
+"b1",
+"Good to know. Use the strongest option each account offers, but any 2-step verification is far better than none.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Start with your email",
+"narrator"
+],
+[
+"b0",
+"Your email account is the master key, so protect it first. Then your bank, phone account (Apple or Google), social media and shopping accounts.",
+"narrator"
+],
+[
+"b1",
+"Many services call this setting 2-step verification, two-factor authentication or 2FA. You will usually find it under Security or Sign-in and security.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Turn on 2-step verification for your email",
+"narrator"
+],
+[
+"b0.0",
+"Open your email account's Settings or Account page.",
+"narrator"
+],
+[
+"b0.1",
+"Find Security or Sign-in and security.",
+"narrator"
+],
+[
+"b0.2",
+"Select 2-step verification and follow the steps.",
+"narrator"
+],
+[
+"b0.3",
+"Choose an authenticator app or passkey if offered. If not, text messages are fine.",
+"narrator"
+],
+[
+"b0.4",
+"Save the backup codes somewhere safe, such as your password manager or a printed copy at home.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Why does 2-step verification stop criminals who have stolen your password?",
+"narrator"
+],
+[
+"o0",
+"It hides your email address",
+"narrator"
+],
+[
+"o1",
+"It changes your password automatically",
+"narrator"
+],
+[
+"o2",
+"They also need something you have, such as your phone, to sign in",
+"narrator"
+],
+[
+"w",
+"A password alone is no longer enough. The second step requires something the criminal does not have.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"2-step verification requires a second thing, usually your phone, to sign in.",
+"narrator"
+],
+[
+"b0.1",
+"Authenticator apps and passkeys are stronger than text codes.",
+"narrator"
+],
+[
+"b0.2",
+"Protect your email account first.",
+"narrator"
+]
+]
+},
+"4.2.2": {
+"op": [
+[
+"o",
+"Lesson two. Passkeys.",
+"narrator"
+],
+[
+"k",
+"No password to type. Nothing to steal.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"What is a passkey?",
+"narrator"
+],
+[
+"b0",
+"A passkey lets you sign in using your phone or computer's screen lock, such as your fingerprint, face or PIN, instead of typing a password.",
+"narrator"
+],
+[
+"b1",
+"Passkeys are supported by Apple, Google and Microsoft, and a growing number of websites and apps. They were developed by an industry group called the FIDO Alliance.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Why passkeys resist phishing",
+"narrator"
+],
+[
+"b0",
+"A passkey is tied to the real website it was created for. If you visit a fake site, your device simply will not use the passkey there. There is no password for you to type into a fake page, and nothing for criminals to steal from a breach.",
+"narrator"
+],
+[
+"b1",
+"This makes passkeys one of the strongest protections available today, and they are often easier than passwords.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Using passkeys",
+"narrator"
+],
+[
+"b0",
+"When a site offers to \"Create a passkey\", accept it. Your passkey is usually saved in your phone's password manager and synced to your other devices.",
+"narrator"
+],
+[
+"b1",
+"Keep your phone's screen lock strong, because it now protects your passkeys too.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What makes passkeys especially strong against phishing?",
+"narrator"
+],
+[
+"o0",
+"They only work on the real website they were created for",
+"narrator"
+],
+[
+"o1",
+"They are very long passwords",
+"narrator"
+],
+[
+"o2",
+"They change every day",
+"narrator"
+],
+[
+"w",
+"A fake website cannot use your passkey, so there is nothing to type in and nothing to steal.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Passkeys use your device's screen lock instead of a password.",
+"narrator"
+],
+[
+"b0.1",
+"They only work on the genuine website, so they resist phishing.",
+"narrator"
+],
+[
+"b0.2",
+"Accept passkeys when a site offers them.",
+"narrator"
+]
+]
+},
+"4.2.3": {
+"op": [
+[
+"o",
+"Lesson three. How criminals try to get around it.",
+"narrator"
+],
+[
+"k",
+"\"Please read me the code we just sent you.\" Never.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Asking for your code",
+"narrator"
+],
+[
+"b0",
+"If criminals have your password but not your second step, they try to get it from you. They call pretending to be your bank, or message pretending to be a friend, and ask you to read out a code.",
+"narrator"
+],
+[
+"b1",
+"A code sent to you is for you alone. Nobody genuine will ever ask you to share it.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Approval fatigue",
+"narrator"
+],
+[
+"b0",
+"With push approvals, criminals who have your password may trigger many sign-in requests, hoping you tap \"Approve\" by mistake or just to make them stop.",
+"narrator"
+],
+[
+"b1",
+"Never approve a sign-in you did not start. If you get unexpected requests, change your password, because someone has it.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"SIM swap",
+"narrator"
+],
+[
+"b0",
+"In a SIM swap, a criminal convinces your mobile provider to move your number to their SIM card. Your text codes then go to them.",
+"narrator"
+],
+[
+"b1",
+"Signs include your phone suddenly losing signal for no reason. Protect yourself by:",
+"narrator"
+],
+[
+"b2.0",
+"Setting a PIN or password on your mobile phone account with your provider, if they offer it.",
+"narrator"
+],
+[
+"b2.1",
+"Using authenticator apps or passkeys instead of text messages where possible.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"You receive five sign-in approval requests on your phone that you did not start. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Deny them all and change that account's password",
+"narrator"
+],
+[
+"o1",
+"Approve one to make them stop",
+"narrator"
+],
+[
+"o2",
+"Ignore them and do nothing",
+"narrator"
+],
+[
+"w",
+"Unexpected requests mean someone has your password. Deny them and change it.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Someone calling from \"your bank\" asks you to read out the code they just texted you. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Refuse and hang up. Codes must never be shared",
+"narrator"
+],
+[
+"o1",
+"Read out half of it",
+"narrator"
+],
+[
+"o2",
+"Read it out, they are the bank",
+"narrator"
+],
+[
+"w",
+"Your bank will never ask for a one-time code. Sharing it usually lets the criminal sign in or approve a payment.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Your phone suddenly shows \"No service\" and you cannot make calls, though others nearby can. What could this be a sign of?",
+"narrator"
+],
+[
+"o0",
+"A full memory card",
+"narrator"
+],
+[
+"o1",
+"A normal software update",
+"narrator"
+],
+[
+"o2",
+"A possible SIM swap. Contact your mobile provider from another phone",
+"narrator"
+],
+[
+"w",
+"Losing service unexpectedly can mean your number has been moved to another SIM. Act quickly.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Never share sign-in codes or approve requests you did not start.",
+"narrator"
+],
+[
+"b0.1",
+"Protect your mobile account with a PIN to prevent SIM swaps.",
+"narrator"
+],
+[
+"b0.2",
+"Prefer authenticator apps or passkeys over text codes.",
+"narrator"
+]
+]
+},
+"4.3.1": {
+"op": [
+[
+"o",
+"Lesson one. Updates and screen locks.",
+"narrator"
+],
+[
+"k",
+"Security update available. Criminals have already read it.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Updates close the doors",
+"narrator"
+],
+[
+"b0",
+"Software has weaknesses. When a company discovers one, it releases an update to fix it. Criminals study these updates to learn which weaknesses exist, then target devices that have not been updated.",
+"narrator"
+],
+[
+"b1",
+"That is why automatic updates matter. Turn them on for your phone, computer, browser and apps.",
+"narrator"
+],
+[
+"b2",
+"Devices that are too old to receive updates become steadily less safe. If your phone or computer no longer gets security updates, plan to replace it.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Screen locks",
+"narrator"
+],
+[
+"b0",
+"A screen lock protects everything on your phone if it is lost or stolen. Use:",
+"narrator"
+],
+[
+"b1.0",
+"A 6-digit PIN or longer, not 4 digits, and not 123456 or your birthday.",
+"narrator"
+],
+[
+"b1.1",
+"Face or fingerprint unlock for convenience.",
+"narrator"
+],
+[
+"b1.2",
+"Auto-lock after one minute or less.",
+"narrator"
+],
+[
+"b2",
+"Many phones also let you turn on extra protection against thieves who watch you type your PIN in public, then steal the phone. Look for Stolen Device Protection on iPhone or Theft protection on Android.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Why should you replace a phone that no longer receives security updates?",
+"narrator"
+],
+[
+"o0",
+"It will stop making calls",
+"narrator"
+],
+[
+"o1",
+"New security weaknesses will no longer be fixed, so it becomes easier to attack",
+"narrator"
+],
+[
+"o2",
+"It is against the law to use it",
+"narrator"
+],
+[
+"w",
+"Without updates, known weaknesses stay open and are increasingly targeted.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Turn on automatic updates for devices, browsers and apps.",
+"narrator"
+],
+[
+"b0.1",
+"Use a strong screen lock and short auto-lock time.",
+"narrator"
+],
+[
+"b0.2",
+"Plan to replace devices that no longer receive updates.",
+"narrator"
+]
+]
+},
+"4.3.2": {
+"op": [
+[
+"o",
+"Lesson two. Apps and downloads.",
+"narrator"
+],
+[
+"k",
+"\"Install our tracking app to get your parcel.\" Stop right there.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Use official app stores",
+"narrator"
+],
+[
+"b0",
+"Install apps only from official stores, such as the App Store or Google Play. Apps from links in messages, adverts or unknown websites are a common way to spread harmful software, especially on Android.",
+"narrator"
+],
+[
+"b1",
+"Criminals sometimes ask victims to install apps from links, for example a fake parcel tracking app or a \"security app\" from a fake bank call.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Check permissions",
+"narrator"
+],
+[
+"b0",
+"When an app asks for access, ask yourself whether it really needs it. A torch app does not need your contacts. A game does not need to read your messages.",
+"narrator"
+],
+[
+"b1",
+"Be especially careful with apps that ask for:",
+"narrator"
+],
+[
+"b2.0",
+"Accessibility access, which can let an app read and control your screen.",
+"narrator"
+],
+[
+"b2.1",
+"Permission to install other apps.",
+"narrator"
+],
+[
+"b2.2",
+"Device administrator access.",
+"narrator"
+],
+[
+"b3",
+"These powers are often abused by banking malware.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Signs something is wrong",
+"narrator"
+],
+[
+"b0.0",
+"Your battery drains much faster than usual.",
+"narrator"
+],
+[
+"b0.1",
+"Pop-ups appear outside apps.",
+"narrator"
+],
+[
+"b0.2",
+"Apps you did not install appear.",
+"narrator"
+],
+[
+"b0.3",
+"Your bank warns you about activity you did not do.",
+"narrator"
+],
+[
+"b1",
+"If you notice these, remove any recently installed apps you do not trust, run your phone's built-in security check, and contact your bank if you use banking apps on that device.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A text asks you to install a \"delivery tracking app\" from a link. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Install it, then delete it later",
+"narrator"
+],
+[
+"o1",
+"Install it to track your parcel",
+"narrator"
+],
+[
+"o2",
+"Do not install it. Use the delivery company's official app from your app store, if needed",
+"narrator"
+],
+[
+"w",
+"Apps from links in messages are a common way to spread banking malware.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Install apps only from official app stores.",
+"narrator"
+],
+[
+"b0.1",
+"Question permissions, especially accessibility and installing other apps.",
+"narrator"
+],
+[
+"b0.2",
+"Watch for unusual battery drain, pop-ups and unknown apps.",
+"narrator"
+]
+]
+},
+"4.3.3": {
+"op": [
+[
+"o",
+"Lesson three. Backups and lost devices.",
+"narrator"
+],
+[
+"k",
+"Phone stolen at 21:14. Photos safe at 21:15.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Back up automatically",
+"narrator"
+],
+[
+"b0",
+"Turn on your phone's built-in cloud backup: iCloud Backup on iPhone or Google One backup on Android. For computers, use a cloud service or an external drive.",
+"narrator"
+],
+[
+"b1",
+"A backup protects you from theft, damage and ransomware, which locks your files and demands payment to unlock them.",
+"narrator"
+],
+[
+"b2",
+"Good to know. Protect your backup account with a strong password and 2-step verification, since it holds a copy of everything.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"If your phone is lost or stolen",
+"narrator"
+],
+[
+"b0",
+"Act quickly:",
+"narrator"
+],
+[
+"b1.0",
+"Use Find My (iPhone) or Find My Device (Android) from another device to locate, lock or erase it.",
+"narrator"
+],
+[
+"b1.1",
+"Contact your mobile provider to block the SIM.",
+"narrator"
+],
+[
+"b1.2",
+"Contact your bank if banking apps were on the phone.",
+"narrator"
+],
+[
+"b1.3",
+"Change your email password and check which devices are signed in.",
+"narrator"
+],
+[
+"b1.4",
+"Report it to the police if it was stolen, so you have a reference number.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Check two settings now",
+"narrator"
+],
+[
+"b0.0",
+"Open Settings and search for Backup. Make sure automatic backup is on.",
+"narrator"
+],
+[
+"b0.1",
+"Search for Find My (iPhone) or Find My Device (Android). Make sure it is turned on.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What protects your photos and documents if your phone is stolen?",
+"narrator"
+],
+[
+"o0",
+"A screen protector",
+"narrator"
+],
+[
+"o1",
+"An automatic cloud backup",
+"narrator"
+],
+[
+"o2",
+"A phone case",
+"narrator"
+],
+[
+"w",
+"With a backup, you can restore your data to a new device.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Your phone has just been stolen. What should you do first?",
+"narrator"
+],
+[
+"o0",
+"Post about it on social media",
+"narrator"
+],
+[
+"o1",
+"Wait a few days to see if it turns up",
+"narrator"
+],
+[
+"o2",
+"Use Find My or Find My Device from another device to lock or erase it, then contact your provider and bank",
+"narrator"
+],
+[
+"w",
+"Acting quickly limits what a thief can access.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"An app asks for \"Accessibility\" permission, but it is a simple wallpaper app. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Allow it, all apps need this",
+"narrator"
+],
+[
+"o1",
+"Deny it and consider removing the app",
+"narrator"
+],
+[
+"w",
+"Accessibility access can let an app read and control your screen. A wallpaper app has no reason to need it.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Turn on automatic cloud backups and protect that account.",
+"narrator"
+],
+[
+"b0.1",
+"Make sure Find My or Find My Device is on.",
+"narrator"
+],
+[
+"b0.2",
+"If a device is lost, lock it, block the SIM and secure your accounts.",
+"narrator"
+]
+]
+},
+"4.4.1": {
+"op": [
+[
+"o",
+"Lesson one. Your router.",
+"narrator"
+],
+[
+"k",
+"Every device in your home goes through one box. Is it locked?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"The front door of your home internet",
+"narrator"
+],
+[
+"b0",
+"Your router connects every device in your home to the internet. If a criminal controls it, they may be able to see where your devices connect, redirect you to fake websites, or use your connection for crime.",
+"narrator"
+],
+[
+"b1",
+"Most routers come from your internet provider and are reasonably secure, but a few checks help.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Three router checks",
+"narrator"
+],
+[
+"b0.0",
+"wifi password: use a long, unique wifi password, not the one shared with every visitor for years.",
+"narrator"
+],
+[
+"b0.1",
+"Admin password: routers have a separate password for their settings page. If it is still the default printed on a sticker or in the manual, change it. The sticker password is often fine on modern routers, but very old routers may share one default across many devices.",
+"narrator"
+],
+[
+"b0.2",
+"Updates: make sure the router updates automatically, or check your provider's app. Replace very old routers that no longer receive updates.",
+"narrator"
+],
+[
+"b1",
+"Also check that your wifi uses WPA2 or, better, WPA3 security. Most modern routers do this by default.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"A guest network",
+"narrator"
+],
+[
+"b0",
+"Many routers can create a guest network: a separate wifi for visitors and for smart devices. This keeps them apart from the laptops and phones you use for banking and work.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Why might you change your router's admin password?",
+"narrator"
+],
+[
+"o0",
+"To stop others changing your router's settings",
+"narrator"
+],
+[
+"o1",
+"To make the wifi faster",
+"narrator"
+],
+[
+"o2",
+"To hide your wifi name",
+"narrator"
+],
+[
+"w",
+"The admin password protects the router's settings. Defaults on older routers can be found online.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Your router is the front door to your home network.",
+"narrator"
+],
+[
+"b0.1",
+"Use a strong wifi password, a non-default admin password and automatic updates.",
+"narrator"
+],
+[
+"b0.2",
+"A guest network separates visitors and smart devices.",
+"narrator"
+]
+]
+},
+"4.4.2": {
+"op": [
+[
+"o",
+"Lesson two. Smart devices and public wifi.",
+"narrator"
+],
+[
+"k",
+"Camera. Doorbell. Speaker. TV. Each one is a small computer.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Smart devices",
+"narrator"
+],
+[
+"b0",
+"Cameras, doorbells, speakers, TVs and plugs are all small computers. To set them up safely:",
+"narrator"
+],
+[
+"b1.0",
+"Change any default password during setup.",
+"narrator"
+],
+[
+"b1.1",
+"Turn on 2-step verification for the device's app account.",
+"narrator"
+],
+[
+"b1.2",
+"Keep the device and app updated.",
+"narrator"
+],
+[
+"b1.3",
+"Buy from well-known brands that promise security updates for a stated number of years.",
+"narrator"
+],
+[
+"b1.4",
+"Turn off features you do not use, such as remote access.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Public wifi",
+"narrator"
+],
+[
+"b0",
+"Public wifi in cafes, hotels and airports is much safer than it used to be, because most websites and apps now encrypt their connections. Still:",
+"narrator"
+],
+[
+"b1.0",
+"Make sure you join the right network. Criminals can create networks with names like \"Free Airport WiFi\".",
+"narrator"
+],
+[
+"b1.1",
+"Avoid entering passwords or banking on unfamiliar networks if you can use your mobile data instead.",
+"narrator"
+],
+[
+"b1.2",
+"Turn off automatic joining of open networks.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"What should you do when setting up a new smart camera?",
+"narrator"
+],
+[
+"o0",
+"Change the default password and turn on 2-step verification for its app",
+"narrator"
+],
+[
+"o1",
+"Keep the default password so you do not forget it",
+"narrator"
+],
+[
+"o2",
+"Connect it to a neighbour's wifi",
+"narrator"
+],
+[
+"w",
+"Default passwords on cameras are a well-known way for strangers to access them.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"At the airport, you see two networks: \"Airport_Free_WiFi\" and \"Airport Free WiFi\". What is safest?",
+"narrator"
+],
+[
+"o0",
+"Check the official network name on airport signs, or use your mobile data",
+"narrator"
+],
+[
+"o1",
+"Join either, they are the same",
+"narrator"
+],
+[
+"w",
+"Criminals can set up lookalike networks. Confirm the official name or use mobile data.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Why is a guest network useful for smart devices?",
+"narrator"
+],
+[
+"o0",
+"It makes them cheaper",
+"narrator"
+],
+[
+"o1",
+"It makes them work without electricity",
+"narrator"
+],
+[
+"o2",
+"It keeps them separate from the devices you use for banking and personal data",
+"narrator"
+],
+[
+"w",
+"Separating devices limits the damage if a smart device is compromised.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Change default passwords and update smart devices.",
+"narrator"
+],
+[
+"b0.1",
+"Choose brands that commit to security updates.",
+"narrator"
+],
+[
+"b0.2",
+"On public wifi, confirm the network name or use mobile data.",
+"narrator"
+]
+]
+},
+"5.1.1": {
+"op": [
+[
+"o",
+"Lesson one. Safer ways to pay.",
+"narrator"
+],
+[
+"k",
+"Pay by gift card? That is all a scammer needs to hear.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Not all payments are equal",
+"narrator"
+],
+[
+"b0",
+"When something goes wrong, some payment methods give you a way to get money back. Others do not.",
+"narrator"
+],
+[
+"b1.0",
+"Credit cards usually offer the strongest protection for purchases. In many countries you can dispute a payment through your card provider if goods never arrive.",
+"narrator"
+],
+[
+"b1.1",
+"Debit cards often offer similar dispute processes, though protection varies.",
+"narrator"
+],
+[
+"b1.2",
+"Well-known payment services with buyer protection can help when used for purchases, not for \"friends and family\" payments.",
+"narrator"
+],
+[
+"b1.3",
+"Bank transfers are fast and usually hard to reverse once sent.",
+"narrator"
+],
+[
+"b1.4",
+"Gift cards, cryptocurrency and money transfer services are almost impossible to recover.",
+"narrator"
+],
+[
+"b2",
+"Scammers prefer payments that cannot be reversed. A request to pay by gift card, cryptocurrency or wire transfer is a major warning sign.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Check payment details every time",
+"narrator"
+],
+[
+"b0",
+"Before sending a bank transfer, many banks now check whether the account name matches the details you entered. If your bank warns you that the name does not match, stop and check.",
+"narrator"
+],
+[
+"b1",
+"For larger amounts, consider sending a small test payment first, and confirm by phone that it arrived, using a number you already trust.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Which payment method is hardest to get back if you are scammed?",
+"narrator"
+],
+[
+"o0",
+"A payment service with buyer protection",
+"narrator"
+],
+[
+"o1",
+"Credit card",
+"narrator"
+],
+[
+"o2",
+"Gift cards",
+"narrator"
+],
+[
+"w",
+"Gift card codes are spent within minutes and are almost impossible to trace or recover.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Credit cards and buyer-protected services give the most protection.",
+"narrator"
+],
+[
+"b0.1",
+"Bank transfers, gift cards and crypto are hard or impossible to reverse.",
+"narrator"
+],
+[
+"b0.2",
+"Take name-check warnings from your bank seriously.",
+"narrator"
+]
+]
+},
+"5.1.2": {
+"op": [
+[
+"o",
+"Lesson two. Invoice fraud and \"safe accounts\".",
+"narrator"
+],
+[
+"k",
+"\"Our bank details have changed.\" The most expensive email you will ever get.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Changed payment details",
+"narrator"
+],
+[
+"b0",
+"In invoice fraud, a criminal intercepts or imitates an email from someone you are about to pay: a builder, a solicitor, a landlord, a supplier or your employer's finance team. The email looks real, sometimes coming from the genuine person's hacked account. It says the bank details have changed.",
+"narrator"
+],
+[
+"b1",
+"You pay the new account. The money goes to the criminal.",
+"narrator"
+],
+[
+"b2",
+"This is especially common with large payments, such as house deposits, building work and business invoices.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"The rule for changed details",
+"narrator"
+],
+[
+"b0",
+"If payment details change by email or message, confirm by phone using a number you already have, before you pay.",
+"narrator"
+],
+[
+"b1",
+"Do not use a phone number from the same email. Genuine companies will expect and welcome the check.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"The \"safe account\" scam",
+"narrator"
+],
+[
+"b0",
+"A caller claiming to be from your bank, the police or a government agency says your account is under attack. To protect your money, you must move it to a new \"safe account\" they have set up.",
+"narrator"
+],
+[
+"b1",
+"There is no safe account. The account belongs to the criminal.",
+"narrator"
+],
+[
+"b2",
+"No genuine bank, police force or government will ever ask you to move money to keep it safe.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"An email before a big payment",
+"narrator"
+],
+[
+"m0",
+"Email from Hill and Stone Builders. Subject: Updated bank details. Hi, please note our bank has changed due to an audit. Kindly send the final payment for your kitchen to the new account below today, as the old account will be closed this week. Thanks, Sarah",
+"narrator"
+],
+[
+"f0",
+"Changed bank details just before a large payment.",
+"narrator"
+],
+[
+"f1",
+"Urgency: \"today\" and \"closed this week\".",
+"narrator"
+],
+[
+"f2",
+"Possibly a lookalike address, or even the builder's real but hacked account.",
+"narrator"
+],
+[
+"f3",
+"The fix: call the builder on the number you already have before paying anything.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Your solicitor emails new bank details for your house deposit. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Reply to the email to ask if it is genuine",
+"narrator"
+],
+[
+"o1",
+"Pay immediately, it is from their email address",
+"narrator"
+],
+[
+"o2",
+"Call the solicitor on a number you already have to confirm the details before paying",
+"narrator"
+],
+[
+"w",
+"Email accounts can be hacked or imitated. A phone call on a known number is the reliable check.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"A caller from \"the bank's security team\" says you must move your savings to a safe account today. What is the truth?",
+"narrator"
+],
+[
+"o0",
+"It is fine if they know your account number",
+"narrator"
+],
+[
+"o1",
+"Banks sometimes do this in emergencies",
+"narrator"
+],
+[
+"o2",
+"No genuine bank will ever ask you to move money to a safe account",
+"narrator"
+],
+[
+"w",
+"This is one of the most common and costly scams. Hang up and call your bank on the number on your card.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Why do scammers often ask for payment in cryptocurrency or gift cards?",
+"narrator"
+],
+[
+"o0",
+"They are very hard to trace or reverse",
+"narrator"
+],
+[
+"o1",
+"They are faster for banks",
+"narrator"
+],
+[
+"o2",
+"They are required by law",
+"narrator"
+],
+[
+"w",
+"Irreversible, untraceable payments are exactly what criminals want.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Confirm any change of payment details by phone, using a number you already have.",
+"narrator"
+],
+[
+"b0.1",
+"There is no such thing as a \"safe account\" set up by your bank.",
+"narrator"
+],
+[
+"b0.2",
+"Large payments deserve an extra check every time.",
+"narrator"
+]
+]
+},
+"5.2.1": {
+"op": [
+[
+"o",
+"Lesson one. What you share and who sees it.",
+"narrator"
+],
+[
+"k",
+"First pet. First car. Home town. Your security answers, posted publicly.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Information is ammunition",
+"narrator"
+],
+[
+"b0",
+"Criminals collect small details from social media to make scams convincing or pass security checks:",
+"narrator"
+],
+[
+"b1.0",
+"Birthdays and family names help answer security questions.",
+"narrator"
+],
+[
+"b1.1",
+"Holiday photos reveal when your home is empty.",
+"narrator"
+],
+[
+"b1.2",
+"Your workplace and job title help target you with fake business requests.",
+"narrator"
+],
+[
+"b1.3",
+"Your children's names and schools help make \"Hi Mum\" scams believable.",
+"narrator"
+],
+[
+"b1.4",
+"Your voice in videos can be cloned.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Quizzes and games",
+"narrator"
+],
+[
+"b0",
+"Posts like \"Your superhero name is your first pet plus your mother's maiden name\" or \"Share the car you learned to drive in\" look harmless. Many common security questions ask exactly these things.",
+"narrator"
+],
+[
+"b1",
+"Enjoy social media, but think twice before sharing answers to questions that a bank might ask.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Share smarter",
+"narrator"
+],
+[
+"b0.0",
+"Post holiday photos after you return.",
+"narrator"
+],
+[
+"b0.1",
+"Avoid sharing your full date of birth, address or phone number publicly.",
+"narrator"
+],
+[
+"b0.2",
+"Remove location tags from posts that show your home.",
+"narrator"
+],
+[
+"b0.3",
+"Think about who can see your friends list, since criminals use it to target your contacts.",
+"narrator"
+],
+[
+"b0.4",
+"If an app asks security questions, you can give answers that are not true but that you store in your password manager.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"A fun post asks followers to share their first pet's name and the street they grew up on. Why is this risky?",
+"narrator"
+],
+[
+"o0",
+"It is not risky at all",
+"narrator"
+],
+[
+"o1",
+"It reveals your phone model",
+"narrator"
+],
+[
+"o2",
+"These are common answers to account security questions",
+"narrator"
+],
+[
+"w",
+"Security questions often use these exact details. Criminals collect them from posts like this.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Personal details you share can help criminals scam you or answer security questions.",
+"narrator"
+],
+[
+"b0.1",
+"Be careful with quizzes, holiday timing, location tags and birthdays.",
+"narrator"
+],
+[
+"b0.2",
+"Share smarter, not less.",
+"narrator"
+]
+]
+},
+"5.2.2": {
+"op": [
+[
+"o",
+"Lesson two. Privacy settings and account takeover.",
+"narrator"
+],
+[
+"k",
+"Your account. Their messages. Your friends cannot tell the difference.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Do a privacy check-up",
+"narrator"
+],
+[
+"b0",
+"Most social media platforms have a built-in privacy check-up tool. It walks you through who can see your posts, your profile details, and who can find you by phone number or email.",
+"narrator"
+],
+[
+"b1",
+"A good default: posts visible to friends only, profile details hidden from the public, and unknown people unable to look you up by phone number.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Protect your accounts",
+"narrator"
+],
+[
+"b0",
+"Social media accounts are valuable to criminals. They use hijacked accounts to scam friends, promote fake investments, or demand payment to give the account back.",
+"narrator"
+],
+[
+"b1",
+"Protect yours by:",
+"narrator"
+],
+[
+"b2.0",
+"Using a unique password and 2-step verification.",
+"narrator"
+],
+[
+"b2.1",
+"Checking which devices are signed in and removing any you do not recognise.",
+"narrator"
+],
+[
+"b2.2",
+"Never logging in through links in messages that claim your account will be \"disabled for copyright violation\" or similar.",
+"narrator"
+],
+[
+"b2.3",
+"Setting up recovery options: a current email address and phone number.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"When a friend's account messages you",
+"narrator"
+],
+[
+"b0",
+"If a friend's account suddenly sends you an investment tip, a request for money, a link to \"vote\" for them, or asks for a code, assume their account may be hacked. Contact them another way before responding.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Run a privacy check-up",
+"narrator"
+],
+[
+"b0.0",
+"Open your most-used social media app.",
+"narrator"
+],
+[
+"b0.1",
+"Go to Settings, then Privacy or Account Centre.",
+"narrator"
+],
+[
+"b0.2",
+"Run the privacy check-up if offered.",
+"narrator"
+],
+[
+"b0.3",
+"Set posts to friends only and review who can find you by phone number or email.",
+"narrator"
+],
+[
+"b0.4",
+"Check where you are logged in and remove unknown devices.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A message says your social media account will be deleted for a copyright violation unless you log in through a link. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Reply to appeal the decision",
+"narrator"
+],
+[
+"o1",
+"Log in through the link quickly",
+"narrator"
+],
+[
+"o2",
+"Ignore the link and check your account directly in the official app",
+"narrator"
+],
+[
+"w",
+"This is a common phishing trick used to steal social media accounts.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"A friend's account sends you a link asking you to vote for them in a competition. The page then asks for your login. What is likely happening?",
+"narrator"
+],
+[
+"o0",
+"Your friend's account may be hacked and the link is a phishing page",
+"narrator"
+],
+[
+"o1",
+"Your friend needs your help",
+"narrator"
+],
+[
+"o2",
+"The competition is very popular",
+"narrator"
+],
+[
+"w",
+"\"Vote for me\" messages are a well-known way to spread account takeovers. Contact your friend another way.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"What is a sensible default for your social media posts?",
+"narrator"
+],
+[
+"o0",
+"Public, so everyone can see them",
+"narrator"
+],
+[
+"o1",
+"Visible to friends only",
+"narrator"
+],
+[
+"o2",
+"Visible to friends of friends and their contacts",
+"narrator"
+],
+[
+"w",
+"Limiting your audience reduces what criminals can collect.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Use your platform's privacy check-up.",
+"narrator"
+],
+[
+"b0.1",
+"Protect accounts with unique passwords, 2-step verification and recovery options.",
+"narrator"
+],
+[
+"b0.2",
+"Treat unusual requests from friends' accounts as suspicious until checked.",
+"narrator"
+]
+]
+},
+"5.3.1": {
+"op": [
+[
+"o",
+"Lesson one. Children online.",
+"narrator"
+],
+[
+"k",
+"The best protection is not a setting. It is a conversation.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Talk early and often",
+"narrator"
+],
+[
+"b0",
+"The most effective protection for children is not a setting. It is a child who feels able to tell you when something goes wrong.",
+"narrator"
+],
+[
+"b1",
+"Talk about what they do online, show interest in their games and apps, and make it clear that they will not be in trouble for telling you about something that worries them, even if they broke a rule.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Settings that help",
+"narrator"
+],
+[
+"b0.0",
+"Use the family or parental controls built into phones, games consoles and app stores.",
+"narrator"
+],
+[
+"b0.1",
+"Set accounts to private and limit who can message them.",
+"narrator"
+],
+[
+"b0.2",
+"Require approval for app downloads and in-app purchases.",
+"narrator"
+],
+[
+"b0.3",
+"Keep devices out of bedrooms at night for younger children.",
+"narrator"
+],
+[
+"b1",
+"Adjust as children grow. Teenagers need more independence, and conversation matters more than control.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Threats to young people",
+"narrator"
+],
+[
+"b0",
+"Criminals sometimes target young people by pretending to be someone their own age, building trust, and persuading them to share images. They then threaten to share the images unless they pay or send more. This is called sextortion, and teenage boys are increasingly targeted.",
+"narrator"
+],
+[
+"b1",
+"Make sure your children know:",
+"narrator"
+],
+[
+"b2.0",
+"It is never their fault, and they will be supported.",
+"narrator"
+],
+[
+"b2.1",
+"Do not pay and do not send anything more.",
+"narrator"
+],
+[
+"b2.2",
+"Stop replying, but keep the messages as evidence.",
+"narrator"
+],
+[
+"b2.3",
+"Tell a trusted adult and report it to the platform and police.",
+"narrator"
+],
+[
+"b3",
+"For images of under-18s, services exist to help remove them from the internet, such as Take It Down, run by the US National Center for Missing and Exploited Children. Your national reporting service can point you to others.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What is the most important thing to tell a child about problems online?",
+"narrator"
+],
+[
+"o0",
+"That the internet is dangerous and they should avoid it",
+"narrator"
+],
+[
+"o1",
+"That they can always tell you, and will not be in trouble for it",
+"narrator"
+],
+[
+"o2",
+"That they should handle problems themselves",
+"narrator"
+],
+[
+"w",
+"Children who feel safe to talk ask for help early, when problems are easiest to fix.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Open conversation protects children more than any setting.",
+"narrator"
+],
+[
+"b0.1",
+"Use parental controls and private accounts, adjusting as children grow.",
+"narrator"
+],
+[
+"b0.2",
+"Children should know: not their fault, do not pay, keep evidence, tell an adult.",
+"narrator"
+]
+]
+},
+"5.3.2": {
+"op": [
+[
+"o",
+"Lesson two. Supporting older relatives.",
+"narrator"
+],
+[
+"k",
+"Not less capable. Just more targeted. Here is how to help.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Why older people are targeted",
+"narrator"
+],
+[
+"b0",
+"In the FBI's 2025 report, people aged 60 and over reported the largest losses of any age group in the United States, about 7.7 billion US dollars. Similar trends are seen elsewhere.",
+"narrator"
+],
+[
+"b1",
+"This is not because older people are less capable. They often have savings, may be home during the day, can be more trusting of authority, and may be less familiar with how online scams have changed.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Help without taking over",
+"narrator"
+],
+[
+"b0.0",
+"Talk about scams as news, not as a warning about them. \"Have you heard about this new trick?\" works better than \"You need to be careful\".",
+"narrator"
+],
+[
+"b0.1",
+"Set things up together: automatic updates, 2-step verification, a password manager, a call-blocking feature.",
+"narrator"
+],
+[
+"b0.2",
+"Agree to talk before big payments: \"If anyone ever asks you to move money urgently, call me first. I'd do the same.\"",
+"narrator"
+],
+[
+"b0.3",
+"Share this course with them, so they learn the routine themselves.",
+"narrator"
+],
+[
+"b1",
+"Respect their independence. The goal is a trusted second opinion, not control.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Signs someone may be caught in a scam",
+"narrator"
+],
+[
+"b0.0",
+"New secretive phone calls or a new online \"friend\".",
+"narrator"
+],
+[
+"b0.1",
+"Unusual withdrawals, transfers or purchases of gift cards.",
+"narrator"
+],
+[
+"b0.2",
+"Anxiety about money, or reluctance to talk about it.",
+"narrator"
+],
+[
+"b0.3",
+"Remote access software on their computer they cannot explain.",
+"narrator"
+],
+[
+"b1",
+"Approach gently and without blame, as you learned in Module 3.2.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What is a good way to help an older relative stay safe?",
+"narrator"
+],
+[
+"o0",
+"Tell them to stop using the internet",
+"narrator"
+],
+[
+"o1",
+"Take over all their banking",
+"narrator"
+],
+[
+"o2",
+"Agree that either of you will call the other before making any urgent payment",
+"narrator"
+],
+[
+"w",
+"A simple agreement to get a second opinion protects them while respecting their independence.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Older people are heavily targeted, mostly because of savings and trust.",
+"narrator"
+],
+[
+"b0.1",
+"Set up protections together and agree to talk before urgent payments.",
+"narrator"
+],
+[
+"b0.2",
+"Watch for signs of a scam and approach without blame.",
+"narrator"
+]
+]
+},
+"5.3.3": {
+"op": [
+[
+"o",
+"Lesson three. Your family safety plan.",
+"narrator"
+],
+[
+"k",
+"Panic leaves no time to think. So plan before it happens.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Why a plan works",
+"narrator"
+],
+[
+"b0",
+"In a frightening moment, people struggle to think clearly. A simple plan agreed in advance means everyone knows what to do, even under pressure.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Five parts of a family plan",
+"narrator"
+],
+[
+"b0.0",
+"A code word. A secret word or phrase, agreed in person and never posted online, used to confirm identity in an emergency call. The FBI recommends this for protection against AI voice cloning.",
+"narrator"
+],
+[
+"b0.1",
+"A call-back rule. If anyone asks for money urgently, hang up and call them back on their known number.",
+"narrator"
+],
+[
+"b0.2",
+"A second-opinion rule. Anyone can pause a big payment to check with another family member, with no embarrassment.",
+"narrator"
+],
+[
+"b0.3",
+"Locked accounts. Everyone has 2-step verification on email and a screen lock on their phone.",
+"narrator"
+],
+[
+"b0.4",
+"Who to call. Everyone knows to contact their bank immediately if money is lost, and where to report scams in your country.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Create your family plan",
+"narrator"
+],
+[
+"b0.0",
+"Choose a time to talk with your family, in person if possible.",
+"narrator"
+],
+[
+"b0.1",
+"Agree a code word or phrase. Keep it out of messages and social media.",
+"narrator"
+],
+[
+"b0.2",
+"Agree the call-back rule and the second-opinion rule.",
+"narrator"
+],
+[
+"b0.3",
+"Help everyone turn on 2-step verification for their email.",
+"narrator"
+],
+[
+"b0.4",
+"Save your bank's fraud number in everyone's phone.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"What makes a family code word effective against AI voice scams?",
+"narrator"
+],
+[
+"o0",
+"It is posted on the family group chat so nobody forgets",
+"narrator"
+],
+[
+"o1",
+"It is agreed in person and never shared online, so a criminal cannot know it",
+"narrator"
+],
+[
+"o2",
+"It is the name of the family pet",
+"narrator"
+],
+[
+"w",
+"AI can copy a voice, but not a secret it has never seen.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A teenager tells you a stranger is threatening to share private photos unless they pay. What is the right advice?",
+"narrator"
+],
+[
+"o0",
+"Delete everything and say nothing",
+"narrator"
+],
+[
+"o1",
+"Pay quickly to make it stop",
+"narrator"
+],
+[
+"o2",
+"Do not pay, stop replying, keep the evidence, and report it, with full support from you",
+"narrator"
+],
+[
+"w",
+"Paying rarely stops the threats. Support, evidence and reporting are the right response, and it is never the child's fault.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"What is the purpose of a \"second-opinion rule\" in a family?",
+"narrator"
+],
+[
+"o0",
+"To check family members' spending",
+"narrator"
+],
+[
+"o1",
+"To make it normal for anyone to pause and check before an urgent payment",
+"narrator"
+],
+[
+"o2",
+"To share passwords between family members",
+"narrator"
+],
+[
+"w",
+"Scams depend on rushed, isolated decisions. A second opinion breaks that pattern.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"A family plan helps everyone act calmly under pressure.",
+"narrator"
+],
+[
+"b0.1",
+"Agree a code word, a call-back rule and a second-opinion rule.",
+"narrator"
+],
+[
+"b0.2",
+"Make sure everyone's accounts are locked and they know who to call.",
+"narrator"
+]
+]
+},
+"6.1.1": {
+"op": [
+[
+"o",
+"Lesson one. If you paid or shared bank details.",
+"narrator"
+],
+[
+"k",
+"The clock is running. Every minute counts now.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"First, it is not your fault",
+"narrator"
+],
+[
+"b0",
+"Realising you have been scammed is a shock. People often feel embarrassed and want to hide it. Please do not.",
+"narrator"
+],
+[
+"b1",
+"Scams are run by organised criminals who do this all day. What happened says nothing about your intelligence. Acting quickly, and telling someone, is the smart response.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Contact your bank immediately",
+"narrator"
+],
+[
+"b0",
+"If you sent money, or shared card or bank details:",
+"narrator"
+],
+[
+"b1.0",
+"Call your bank now, using the number on the back of your card or in the official app. Many banks run 24-hour fraud lines.",
+"narrator"
+],
+[
+"b1.1",
+"Tell them it is a scam and that you need to stop or recall the payment.",
+"narrator"
+],
+[
+"b1.2",
+"Ask them to block your card if you shared card details.",
+"narrator"
+],
+[
+"b1.3",
+"Write down the time, amount and reference of the payment and the name of the person you speak to.",
+"narrator"
+],
+[
+"b2",
+"Banks can sometimes stop or recover payments if they are told quickly, especially within the first hours.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Stop contact and keep evidence",
+"narrator"
+],
+[
+"b0.0",
+"Stop all contact with the scammer. Do not reply, even to argue.",
+"narrator"
+],
+[
+"b0.1",
+"Do not delete anything. Keep messages, emails, call logs, screenshots, website addresses and payment receipts. You will need them when you report.",
+"narrator"
+],
+[
+"b0.2",
+"Be ready for follow-up scams. Criminals sometimes call back pretending to be your bank or the police, offering to help.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"You realise you paid a fake shop by bank transfer 20 minutes ago. What should you do first?",
+"narrator"
+],
+[
+"o0",
+"Email the shop to ask for a refund",
+"narrator"
+],
+[
+"o1",
+"Wait a day to see if the goods arrive",
+"narrator"
+],
+[
+"o2",
+"Call your bank immediately using the number on your card",
+"narrator"
+],
+[
+"w",
+"Speed matters. Your bank may be able to stop or recall the payment if you act quickly.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"It is not your fault, and acting fast is what counts.",
+"narrator"
+],
+[
+"b0.1",
+"Call your bank immediately on a number you trust.",
+"narrator"
+],
+[
+"b0.2",
+"Stop contact, keep all evidence and watch for follow-up scams.",
+"narrator"
+]
+]
+},
+"6.1.2": {
+"op": [
+[
+"o",
+"Lesson two. If you shared a password or code, or installed something.",
+"narrator"
+],
+[
+"k",
+"Someone may be in your account right now. Lock them out.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"If you shared a password",
+"narrator"
+],
+[
+"b0.0",
+"Change the password for that account straight away, from the official app or website.",
+"narrator"
+],
+[
+"b0.1",
+"If you use the same password anywhere else, change it there too, starting with your email.",
+"narrator"
+],
+[
+"b0.2",
+"Turn on 2-step verification if it is not already on.",
+"narrator"
+],
+[
+"b0.3",
+"Sign out of all other sessions or devices from the account's security settings.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"If you shared a code",
+"narrator"
+],
+[
+"b0",
+"A code usually means someone is trying to sign in to your account or approve a payment.",
+"narrator"
+],
+[
+"b1.0",
+"If it was a bank code, call your bank immediately.",
+"narrator"
+],
+[
+"b1.1",
+"If it was a messaging or social media code, open the app and follow its account recovery or security steps. Turn on its two-step verification PIN.",
+"narrator"
+],
+[
+"b1.2",
+"If it was an email or phone account code, change your password and check your security settings and recovery details.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"If you installed an app or gave remote access",
+"narrator"
+],
+[
+"b0.0",
+"Disconnect the device from the internet: turn off wifi and mobile data.",
+"narrator"
+],
+[
+"b0.1",
+"Uninstall the app or remote access tool.",
+"narrator"
+],
+[
+"b0.2",
+"From a different, safe device, change your important passwords, starting with email and banking.",
+"narrator"
+],
+[
+"b0.3",
+"Contact your bank if you have banking apps on that device or did any banking during the session.",
+"narrator"
+],
+[
+"b0.4",
+"If you are unsure the device is clean, get help from a trusted professional or reset the device to factory settings after making sure your backups are safe.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"You gave a caller remote access to your laptop and they asked you to log in to your bank. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Disconnect the laptop, remove the remote access app, call your bank, and change passwords from another device",
+"narrator"
+],
+[
+"o1",
+"Just restart the laptop",
+"narrator"
+],
+[
+"o2",
+"Nothing, as long as they did not take money yet",
+"narrator"
+],
+[
+"w",
+"Remote access can let criminals see your passwords and banking. Act on every step quickly.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"You read out a WhatsApp code to someone. What does this usually mean?",
+"narrator"
+],
+[
+"o0",
+"Someone may be trying to take over your WhatsApp account",
+"narrator"
+],
+[
+"o1",
+"Your friend has a new number",
+"narrator"
+],
+[
+"o2",
+"Nothing, codes expire quickly",
+"narrator"
+],
+[
+"w",
+"Messaging codes are used to register your account on another phone. Secure your account straight away.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"After a scam, someone calls offering to recover your money for a fee. What is this?",
+"narrator"
+],
+[
+"o0",
+"Very likely a follow-up scam",
+"narrator"
+],
+[
+"o1",
+"A helpful service",
+"narrator"
+],
+[
+"w",
+"Criminals target people who have just been scammed. Do not pay recovery fees.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Change passwords, starting with email, and sign out other sessions.",
+"narrator"
+],
+[
+"b0.1",
+"Treat a shared code as an active attack on that account.",
+"narrator"
+],
+[
+"b0.2",
+"If you installed something, disconnect, remove it and secure accounts from another device.",
+"narrator"
+]
+]
+},
+"6.2.1": {
+"op": [
+[
+"o",
+"Lesson one. Where to report.",
+"narrator"
+],
+[
+"k",
+"One report. Fewer victims tomorrow.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Why report?",
+"narrator"
+],
+[
+"b0",
+"Many people do not report scams because they lost a small amount, feel embarrassed, or think nothing will happen. But reporting:",
+"narrator"
+],
+[
+"b1.0",
+"Helps authorities find patterns and connect cases across many victims.",
+"narrator"
+],
+[
+"b1.1",
+"Allows scam websites, numbers and accounts to be taken down.",
+"narrator"
+],
+[
+"b1.2",
+"May be needed for your bank or insurer to help you.",
+"narrator"
+],
+[
+"b1.3",
+"Warns others, protecting the next person.",
+"narrator"
+],
+[
+"b2",
+"Reporting a suspicious message is useful even if you did not lose anything.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Who to tell",
+"narrator"
+],
+[
+"b0",
+"In most countries there are three kinds of places to report:",
+"narrator"
+],
+[
+"b1.0",
+"Your bank, immediately, if money or bank details are involved.",
+"narrator"
+],
+[
+"b1.1",
+"The national fraud or cybercrime reporting service, run by the police or government.",
+"narrator"
+],
+[
+"b1.2",
+"The platform where it happened: the email app, social media site, marketplace or phone network.",
+"narrator"
+],
+[
+"b2",
+"The card below shows the right contacts for your country.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Get help in your country",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"You received a scam text but did not click it. Is it worth reporting?",
+"narrator"
+],
+[
+"o0",
+"Yes, reports help block scam numbers and websites for everyone",
+"narrator"
+],
+[
+"o1",
+"No, nothing happened",
+"narrator"
+],
+[
+"w",
+"Even unsuccessful scams provide valuable information to take scams down.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Report to your bank, your national reporting service and the platform involved.",
+"narrator"
+],
+[
+"b0.1",
+"Reporting helps even when you did not lose money.",
+"narrator"
+]
+]
+},
+"6.2.2": {
+"op": [
+[
+"o",
+"Lesson two. What to include.",
+"narrator"
+],
+[
+"k",
+"Screenshots. Numbers. Times. Evidence wins cases.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"A useful report",
+"narrator"
+],
+[
+"b0",
+"Reports are most useful when they include clear details. Collect:",
+"narrator"
+],
+[
+"b1.0",
+"What happened, in order, with dates and times.",
+"narrator"
+],
+[
+"b1.1",
+"How they contacted you: phone numbers, email addresses, usernames, website addresses.",
+"narrator"
+],
+[
+"b1.2",
+"Payment details: amounts, dates, account details or wallet addresses you paid to, and your bank's reference.",
+"narrator"
+],
+[
+"b1.3",
+"Evidence: screenshots of messages, emails, websites and profiles.",
+"narrator"
+],
+[
+"b1.4",
+"Your own details and how to contact you.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Practical tips",
+"narrator"
+],
+[
+"b0.0",
+"Take screenshots before blocking or deleting anything.",
+"narrator"
+],
+[
+"b0.1",
+"Write a short timeline while it is fresh.",
+"narrator"
+],
+[
+"b0.2",
+"Keep a note of every reference number you are given, and who you spoke to.",
+"narrator"
+],
+[
+"b0.3",
+"If you are reporting for someone else, such as a parent, ask their permission and include them.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Which detail is most useful to include in a scam report?",
+"narrator"
+],
+[
+"o0",
+"Your opinion of the scammer",
+"narrator"
+],
+[
+"o1",
+"How embarrassed you feel",
+"narrator"
+],
+[
+"o2",
+"The phone numbers, web addresses and payment details used by the scammer",
+"narrator"
+],
+[
+"w",
+"Identifying details help authorities link reports and take action.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Before blocking a scammer on a messaging app, what should you do?",
+"narrator"
+],
+[
+"o0",
+"Take screenshots of the conversation and their profile as evidence",
+"narrator"
+],
+[
+"o1",
+"Send them a final angry message",
+"narrator"
+],
+[
+"o2",
+"Nothing, block them immediately",
+"narrator"
+],
+[
+"w",
+"Blocking can sometimes hide the conversation. Capture evidence first.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Who should you contact first if you have sent money to a scammer?",
+"narrator"
+],
+[
+"o0",
+"A recovery company you found online",
+"narrator"
+],
+[
+"o1",
+"The scammer, to ask for it back",
+"narrator"
+],
+[
+"o2",
+"Your bank",
+"narrator"
+],
+[
+"w",
+"Your bank may be able to stop the payment. Every minute counts.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Include contact details, payment details and screenshots.",
+"narrator"
+],
+[
+"b0.1",
+"Write a timeline and keep reference numbers.",
+"narrator"
+],
+[
+"b0.2",
+"Contact your bank first if money is involved.",
+"narrator"
+]
+]
+},
+"6.3.1": {
+"op": [
+[
+"o",
+"Lesson one. Getting your accounts back.",
+"narrator"
+],
+[
+"k",
+"You are back in. But did they leave a door open?",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"Use the official recovery route",
+"narrator"
+],
+[
+"b0",
+"If you are locked out of an account, use the \"Forgot password\" or account recovery option on the official app or website. Never use recovery services advertised in search results or messages, and never pay someone who offers to \"hack back\" your account.",
+"narrator"
+],
+[
+"b1",
+"Major email, social media and messaging services all have official recovery processes. They can take a little time, so be patient.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Check for hidden changes",
+"narrator"
+],
+[
+"b0",
+"Once you are back in, criminals may have left changes that let them return. Check:",
+"narrator"
+],
+[
+"b1.0",
+"Recovery email and phone number: are they still yours?",
+"narrator"
+],
+[
+"b1.1",
+"Signed-in devices and sessions: sign out everything you do not recognise.",
+"narrator"
+],
+[
+"b1.2",
+"Email forwarding rules and filters: criminals sometimes forward copies of your email to themselves, or hide messages from your bank.",
+"narrator"
+],
+[
+"b1.3",
+"Connected apps: remove any you do not recognise.",
+"narrator"
+],
+[
+"b1.4",
+"2-step verification settings: make sure the methods are yours, then turn it on if it was off.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Tell your contacts",
+"narrator"
+],
+[
+"b0",
+"If your email or social media was used to send messages, let your contacts know, using another channel or a post once you have control. Ask them to ignore any requests for money or codes that came from your account.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"After getting your email account back, why should you check forwarding rules?",
+"narrator"
+],
+[
+"o0",
+"Criminals may have set up rules to secretly copy or hide your emails",
+"narrator"
+],
+[
+"o1",
+"To organise your inbox",
+"narrator"
+],
+[
+"o2",
+"Forwarding rules slow down your email",
+"narrator"
+],
+[
+"w",
+"Hidden forwarding rules let criminals keep reading your email, including password reset messages.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Recover accounts only through official routes.",
+"narrator"
+],
+[
+"b0.1",
+"Check recovery details, sessions, forwarding rules and connected apps.",
+"narrator"
+],
+[
+"b0.2",
+"Warn your contacts if your account was used against them.",
+"narrator"
+]
+]
+},
+"6.3.2": {
+"op": [
+[
+"o",
+"Lesson two. Protecting your identity and yourself.",
+"narrator"
+],
+[
+"k",
+"The scam is over. Recovery starts now.",
+"narrator"
+]
+],
+"c0": [
+[
+"h",
+"If personal details were stolen",
+"narrator"
+],
+[
+"b0",
+"If you shared ID documents, your date of birth, address or similar details, criminals may try to open accounts in your name. Steps that help in many countries:",
+"narrator"
+],
+[
+"b1.0",
+"Check your credit report with your country's credit reference agencies, and look for accounts you do not recognise.",
+"narrator"
+],
+[
+"b1.1",
+"Ask about a fraud alert or credit freeze, where your country offers one, so new credit cannot be opened easily in your name.",
+"narrator"
+],
+[
+"b1.2",
+"Tell the organisation whose document was shared, such as your passport office or tax authority, if that is relevant.",
+"narrator"
+],
+[
+"b1.3",
+"Watch your post and email for unexpected letters about loans, accounts or deliveries.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"Lock the door you came through",
+"narrator"
+],
+[
+"b0",
+"Every scam teaches something. Once things are calmer, look at how it happened and close that gap:",
+"narrator"
+],
+[
+"b1.0",
+"A reused password? Use a password manager.",
+"narrator"
+],
+[
+"b1.1",
+"No 2-step verification? Turn it on.",
+"narrator"
+],
+[
+"b1.2",
+"A call you trusted? Remember: hang up and call back.",
+"narrator"
+],
+[
+"b1.3",
+"A rushed decision? Agree a second-opinion rule with someone you trust.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"Look after yourself",
+"narrator"
+],
+[
+"b0",
+"Being scammed can cause stress, anxiety, shame and difficulty sleeping, even when the money involved is small. These reactions are normal.",
+"narrator"
+],
+[
+"b1.0",
+"Talk to someone you trust. You will often find they know someone it happened to.",
+"narrator"
+],
+[
+"b1.1",
+"Use victim support services in your country. Many national reporting services can refer you.",
+"narrator"
+],
+[
+"b1.2",
+"Be kind to yourself. Professionals design scams to beat careful people.",
+"narrator"
+],
+[
+"b2",
+"And if it happens to someone you know, respond with support, not blame.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Someone used your ID details to apply for a loan. What is a useful step?",
+"narrator"
+],
+[
+"o0",
+"Ignore it unless money goes missing",
+"narrator"
+],
+[
+"o1",
+"Check your credit report and ask about a fraud alert or credit freeze where available",
+"narrator"
+],
+[
+"o2",
+"Post your details publicly so people know they are yours",
+"narrator"
+],
+[
+"w",
+"Credit checks and alerts help spot and block accounts opened in your name.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"What is the best way to get back into a hacked social media account?",
+"narrator"
+],
+[
+"o0",
+"Pay a \"recovery expert\" who messages you",
+"narrator"
+],
+[
+"o1",
+"Create a new account and forget the old one",
+"narrator"
+],
+[
+"o2",
+"Use the platform's official account recovery process",
+"narrator"
+],
+[
+"w",
+"Official recovery is the safe route. People offering to \"hack back\" accounts are usually scammers.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"A friend tells you they lost money to a scam and feel stupid. What is the most helpful response?",
+"narrator"
+],
+[
+"o0",
+"Reassure them it was a crime by professionals, and help them report it and contact their bank",
+"narrator"
+],
+[
+"o1",
+"Tell them they should have known better",
+"narrator"
+],
+[
+"o2",
+"Change the subject to avoid embarrassment",
+"narrator"
+],
+[
+"w",
+"Support helps people act quickly and recover. Blame makes them hide what happened.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"Lesson complete. Remember.",
+"narrator"
+],
+[
+"b0.0",
+"Protect your identity with credit checks and fraud alerts where available.",
+"narrator"
+],
+[
+"b0.1",
+"Close the gap the scam used.",
+"narrator"
+],
+[
+"b0.2",
+"Look after yourself and support others without blame.",
+"narrator"
+]
+]
+}
+},
+"final": {
+"c0": [
+[
+"h",
+"You get a text: \"Your parcel could not be delivered. Pay the redelivery fee today: parcel redeliver help dot com\". You are expecting a parcel. What do you do?",
+"narrator"
+],
+[
+"o0",
+"Reply to ask which parcel it is",
+"narrator"
+],
+[
+"o1",
+"Ignore the link and check the delivery using the retailer's or courier's official app or website",
+"narrator"
+],
+[
+"o2",
+"Pay, because you are expecting a parcel",
+"narrator"
+],
+[
+"w",
+"Criminals send these to everyone, knowing many people are expecting parcels. Check through the official route you choose.",
+"narrator"
+]
+],
+"c1": [
+[
+"h",
+"An email from your company's \"IT team\" says your password expires today and gives a link to keep it. The link goes to it support portal login dot com. What is this most likely to be?",
+"narrator"
+],
+[
+"o0",
+"A test you can ignore safely by clicking",
+"narrator"
+],
+[
+"o1",
+"A phishing email trying to steal your work password",
+"narrator"
+],
+[
+"o2",
+"A routine IT message",
+"narrator"
+],
+[
+"w",
+"Read the web address. It does not belong to your company, and the deadline is designed to rush you.",
+"narrator"
+]
+],
+"c2": [
+[
+"h",
+"A caller says they are from your bank's fraud team. Your phone even shows the bank's name. They ask you to move your money to a safe account. What is true?",
+"narrator"
+],
+[
+"o0",
+"The caller ID proves it is the bank",
+"narrator"
+],
+[
+"o1",
+"It is safe if they know your address",
+"narrator"
+],
+[
+"o2",
+"This is a scam. Caller ID can be faked, and no genuine bank asks you to move money to a safe account",
+"narrator"
+],
+[
+"w",
+"Two big warning signs together: spoofed caller ID and the safe account request. Hang up and call the number on your card.",
+"narrator"
+]
+],
+"c3": [
+[
+"h",
+"Your mother receives a call in your voice, crying and asking for money urgently. What should your family plan say she does?",
+"narrator"
+],
+[
+"o0",
+"Ask for the family code word, or hang up and call you on your usual number",
+"narrator"
+],
+[
+"o1",
+"Send a small amount first to be safe",
+"narrator"
+],
+[
+"o2",
+"Ask the caller what school you went to",
+"narrator"
+],
+[
+"w",
+"AI can clone voices. A secret code word or a call back on your known number defeats the scam.",
+"narrator"
+]
+],
+"c4": [
+[
+"h",
+"A new online friend shows you their trading profits and helps you open an account on a platform. Your balance grows fast, but to withdraw you must pay a \"tax\". What is happening?",
+"narrator"
+],
+[
+"o0",
+"Normal investment rules",
+"narrator"
+],
+[
+"o1",
+"An investment scam using a fake platform",
+"narrator"
+],
+[
+"o2",
+"A sign of a very good investment",
+"narrator"
+],
+[
+"w",
+"Fake platforms show fake profits and invent fees to stop withdrawals. Stop paying, contact your bank and report it.",
+"narrator"
+]
+],
+"c5": [
+[
+"h",
+"Which password is the strongest, and the easiest to remember?",
+"narrator"
+],
+[
+"o0",
+"Liverpool1990",
+"narrator"
+],
+[
+"o1",
+"Pa55word!",
+"narrator"
+],
+[
+"o2",
+"velvet canyon teapot",
+"narrator"
+],
+[
+"w",
+"Three random words create a long password that is hard to guess and easy to remember.",
+"narrator"
+]
+],
+"c6": [
+[
+"h",
+"You receive several sign-in approval requests on your phone that you did not start. What does this mean, and what should you do?",
+"narrator"
+],
+[
+"o0",
+"Nothing, ignore them",
+"narrator"
+],
+[
+"o1",
+"The app is faulty, so approve one",
+"narrator"
+],
+[
+"o2",
+"Someone has your password. Deny the requests and change that password now",
+"narrator"
+],
+[
+"w",
+"Unexpected approval requests mean someone is trying to sign in with your password.",
+"narrator"
+]
+],
+"c7": [
+[
+"h",
+"Your builder emails saying their bank details have changed, just before you pay the final invoice. What do you do?",
+"narrator"
+],
+[
+"o0",
+"Reply to the email to confirm",
+"narrator"
+],
+[
+"o1",
+"Pay the new account, the email is from the builder",
+"narrator"
+],
+[
+"o2",
+"Call the builder on the number you already have to confirm before paying",
+"narrator"
+],
+[
+"w",
+"Email accounts can be hacked. Always confirm changed payment details by phone on a known number.",
+"narrator"
+]
+],
+"c8": [
+[
+"h",
+"A parking meter has a Q R code sticker that looks like it has been stuck over another one. What should you do?",
+"narrator"
+],
+[
+"o0",
+"Avoid it, and pay using the official parking app or the machine",
+"narrator"
+],
+[
+"o1",
+"Scan it, Q R codes are safe",
+"narrator"
+],
+[
+"o2",
+"Scan it and enter your card only if the page has a padlock",
+"narrator"
+],
+[
+"w",
+"Stickers over Q R codes are a known trick. And a padlock does not make a website honest.",
+"narrator"
+]
+],
+"c9": [
+[
+"h",
+"You realise you sent money to a scammer ten minutes ago. What is the single most important next step?",
+"narrator"
+],
+[
+"o0",
+"Search online for a money recovery company",
+"narrator"
+],
+[
+"o1",
+"Wait to see if they send the goods",
+"narrator"
+],
+[
+"o2",
+"Call your bank immediately using the number on your card",
+"narrator"
+],
+[
+"w",
+"Banks can sometimes stop or recall a payment if told quickly. Then report it and keep evidence.",
+"narrator"
+]
+]
+}
+}
