@@ -1,0 +1,50 @@
+name: Academy voice (Cloudflare)
+
+# Records Fast Track narration with Deepgram Aura-2 voices through our existing Cloudflare Workers AI account,
+# so no new sign-up is needed. Runs by hand only. Audio is saved on the academy-voice branch, never on main.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "samples (short voice samples) or full (whole course)"
+        type: choice
+        options: [samples, full]
+        default: samples
+      voice:
+        description: "Narrator voice, for example draco"
+        default: draco
+
+permissions:
+  contents: write
+
+concurrency: academy-voice
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: academy-voice
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install httpx
+      - name: Record
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+        run: python academy/voice_cf.py "$MODE" "$VOICE"
+      - name: Save the audio on the academy-voice branch
+        env:
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add academy/audio
+          git commit -m "Academy narration (Cloudflare): $MODE $VOICE" || echo "nothing new"
+          git push origin HEAD:academy-voice
