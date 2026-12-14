@@ -39,7 +39,8 @@ def main():
     with httpx.Client() as c:
         if mode == 'test':
             d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
-            (d / f'numbers-{speaker}.mp3').write_bytes(speak(c, acct, token, (HERE / 'numbers_test.txt').read_text().strip(), speaker))
+            raw = pcm(speak(c, acct, token, (HERE / 'numbers_test.txt').read_text().strip(), speaker))
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', str(d / f'numbers-{speaker}.mp3')], input=raw, check=True)
             print('numbers test', speaker, flush=True)
             return
         if mode == 'samples':
@@ -54,9 +55,11 @@ SR = 24000
 GAP = 0.35
 CAST = {'maya': 'pandora', 'dev': 'draco', 'caller': 'zeus', 'bank': 'theia'}
 
+PACE = float(os.environ.get('PACE', '0.93'))   # a little slower than the raw voice, pitch unchanged
+
 def pcm(mp3):
-    """decode an mp3 to 16-bit mono PCM at 24 kHz"""
-    return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', str(SR), '-f', 's16le', 'pipe:1'],
+    """decode an mp3 to 16-bit mono PCM at 24 kHz, at a calmer pace"""
+    return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-filter:a', f'atempo={PACE}', '-ac', '1', '-ar', str(SR), '-f', 's16le', 'pipe:1'],
                           input=mp3, capture_output=True, check=True).stdout
 
 def build(c, acct, token, V, name, items):
