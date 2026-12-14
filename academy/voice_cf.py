@@ -5,6 +5,7 @@ usage: python academy/voice_cf.py samples <unused>
 Uses CF_ACCOUNT_ID and CF_API_TOKEN (the same ones the news pipeline uses for pictures)."""
 import json, os, re, sys, time
 from pathlib import Path
+import hashlib, subprocess
 import httpx
 
 HERE = Path(__file__).parent
@@ -42,7 +43,60 @@ def main():
                 (d / f'{s}.mp3').write_bytes(speak(c, acct, token, SAMPLE, s))
                 print('sample', s, flush=True)
             return
-        sys.exit('full recording is added after a voice is chosen')
+        full(c, acct, token, speaker)
+
+SR = 24000
+GAP = 0.35
+CAST = {'maya': 'pandora', 'dev': 'draco', 'caller': 'zeus', 'bank': 'theia'}
+
+def pcm(mp3):
+    """decode an mp3 to 16-bit mono PCM at 24 kHz"""
+    return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', str(SR), '-f', 's16le', 'pipe:1'],
+                          input=mp3, capture_output=True, check=True).stdout
+
+def build(c, acct, token, V, name, items):
+    """items: [(cardkey, segkey, text, who)] -> audio/<name>.mp3 and {cardkey: [[segkey, t0, t1], ...]}"""
+    out, man, t = [b'\0\0' * int(SR * .15)], {}, .15
+    for ck, sk, text, who in items:
+        a = pcm(speak(c, acct, token, text, V.get(who, V['narrator'])))
+        d = len(a) / 2 / SR
+        man.setdefault(ck, []).append([sk, round(t, 3), round(t + d, 3)])
+        out += [a, b'\0\0' * int(SR * GAP)]
+        t += d + GAP
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', str(OUT / f'{name}.mp3')],
+                   input=b''.join(out), check=True)
+    return man, round(t, 1)
+
+def full(c, acct, token, narrator):
+    """records lesson by lesson and saves progress after each one, so it can stop and carry on another day"""
+    budget = int(os.environ.get('BUDGET', '200000'))
+    S = json.loads((HERE / 'segments.json').read_text())
+    V = dict(CAST, narrator=narrator)
+    mp = OUT / 'manifest.json'
+    M = json.loads(mp.read_text()) if mp.exists() else {}
+    if M.get('voice') != narrator or M.get('engine') != 'aura-2':
+        M = {'voice': narrator, 'engine': 'aura-2', 'voices': V, 'lessons': {}}
+    used = 0
+    if 'G' not in M:
+        man, _ = build(c, acct, token, V, 'global', [('g', k, t, w) for k, t, w in S['G']])
+        M['G'] = man['g']; used += sum(len(x[1]) for x in S['G'])
+    jobs = list(S['lessons'].items()) + [('final', S['final'])]
+    for lid, L in jobs:
+        if lid in M['lessons'] or (lid == 'final' and 'final' in M):
+            continue
+        items = [(ck, sk, t, w) for ck, segs in L.items() for sk, t, w in segs]
+        n = sum(len(i[2]) for i in items)
+        if used + n > budget:
+            print('budget reached before', lid, '- carry on next run', flush=True); break
+        man, dur = build(c, acct, token, V, f'L{lid}', items)
+        entry = {'f': f'audio/L{lid}.mp3', 'd': dur, 'c': man}
+        if lid == 'final': M['final'] = entry
+        else: M['lessons'][lid] = entry
+        used += n
+        mp.write_text(json.dumps(M))
+        print(lid, dur, 's', used, 'characters so far', flush=True)
+    mp.write_text(json.dumps(M))
+    print('recorded', len(M['lessons']), 'of', len(S['lessons']), 'lessons;', 'final done' if 'final' in M else 'final pending')
 
 if __name__ == '__main__':
     main()
