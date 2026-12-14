@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "samples (short voice samples) or full (whole course)"
+        description: "samples (voice samples), test (numbers test) or full (whole course)"
         type: choice
-        options: [samples, full]
+        options: [samples, test, full]
         default: samples
       voice:
         description: "Narrator voice, for example athena"
