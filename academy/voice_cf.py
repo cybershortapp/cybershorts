@@ -33,10 +33,15 @@ def speak(client, acct, token, text, speaker):
 
 def main():
     mode, speaker = sys.argv[1], sys.argv[2]
-    if mode not in ('samples', 'full') or not re.fullmatch(r'[a-z]{3,12}', speaker):
+    if mode not in ('samples', 'full', 'test') or not re.fullmatch(r'[a-z]{3,12}', speaker):
         sys.exit('bad input')
     acct, token = os.environ['CF_ACCOUNT_ID'].strip().strip('\'"'), os.environ['CF_API_TOKEN'].strip().strip('\'"')
     with httpx.Client() as c:
+        if mode == 'test':
+            d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
+            (d / f'numbers-{speaker}.mp3').write_bytes(speak(c, acct, token, (HERE / 'numbers_test.txt').read_text().strip(), speaker))
+            print('numbers test', speaker, flush=True)
+            return
         if mode == 'samples':
             d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
             for s in SPEAKERS:

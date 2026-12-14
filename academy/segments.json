@@ -51,7 +51,7 @@
 ],
 [
 "k",
-"3 new messages on your phone. One of them is a trap.",
+"three new messages on your phone. One of them is a trap.",
 "narrator"
 ]
 ],
@@ -125,7 +125,7 @@
 ],
 [
 "o2",
-"The 12-hour deadline was a warning sign",
+"The twelve-hour deadline was a warning sign",
 "narrator"
 ],
 [
@@ -162,7 +162,7 @@
 ],
 [
 "m1",
-"A message from Parcel Services. Your parcel is on hold due to an unpaid delivery fee. Pay within 12 hours or it will be returned: parcel help redelivery dot com",
+"A message from Parcel Services. Your parcel is on hold due to an unpaid delivery fee. Pay within twelve hours or it will be returned: parcel help redelivery dot com",
 "narrator"
 ],
 [
@@ -172,7 +172,7 @@
 ],
 [
 "w",
-"The parcel text is the scam. It rushes you (\"within 12 hours\"), asks for a payment, and links to a website that does not belong to any delivery company. The bank message is genuine: it tells you to call the number on your own card, not a number it gives you.",
+"The parcel text is the scam. It rushes you (\"within twelve hours\"), asks for a payment, and links to a website that does not belong to any delivery company. The bank message is genuine: it tells you to call the number on your own card, not a number it gives you.",
 "narrator"
 ]
 ],
@@ -289,7 +289,7 @@
 ],
 [
 "k",
-"Sending scam text to 1,000,000 numbers... Cost: almost nothing. Replies needed: a handful.",
+"Sending scam text to one million numbers... Cost: almost nothing. Replies needed: a handful.",
 "narrator"
 ]
 ],
@@ -435,7 +435,7 @@
 "c1": [
 [
 "h",
-"Habit 1: Pause and check",
+"Habit one: Pause and check",
 "narrator"
 ],
 [
@@ -450,31 +450,31 @@
 ],
 [
 "b2",
-"Good to know. Chapter 2 shows you how to check any message, call or website.",
+"Good to know. Chapter two shows you how to check any message, call or website.",
 "narrator"
 ]
 ],
 "c2": [
 [
 "h",
-"Habit 2: Lock your accounts",
+"Habit two: Lock your accounts",
 "narrator"
 ],
 [
 "b0",
-"Use a different password for each important account, and turn on 2-step verification. With 2-step verification, a stolen password on its own is not enough to get in.",
+"Use a different password for each important account, and turn on two-step verification. With two-step verification, a stolen password on its own is not enough to get in.",
 "narrator"
 ],
 [
 "b1",
-"Good to know. Chapter 4 walks you through this step by step.",
+"Good to know. Chapter four walks you through this step by step.",
 "narrator"
 ]
 ],
 "c3": [
 [
 "h",
-"Habit 3: Keep things updated",
+"Habit three: Keep things updated",
 "narrator"
 ],
 [
@@ -491,7 +491,7 @@
 "c4": [
 [
 "h",
-"Habit 4: Back up what matters",
+"Habit four: Back up what matters",
 "narrator"
 ],
 [
@@ -540,7 +540,7 @@
 "c6": [
 [
 "h",
-"A text says your account will close in 1 hour unless you pay now. What do you do?",
+"A text says your account will close in one hour unless you pay now. What do you do?",
 "narrator"
 ],
 [
@@ -560,7 +560,7 @@
 ],
 [
 "w",
-"Habit 1. Rushing you is the trick. Replying goes straight back to the criminal, so always check using details you find yourself.",
+"Habit one. Rushing you is the trick. Replying goes straight back to the criminal, so always check using details you find yourself.",
 "narrator"
 ]
 ],
@@ -582,12 +582,12 @@
 ],
 [
 "o2",
-"Turning on 2-step verification",
+"Turning on two-step verification",
 "narrator"
 ],
 [
 "w",
-"Habit 2. With 2-step verification, a password alone is not enough to get into your account.",
+"Habit two. With two-step verification, a password alone is not enough to get into your account.",
 "narrator"
 ]
 ],
@@ -614,7 +614,7 @@
 ],
 [
 "w",
-"Habit 3. Many updates exist purely to close security gaps that criminals already know about.",
+"Habit three. Many updates exist purely to close security gaps that criminals already know about.",
 "narrator"
 ]
 ],
@@ -631,7 +631,7 @@
 ],
 [
 "b0.1",
-"Lock your accounts with unique passwords and 2-step verification.",
+"Lock your accounts with unique passwords and two-step verification.",
 "narrator"
 ],
 [
@@ -650,7 +650,7 @@
 ],
 [
 "k",
-"Shift starts 09:00. Scripts loaded. Targets assigned. This is not a lone hacker.",
+"Shift starts nine hundred. Scripts loaded. Targets assigned. This is not a lone hacker.",
 "narrator"
 ]
 ],
@@ -701,7 +701,7 @@
 ],
 [
 "b1",
-"In its 2025 report, it received just over 1 million complaints, with reported losses of about 20.9 billion US dollars. Investment scams caused the largest losses, about 8.6 billion US dollars.",
+"In its twenty twenty-five report, it received just over one million complaints, with reported losses of about twenty point nine billion US dollars. Investment scams caused the largest losses, about eight point six billion US dollars.",
 "narrator"
 ],
 [
@@ -952,7 +952,7 @@
 ],
 [
 "b1",
-"If your email shows up, do not panic. It is very common. It simply means you should make sure the passwords for those sites are not used anywhere else. You will do this properly in Chapter 4.",
+"If your email shows up, do not panic. It is very common. It simply means you should make sure the passwords for those sites are not used anywhere else. You will do this properly in Chapter four.",
 "narrator"
 ]
 ],
@@ -1125,7 +1125,7 @@
 ],
 [
 "b1",
-"Their paper, \"Understanding scam victims: seven principles for systems security\", was published by the Association for Computing Machinery in 2011. The next two lessons explain these principles in everyday terms.",
+"Their paper, \"Understanding scam victims: seven principles for systems security\", was published by the Association for Computing Machinery in twenty eleven. The next two lessons explain these principles in everyday terms.",
 "narrator"
 ]
 ],
@@ -1222,7 +1222,7 @@
 ],
 [
 "b1",
-"That is why scams say \"within 12 hours\", \"your account closes today\" or \"act now before the money is gone\". The deadline is the trick.",
+"That is why scams say \"within twelve hours\", \"your account closes today\" or \"act now before the money is gone\". The deadline is the trick.",
 "narrator"
 ],
 [
@@ -1261,7 +1261,7 @@
 ],
 [
 "m0",
-"Good morning, this is the fraud team at your bank. We have stopped a suspicious payment of 2,400 from your account, and we believe someone is trying to empty it right now. To protect your money, we need to move it to a secure account today. Please do not hang up, and do not tell anyone at your branch, as staff may be involved.",
+"Good morning, this is the fraud team at your bank. We have stopped a suspicious payment of two thousand, four hundred from your account, and we believe someone is trying to empty it right now. To protect your money, we need to move it to a secure account today. Please do not hang up, and do not tell anyone at your branch, as staff may be involved.",
 "caller"
 ],
 [
@@ -1514,7 +1514,7 @@
 "c1": [
 [
 "h",
-"Step 1: Stop",
+"Step one: Stop",
 "narrator"
 ],
 [
@@ -1531,7 +1531,7 @@
 "c2": [
 [
 "h",
-"Step 2: Check",
+"Step two: Check",
 "narrator"
 ],
 [
@@ -1568,7 +1568,7 @@
 "c3": [
 [
 "h",
-"Step 3: Then act",
+"Step three: Then act",
 "narrator"
 ],
 [
@@ -1578,7 +1578,7 @@
 ],
 [
 "b1",
-"And if you have already acted and feel something is wrong, act fast in a different way: contact your bank straight away. Chapter 6 covers exactly what to do.",
+"And if you have already acted and feel something is wrong, act fast in a different way: contact your bank straight away. Chapter six covers exactly what to do.",
 "narrator"
 ]
 ],
@@ -1727,7 +1727,7 @@
 ],
 [
 "k",
-"Casting the net: 5,000,000 emails sent. Waiting for someone to bite.",
+"Casting the net: five million emails sent. Waiting for someone to bite.",
 "narrator"
 ]
 ],
@@ -1930,7 +1930,7 @@
 "c1": [
 [
 "h",
-"1. The sender",
+"one. The sender",
 "narrator"
 ],
 [
@@ -1945,7 +1945,7 @@
 ],
 [
 "b2.0",
-"Misspellings, such as larkfie1d bank dot com with the number 1 instead of the letter l.",
+"Misspellings, such as larkfie, one, d bank dot com with the number one instead of the letter l.",
 "narrator"
 ],
 [
@@ -1967,7 +1967,7 @@
 "c2": [
 [
 "h",
-"2 and 3. Greeting, tone and request",
+"two and three. Greeting, tone and request",
 "narrator"
 ],
 [
@@ -1989,7 +1989,7 @@
 "c3": [
 [
 "h",
-"4. Links",
+"four. Links",
 "narrator"
 ],
 [
@@ -2016,7 +2016,7 @@
 "c4": [
 [
 "h",
-"5. Attachments",
+"five. Attachments",
 "narrator"
 ],
 [
@@ -2038,7 +2038,7 @@
 ],
 [
 "m0",
-"Email from Larkfield Bank Security. Subject: Action required: account restricted. Dear Customer,  We detected unusual sign-in activity and have temporarily restricted your account. To avoid permanent suspension, verify your identity within 24 hours.  [Verify my account]  Larkfield Bank Security Team",
+"Email from Larkfield Bank Security. Subject: Action required: account restricted. Dear Customer,  We detected unusual sign-in activity and have temporarily restricted your account. To avoid permanent suspension, verify your identity within twenty-four hours.  [Verify my account]  Larkfield Bank Security Team",
 "narrator"
 ],
 [
@@ -2053,7 +2053,7 @@
 ],
 [
 "f2",
-"Pressure: \"within 24 hours\" and \"permanent suspension\".",
+"Pressure: \"within twenty-four hours\" and \"permanent suspension\".",
 "narrator"
 ],
 [
@@ -2143,17 +2143,17 @@
 ],
 [
 "m0",
-"Email from Orbit Streaming. Subject: Your receipt. Hi Priya, thanks for your payment. Your plan renews on 3 March. You can manage your plan in the Orbit app under Account.",
+"Email from Orbit Streaming. Subject: Your receipt. Hi Priya, thanks for your payment. Your plan renews on the third of March. You can manage your plan in the Orbit app under Account.",
 "narrator"
 ],
 [
 "m1",
-"Email from Orbit Streaming. Subject: Payment declined: update now. Dear Member, your last payment was declined. Update your card within 48 hours to avoid losing access: [Update payment]",
+"Email from Orbit Streaming. Subject: Payment declined: update now. Dear Member, your last payment was declined. Update your card within forty-eight hours to avoid losing access: [Update payment]",
 "narrator"
 ],
 [
 "m2",
-"Email from Library Services. Subject: Your books are due. Hi Tom, 2 items are due back on Friday. You can renew them in your library account.",
+"Email from Library Services. Subject: Your books are due. Hi Tom, two items are due back on Friday. You can renew them in your library account.",
 "narrator"
 ],
 [
@@ -2175,7 +2175,7 @@
 ],
 [
 "m0",
-"Email from IT Helpdesk. Subject: Mailbox full. Your mailbox is 99% full. Sign in within 2 hours to keep receiving email: [Sign in]",
+"Email from IT Helpdesk. Subject: Mailbox full. Your mailbox is ninety-nine percent full. Sign in within two hours to keep receiving email: [Sign in]",
 "narrator"
 ],
 [
@@ -2185,7 +2185,7 @@
 ],
 [
 "m2",
-"Email from Tax Refund Office. Subject: You are owed a refund. You are eligible for a tax refund of 612.40. Claim within 3 days: [Claim refund]",
+"Email from Tax Refund Office. Subject: You are owed a refund. You are eligible for a tax refund of six hundred and twelve forty. Claim within three days: [Claim refund]",
 "narrator"
 ],
 [
@@ -2207,12 +2207,12 @@
 ],
 [
 "b1",
-"Good to know. In Chapter 6 you will choose your country and see exactly where to report.",
+"Good to know. In Chapter six you will choose your country and see exactly where to report.",
 "narrator"
 ],
 [
 "b2",
-"After reporting, delete the email. If you clicked a link or entered details, follow the steps in Chapter 6 straight away.",
+"After reporting, delete the email. If you clicked a link or entered details, follow the steps in Chapter six straight away.",
 "narrator"
 ]
 ],
@@ -2310,7 +2310,7 @@
 ],
 [
 "b0.2",
-"If you clicked or entered details, act fast using Chapter 6.",
+"If you clicked or entered details, act fast using Chapter six.",
 "narrator"
 ]
 ]
@@ -2522,7 +2522,7 @@
 ],
 [
 "b2",
-"Good to know. Chapter 5 shows how to set up a family code word for exactly these situations.",
+"Good to know. Chapter five shows how to set up a family code word for exactly these situations.",
 "narrator"
 ]
 ],
@@ -2534,7 +2534,7 @@
 ],
 [
 "b0",
-"Messaging apps such as WhatsApp use a 6-digit code sent by text to set up your account on a new phone. Criminals want that code.",
+"Messaging apps such as WhatsApp use a six-digit code sent by text to set up your account on a new phone. Criminals want that code.",
 "narrator"
 ],
 [
@@ -2829,7 +2829,7 @@
 ],
 [
 "b1.4",
-"A relative in trouble, sometimes using an AI-cloned voice, which Module 2.5 covers.",
+"A relative in trouble, sometimes using an AI-cloned voice, which Module two point five covers.",
 "narrator"
 ]
 ],
@@ -3044,7 +3044,7 @@
 ],
 [
 "m0",
-"Hello, I'm calling from Technical Support. Your router is sending error messages and your internet will be disconnected in 24 hours. I can fix it now if you go to your computer and download a small support tool. Are you at your computer?",
+"Hello, I'm calling from Technical Support. Your router is sending error messages and your internet will be disconnected in twenty-four hours. I can fix it now if you go to your computer and download a small support tool. Are you at your computer?",
 "caller"
 ],
 [
@@ -3054,7 +3054,7 @@
 ],
 [
 "f1",
-"Pressure: disconnection in 24 hours.",
+"Pressure: disconnection in twenty-four hours.",
 "narrator"
 ],
 [
@@ -3193,7 +3193,7 @@
 ],
 [
 "b1",
-"What you can check is the web address. As you learned in Module 2.1, the part just before .com, .co dot uk, .in or similar shows who owns the site.",
+"What you can check is the web address. As you learned in Module two point one, the part just before .com, .co dot uk, .in or similar shows who owns the site.",
 "narrator"
 ]
 ],
@@ -3215,7 +3215,7 @@
 ],
 [
 "b1.1",
-"Numbers for letters: 1 for l, 0 for o.",
+"Numbers for letters: one for l, zero for o.",
 "narrator"
 ],
 [
@@ -3552,7 +3552,7 @@
 ],
 [
 "k",
-"Voice cloned from a 30-second video. Face generated on a live call.",
+"Voice cloned from a thirty-second video. Face generated on a live call.",
 "narrator"
 ]
 ],
@@ -3596,12 +3596,12 @@
 ],
 [
 "b0",
-"In early 2024, an employee at the Hong Kong office of Arup, a large international engineering firm, joined a video call with what appeared to be the company's chief financial officer and several colleagues.",
+"In early twenty twenty-four, an employee at the Hong Kong office of Arup, a large international engineering firm, joined a video call with what appeared to be the company's chief financial officer and several colleagues.",
 "narrator"
 ],
 [
 "b1",
-"Every other person on the call was fake, created with AI. Following their instructions, the employee made 15 transfers totalling about 200 million Hong Kong dollars, roughly 25 million US dollars, before the fraud was discovered by contacting the company's headquarters.",
+"Every other person on the call was fake, created with AI. Following their instructions, the employee made fifteen transfers totalling about two hundred million Hong Kong dollars, roughly twenty-five million US dollars, before the fraud was discovered by contacting the company's headquarters.",
 "narrator"
 ],
 [
@@ -3745,7 +3745,7 @@
 ],
 [
 "b2",
-"Good to know. You will set up a full family plan in Chapter 5.",
+"Good to know. You will set up a full family plan in Chapter five.",
 "narrator"
 ]
 ],
@@ -3926,7 +3926,7 @@
 ],
 [
 "k",
-"New phone. Half price. Only 2 left. Sound familiar?",
+"New phone. Half price. Only two left. Sound familiar?",
 "narrator"
 ]
 ],
@@ -3980,7 +3980,7 @@
 ],
 [
 "b0.5",
-"Countdown timers and \"only 2 left\" banners designed to rush you.",
+"Countdown timers and \"only two left\" banners designed to rush you.",
 "narrator"
 ]
 ],
@@ -4024,7 +4024,7 @@
 "c3": [
 [
 "h",
-"A website sells the latest phone at half the usual price, and offers an extra 10% off for paying by bank transfer. What is the biggest warning sign?",
+"A website sells the latest phone at half the usual price, and offers an extra ten percent off for paying by bank transfer. What is the biggest warning sign?",
 "narrator"
 ],
 [
@@ -4156,7 +4156,7 @@
 ],
 [
 "m0",
-"A message from Buyer: Alex_88. Hi, I'll take the bike for the full price. I'm working away so my courier will collect. I've paid through the secure delivery service, just click here to accept the payment and confirm your bank details: secure delivery payments dot net",
+"A message from Buyer: Alex eighty-eight. Hi, I'll take the bike for the full price. I'm working away so my courier will collect. I've paid through the secure delivery service, just click here to accept the payment and confirm your bank details: secure delivery payments dot net",
 "narrator"
 ],
 [
@@ -4293,7 +4293,7 @@
 ],
 [
 "k",
-"Week 1: good morning messages. Week 8: a request for money.",
+"Week one: good morning messages. Week eight: a request for money.",
 "narrator"
 ]
 ],
@@ -4364,7 +4364,7 @@
 ],
 [
 "b1",
-"The platform is fake. The profits were never real. You will learn more in Module 3.3.",
+"The platform is fake. The profits were never real. You will learn more in Module three point three.",
 "narrator"
 ]
 ],
@@ -4655,7 +4655,7 @@
 ],
 [
 "k",
-"Balance: up 340% this month. Withdrawals: unavailable.",
+"Balance: up three hundred and forty percent this month. Withdrawals: unavailable.",
 "narrator"
 ]
 ],
@@ -4667,7 +4667,7 @@
 ],
 [
 "b0",
-"In the FBI's 2025 Internet Crime Report, investment fraud caused the largest losses of any category in the United States: about 8.6 billion US dollars. Cryptocurrency investment fraud alone accounted for about 7.2 billion US dollars.",
+"In the FBI's twenty twenty-five Internet Crime Report, investment fraud caused the largest losses of any category in the United States: about eight point six billion US dollars. Cryptocurrency investment fraud alone accounted for about seven point two billion US dollars.",
 "narrator"
 ],
 [
@@ -4733,7 +4733,7 @@
 "c3": [
 [
 "h",
-"You invested a small amount and your balance doubled in a week. Now the platform says you must pay a 20% \"release fee\" before withdrawing. What is happening?",
+"You invested a small amount and your balance doubled in a week. Now the platform says you must pay a twenty percent \"release fee\" before withdrawing. What is happening?",
 "narrator"
 ],
 [
@@ -4997,7 +4997,7 @@
 ],
 [
 "k",
-"\"Earn money in 1 hour a day. No experience needed.\" What is the catch?",
+"\"Earn money in one hour a day. No experience needed.\" What is the catch?",
 "narrator"
 ]
 ],
@@ -5009,7 +5009,7 @@
 ],
 [
 "b0",
-"Genuine employers rarely contact strangers on messaging apps with job offers. Scam job offers often arrive unexpectedly by text or WhatsApp: \"Hi, I'm a recruiter, we have a flexible online job paying well for 1 hour a day.\"",
+"Genuine employers rarely contact strangers on messaging apps with job offers. Scam job offers often arrive unexpectedly by text or WhatsApp: \"Hi, I'm a recruiter, we have a flexible online job paying well for one hour a day.\"",
 "narrator"
 ],
 [
@@ -5334,7 +5334,7 @@
 ],
 [
 "k",
-"1 leaked password. Tested on five oh oh websites. Automatically.",
+"one leaked password. Tested on five oh oh websites. Automatically.",
 "narrator"
 ]
 ],
@@ -5361,7 +5361,7 @@
 ],
 [
 "b1.2",
-"Guessing tools: software that tries common passwords like \"123456\", \"password\" or \"football1\" against many accounts.",
+"Guessing tools: software that tries common passwords like \"one two three four five six\", \"password\" or \"football one\" against many accounts.",
 "narrator"
 ],
 [
@@ -5451,7 +5451,7 @@
 ],
 [
 "k",
-"P@ssw0rd! is weak. Three random words are strong. Here is why.",
+"password, written with an at sign and a zero is weak. Three random words are strong. Here is why.",
 "narrator"
 ]
 ],
@@ -5463,7 +5463,7 @@
 ],
 [
 "b0",
-"For years we were told to use short passwords full of symbols, like P@ssw0rd!, and to change them every few months. Research showed this made passwords harder to remember but not much harder for computers to crack.",
+"For years we were told to use short passwords full of symbols, like password, written with an at sign and a zero, and to change them every few months. Research showed this made passwords harder to remember but not much harder for computers to crack.",
 "narrator"
 ],
 [
@@ -5473,7 +5473,7 @@
 ],
 [
 "b2.0",
-"Length matters most. Where a password is the only thing protecting an account, it should be at least 15 characters.",
+"Length matters most. Where a password is the only thing protecting an account, it should be at least fifteen characters.",
 "narrator"
 ],
 [
@@ -5554,7 +5554,7 @@
 ],
 [
 "o0",
-"Summer2026",
+"Summer twenty twenty-six",
 "narrator"
 ],
 [
@@ -5564,12 +5564,12 @@
 ],
 [
 "o2",
-"Tr0ub4dor!",
+"troubadour, written with numbers in it",
 "narrator"
 ],
 [
 "w",
-"Length matters most. Three random words give a long password that is easy to remember. \"Summer2026\" is a common pattern guessing tools try early.",
+"Length matters most. Three random words give a long password that is easy to remember. \"Summer twenty twenty-six\" is a common pattern guessing tools try early.",
 "narrator"
 ]
 ],
@@ -5666,7 +5666,7 @@
 ],
 [
 "b0.2",
-"\"Is it safe to let my browser save passwords?\" Yes, for most people, as long as your device has a screen lock and your account has 2-step verification.",
+"\"Is it safe to let my browser save passwords?\" Yes, for most people, as long as your device has a screen lock and your account has two-step verification.",
 "narrator"
 ]
 ],
@@ -5737,7 +5737,7 @@
 ],
 [
 "o0",
-"Every 30 days",
+"Every thirty days",
 "narrator"
 ],
 [
@@ -5810,7 +5810,7 @@
 "op": [
 [
 "o",
-"Lesson one. How 2-step verification works.",
+"Lesson one. How two-step verification works.",
 "narrator"
 ],
 [
@@ -5827,7 +5827,7 @@
 ],
 [
 "b0",
-"2-step verification (also called two-factor or multi-factor authentication) means you need two different things to sign in: usually your password plus a code or approval from your phone.",
+"two-step verification (also called two-factor or multi-factor authentication) means you need two different things to sign in: usually your password plus a code or approval from your phone.",
 "narrator"
 ],
 [
@@ -5854,7 +5854,7 @@
 ],
 [
 "b0.1",
-"Authenticator apps: an app on your phone shows a code that changes every 30 seconds. Stronger than text messages.",
+"Authenticator apps: an app on your phone shows a code that changes every thirty seconds. Stronger than text messages.",
 "narrator"
 ],
 [
@@ -5869,7 +5869,7 @@
 ],
 [
 "b1",
-"Good to know. Use the strongest option each account offers, but any 2-step verification is far better than none.",
+"Good to know. Use the strongest option each account offers, but any two-step verification is far better than none.",
 "narrator"
 ]
 ],
@@ -5886,14 +5886,14 @@
 ],
 [
 "b1",
-"Many services call this setting 2-step verification, two-factor authentication or 2FA. You will usually find it under Security or Sign-in and security.",
+"Many services call this setting two-step verification, two-factor authentication or two F A. You will usually find it under Security or Sign-in and security.",
 "narrator"
 ]
 ],
 "c3": [
 [
 "h",
-"Turn on 2-step verification for your email",
+"Turn on two-step verification for your email",
 "narrator"
 ],
 [
@@ -5908,7 +5908,7 @@
 ],
 [
 "b0.2",
-"Select 2-step verification and follow the steps.",
+"Select two-step verification and follow the steps.",
 "narrator"
 ],
 [
@@ -5925,7 +5925,7 @@
 "c4": [
 [
 "h",
-"Why does 2-step verification stop criminals who have stolen your password?",
+"Why does two-step verification stop criminals who have stolen your password?",
 "narrator"
 ],
 [
@@ -5957,7 +5957,7 @@
 ],
 [
 "b0.0",
-"2-step verification requires a second thing, usually your phone, to sign in.",
+"two-step verification requires a second thing, usually your phone, to sign in.",
 "narrator"
 ],
 [
@@ -6312,7 +6312,7 @@
 ],
 [
 "b1.0",
-"A 6-digit PIN or longer, not 4 digits, and not 123456 or your birthday.",
+"A six-digit PIN or longer, not four digits, and not one two three four five six or your birthday.",
 "narrator"
 ],
 [
@@ -6539,7 +6539,7 @@
 ],
 [
 "k",
-"Phone stolen at 21:14. Photos safe at 21:15.",
+"Phone stolen at twenty-one fourteen. Photos safe at twenty-one fifteen.",
 "narrator"
 ]
 ],
@@ -6561,7 +6561,7 @@
 ],
 [
 "b2",
-"Good to know. Protect your backup account with a strong password and 2-step verification, since it holds a copy of everything.",
+"Good to know. Protect your backup account with a strong password and two-step verification, since it holds a copy of everything.",
 "narrator"
 ]
 ],
@@ -6771,7 +6771,7 @@
 ],
 [
 "b1",
-"Also check that your wifi uses WPA2 or, better, WPA3 security. Most modern routers do this by default.",
+"Also check that your wifi uses W P A two or, better, W P A three security. Most modern routers do this by default.",
 "narrator"
 ]
 ],
@@ -6868,7 +6868,7 @@
 ],
 [
 "b1.1",
-"Turn on 2-step verification for the device's app account.",
+"Turn on two-step verification for the device's app account.",
 "narrator"
 ],
 [
@@ -6922,7 +6922,7 @@
 ],
 [
 "o0",
-"Change the default password and turn on 2-step verification for its app",
+"Change the default password and turn on two-step verification for its app",
 "narrator"
 ],
 [
@@ -7542,7 +7542,7 @@
 ],
 [
 "b2.0",
-"Using a unique password and 2-step verification.",
+"Using a unique password and two-step verification.",
 "narrator"
 ],
 [
@@ -7699,7 +7699,7 @@
 ],
 [
 "b0.1",
-"Protect accounts with unique passwords, 2-step verification and recovery options.",
+"Protect accounts with unique passwords, two-step verification and recovery options.",
 "narrator"
 ],
 [
@@ -7809,7 +7809,7 @@
 ],
 [
 "b3",
-"For images of under-18s, services exist to help remove them from the internet, such as Take It Down, run by the US National Center for Missing and Exploited Children. Your national reporting service can point you to others.",
+"For images of under eighteens, services exist to help remove them from the internet, such as Take It Down, run by the US National Center for Missing and Exploited Children. Your national reporting service can point you to others.",
 "narrator"
 ]
 ],
@@ -7884,7 +7884,7 @@
 ],
 [
 "b0",
-"In the FBI's 2025 report, people aged 60 and over reported the largest losses of any age group in the United States, about 7.7 billion US dollars. Similar trends are seen elsewhere.",
+"In the FBI's twenty twenty-five report, people aged sixty and over reported the largest losses of any age group in the United States, about seven point seven billion US dollars. Similar trends are seen elsewhere.",
 "narrator"
 ],
 [
@@ -7906,7 +7906,7 @@
 ],
 [
 "b0.1",
-"Set things up together: automatic updates, 2-step verification, a password manager, a call-blocking feature.",
+"Set things up together: automatic updates, two-step verification, a password manager, a call-blocking feature.",
 "narrator"
 ],
 [
@@ -7953,7 +7953,7 @@
 ],
 [
 "b1",
-"Approach gently and without blame, as you learned in Module 3.2.",
+"Approach gently and without blame, as you learned in Module three point two.",
 "narrator"
 ]
 ],
@@ -8055,7 +8055,7 @@
 ],
 [
 "b0.3",
-"Locked accounts. Everyone has 2-step verification on email and a screen lock on their phone.",
+"Locked accounts. Everyone has two-step verification on email and a screen lock on their phone.",
 "narrator"
 ],
 [
@@ -8087,7 +8087,7 @@
 ],
 [
 "b0.3",
-"Help everyone turn on 2-step verification for their email.",
+"Help everyone turn on two-step verification for their email.",
 "narrator"
 ],
 [
@@ -8243,7 +8243,7 @@
 ],
 [
 "b1.0",
-"Call your bank now, using the number on the back of your card or in the official app. Many banks run 24-hour fraud lines.",
+"Call your bank now, using the number on the back of your card or in the official app. Many banks run twenty-four-hour fraud lines.",
 "narrator"
 ],
 [
@@ -8292,7 +8292,7 @@
 "c3": [
 [
 "h",
-"You realise you paid a fake shop by bank transfer 20 minutes ago. What should you do first?",
+"You realise you paid a fake shop by bank transfer twenty minutes ago. What should you do first?",
 "narrator"
 ],
 [
@@ -8370,7 +8370,7 @@
 ],
 [
 "b0.2",
-"Turn on 2-step verification if it is not already on.",
+"Turn on two-step verification if it is not already on.",
 "narrator"
 ],
 [
@@ -8910,7 +8910,7 @@
 ],
 [
 "b1.4",
-"2-step verification settings: make sure the methods are yours, then turn it on if it was off.",
+"two-step verification settings: make sure the methods are yours, then turn it on if it was off.",
 "narrator"
 ]
 ],
@@ -9039,7 +9039,7 @@
 ],
 [
 "b1.1",
-"No 2-step verification? Turn it on.",
+"No two-step verification? Turn it on.",
 "narrator"
 ],
 [
@@ -9334,12 +9334,12 @@
 ],
 [
 "o0",
-"Liverpool1990",
+"Liverpool nineteen ninety",
 "narrator"
 ],
 [
 "o1",
-"Pa55word!",
+"password, written with two fives",
 "narrator"
 ],
 [
