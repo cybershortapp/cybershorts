@@ -1,20 +1,48 @@
 """Record the Fast Track narration with Deepgram Aura-2 voices through our existing Cloudflare Workers AI account.
 
-usage: python academy/voice_cf.py samples <unused>
-       python academy/voice_cf.py full <speaker>
+usage: python academy/voice_cf.py <mode> <narrator voice>
+  samples  the 8 narrator samples (old)
+  test     the numbers test (academy/numbers_test.txt) in one voice
+  cast     story character auditions: every Aura-2 voice reads real story lines
+  lesson   only the lessons in LESSONS, for example "1.1.1" (the feedback phrases come too)
+  full     the whole course, lesson by lesson, until BUDGET runs out
+
+Safety:
+  * every line is saved in audio/clips the first time it is recorded, so the same line in the same voice is never paid for twice
+  * BUDGET is the most characters sent to Cloudflare in one run (Aura-2 is $0.03 per 1,000 characters); the run stops before going over
 Uses CF_ACCOUNT_ID and CF_API_TOKEN (the same ones the news pipeline uses for pictures)."""
-import json, os, re, sys, time
+import base64, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
-import hashlib, subprocess
 import httpx
 
 HERE = Path(__file__).parent
 OUT = HERE / 'audio'
+CLIPS = OUT / 'clips'
+SR = 24000
+GAP = 0.35
+PACE = float(os.environ.get('PACE', '0.93'))     # narrator: a little calmer than the raw voice, pitch unchanged
+CPACE = float(os.environ.get('CPACE', '0.97'))   # story characters: close to natural speed
+BUDGET = int(os.environ.get('BUDGET', '10000'))
+SPENT = [0]
+
 SPEAKERS = ['draco', 'pandora', 'hyperion', 'theia', 'orion', 'arcas', 'zeus', 'athena']
 SAMPLE = ("Criminals rarely pick one person and study them. They send the same scam to millions of people at once. "
           "If a caller says they are from your bank, hang up, and call the number on the back of your card.")
+WOMEN = ['amalthea', 'andromeda', 'asteria', 'athena', 'aurora', 'callista', 'cora', 'cordelia', 'delia', 'electra', 'harmonia', 'helena',
+         'hera', 'iris', 'juno', 'luna', 'minerva', 'ophelia', 'pandora', 'phoebe', 'thalia', 'theia', 'vesta']
+MEN = ['apollo', 'arcas', 'aries', 'atlas', 'draco', 'hermes', 'hyperion', 'janus', 'jupiter', 'mars', 'neptune', 'odysseus', 'orion',
+       'orpheus', 'pluto', 'saturn', 'zeus']
+ALL = set(WOMEN + MEN)
+NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
+        'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three']
 
-def speak(client, acct, token, text, speaker):
+
+class OverBudget(Exception):
+    pass
+
+
+def speak(client, text, speaker):
+    acct, token = os.environ['CF_ACCOUNT_ID'].strip().strip('\'"'), os.environ['CF_API_TOKEN'].strip().strip('\'"')
     url = f'https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/deepgram/aura-2-en'
     for attempt in range(4):
         r = client.post(url, headers={'Authorization': f'Bearer {token}'}, json={'text': text, 'speaker': speaker, 'encoding': 'mp3'}, timeout=120)
@@ -25,86 +53,158 @@ def speak(client, acct, token, text, speaker):
             j = r.json()
             audio = (j.get('result') or {}).get('audio') if isinstance(j.get('result'), dict) else None
             if audio:
-                import base64
                 return base64.b64decode(audio)
         print('retry', attempt, r.status_code, r.text[:300], flush=True)
         time.sleep(15 * (attempt + 1))
-    sys.exit('Cloudflare speech failed (daily free allowance may be used up)')
+    sys.exit('Cloudflare speech failed')
 
-def main():
-    mode, speaker = sys.argv[1], sys.argv[2]
-    if mode not in ('samples', 'full', 'test') or not re.fullmatch(r'[a-z]{3,12}', speaker):
-        sys.exit('bad input')
-    acct, token = os.environ['CF_ACCOUNT_ID'].strip().strip('\'"'), os.environ['CF_API_TOKEN'].strip().strip('\'"')
-    with httpx.Client() as c:
-        if mode == 'test':
-            d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
-            raw = pcm(speak(c, acct, token, (HERE / 'numbers_test.txt').read_text().strip(), speaker))
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', str(d / f'numbers-{speaker}.mp3')], input=raw, check=True)
-            print('numbers test', speaker, flush=True)
-            return
-        if mode == 'samples':
-            d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
-            for s in SPEAKERS:
-                (d / f'{s}.mp3').write_bytes(speak(c, acct, token, SAMPLE, s))
-                print('sample', s, flush=True)
-            return
-        full(c, acct, token, speaker)
 
-SR = 24000
-GAP = 0.35
-CAST = {'maya': 'pandora', 'dev': 'draco', 'caller': 'zeus', 'bank': 'theia'}
+def clip(client, text, speaker):
+    """the recorded mp3 for one line, from the saved clips when we already have it"""
+    if speaker not in ALL:
+        sys.exit(f'unknown voice {speaker}')
+    f = CLIPS / f"{speaker}-{hashlib.sha1(text.encode()).hexdigest()[:16]}.mp3"
+    if f.exists():
+        return f.read_bytes()
+    if SPENT[0] + len(text) > BUDGET:
+        raise OverBudget
+    b = speak(client, text, speaker)
+    CLIPS.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(b)
+    SPENT[0] += len(text)
+    return b
 
-PACE = float(os.environ.get('PACE', '0.93'))   # a little slower than the raw voice, pitch unchanged
 
-def pcm(mp3):
-    """decode an mp3 to 16-bit mono PCM at 24 kHz, at a calmer pace"""
-    return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-filter:a', f'atempo={PACE}', '-ac', '1', '-ar', str(SR), '-f', 's16le', 'pipe:1'],
+def cost_of(lines):
+    """characters we would still have to pay for: lines not yet saved"""
+    return sum(len(t) for t, s in lines if not (CLIPS / f"{s}-{hashlib.sha1(t.encode()).hexdigest()[:16]}.mp3").exists())
+
+
+def pcm(mp3, pace):
+    """decode an mp3 to 16-bit mono PCM at 24 kHz, at the given pace"""
+    return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-filter:a', f'atempo={pace}', '-ac', '1', '-ar', str(SR), '-f', 's16le', 'pipe:1'],
                           input=mp3, capture_output=True, check=True).stdout
 
-def build(c, acct, token, V, name, items):
-    """items: [(cardkey, segkey, text, who)] -> audio/<name>.mp3 and {cardkey: [[segkey, t0, t1], ...]}"""
-    out, man, t = [b'\0\0' * int(SR * .15)], {}, .15
-    for ck, sk, text, who in items:
-        a = pcm(speak(c, acct, token, text, V.get(who, V['narrator'])))
-        d = len(a) / 2 / SR
-        man.setdefault(ck, []).append([sk, round(t, 3), round(t + d, 3)])
-        out += [a, b'\0\0' * int(SR * GAP)]
-        t += d + GAP
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', str(OUT / f'{name}.mp3')],
-                   input=b''.join(out), check=True)
-    return man, round(t, 1)
 
-def full(c, acct, token, narrator):
-    """records lesson by lesson and saves progress after each one, so it can stop and carry on another day"""
-    budget = int(os.environ.get('BUDGET', '200000'))
+def silence(sec):
+    return b'\0\0' * int(SR * sec)
+
+
+def to_mp3(raw, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', str(path)], input=raw, check=True)
+
+
+def cast_voices():
+    V = {'maya': 'pandora', 'dev': 'draco', 'caller': 'zeus', 'bank': 'theia'}
+    for part in filter(None, os.environ.get('CAST', '').replace(' ', '').split(',')):
+        who, _, v = part.partition('=')
+        if who not in V or v not in ALL:
+            sys.exit(f'bad CAST entry {part}')
+        V[who] = v
+    return V
+
+
+def auditions(client):
+    """every voice reads two real story lines; one long file for women's voices and one for men's, each voice announced by number"""
     S = json.loads((HERE / 'segments.json').read_text())
-    V = dict(CAST, narrator=narrator)
+    pick = lambda lid, ck, sk: next(x for x in S['lessons'][lid][ck] if x[0] == sk)[1]
+    lines = {'women': [pick('1.1.1', 'c0', 's3.0'), pick('2.3.1', 'c0', 's8.0')],   # Maya, then the bank
+             'men': [pick('2.3.1', 'c0', 's6.0'), pick('2.3.1', 'c0', 's2.0')]}      # Dev, then the scam caller
+    groups = {'women': WOMEN, 'men': MEN}
+    todo = [(t, v) for g, vs in groups.items() for v in vs for t in lines[g]] + [(f'Number {NUMW[i + 1]}. {v.capitalize()}.', 'athena') for vs in groups.values() for i, v in enumerate(vs)]
+    need = cost_of(todo)
+    print('auditions need', need, 'new characters, budget', BUDGET, flush=True)
+    if need > BUDGET:
+        sys.exit('budget too small for the auditions; nothing recorded')
+    listing = []
+    for g, vs in groups.items():
+        out = [silence(.3)]
+        for i, v in enumerate(vs):
+            out += [pcm(clip(client, f'Number {NUMW[i + 1]}. {v.capitalize()}.', 'athena'), PACE), silence(.45)]
+            for t in lines[g]:
+                out += [pcm(clip(client, t, v), CPACE), silence(.7)]
+            out.append(silence(.8))
+            listing.append(f'{g} {i + 1}: {v}')
+            print(g, i + 1, v, flush=True)
+        to_mp3(b''.join(out), OUT / 'auditions' / f'{g}.mp3')
+    (OUT / 'auditions' / 'list.txt').write_text('\n'.join(listing) + '\n')
+
+
+def build(client, V, name, items):
+    """items: [(fingerprint, text, who)] -> audio/<name>.mp3 and {fingerprint: [t0, t1]}"""
+    out, keys, t = [silence(.15)], {}, .15
+    for f, text, who in items:
+        v = V.get(who, V['narrator'])
+        a = pcm(clip(client, text, v), PACE if who == 'narrator' else CPACE)
+        d = len(a) / 2 / SR
+        keys.setdefault(f, [round(t, 3), round(t + d, 3)])
+        out += [a, silence(GAP)]
+        t += d + GAP
+    to_mp3(b''.join(out), OUT / f'{name}.mp3')
+    return keys, round(t, 1)
+
+
+def record(client, narrator, only):
+    """records the chosen lessons (or all), skipping ones already recorded with the same voices and words"""
+    S = json.loads((HERE / 'segments.json').read_text())
+    V = dict(cast_voices(), narrator=narrator)
     mp = OUT / 'manifest.json'
     M = json.loads(mp.read_text()) if mp.exists() else {}
-    if M.get('voice') != narrator or M.get('engine') != 'aura-2':
-        M = {'voice': narrator, 'engine': 'aura-2', 'voices': V, 'lessons': {}}
-    used = 0
-    if 'G' not in M:
-        man, _ = build(c, acct, token, V, 'global', [('g', k, t, w) for k, t, w in S['G']])
-        M['G'] = man['g']; used += sum(len(x[1]) for x in S['G'])
-    jobs = list(S['lessons'].items()) + [('final', S['final'])]
+    if M.get('engine') != 'aura-2' or 'lessons' not in M or 'G' in M:
+        M = {'engine': 'aura-2', 'lessons': {}}
+    jobs = [('G', {'g': S['G']})] + list(S['lessons'].items()) + [('final', S['final'])]
+    if only:
+        jobs = [j for j in jobs if j[0] == 'G' or j[0] in only]
+        missing = set(only) - {j[0] for j in jobs}
+        if missing:
+            sys.exit(f'no such lesson: {", ".join(sorted(missing))}')
     for lid, L in jobs:
-        if lid in M['lessons'] or (lid == 'final' and 'final' in M):
+        items = [(f, t, w) for segs in L.values() for _, t, w, f in segs]
+        sig = hashlib.sha1(json.dumps([items, {w: V.get(w, narrator) for _, _, w in items}, PACE, CPACE]).encode()).hexdigest()[:12]
+        if M['lessons'].get(lid, {}).get('sig') == sig:
             continue
-        items = [(ck, sk, t, w) for ck, segs in L.items() for sk, t, w in segs]
-        n = sum(len(i[2]) for i in items)
-        if used + n > budget:
-            print('budget reached before', lid, '- carry on next run', flush=True); break
-        man, dur = build(c, acct, token, V, f'L{lid}', items)
-        entry = {'f': f'audio/L{lid}.mp3', 'd': dur, 'c': man}
-        if lid == 'final': M['final'] = entry
-        else: M['lessons'][lid] = entry
-        used += n
+        need = cost_of([(t, V.get(w, narrator)) for _, t, w in items])
+        if SPENT[0] + need > BUDGET:
+            print('budget reached before', lid, '- carry on next run', flush=True)
+            break
+        keys, dur = build(client, V, f'L{lid}', items)
+        M['lessons'][lid] = {'f': f'audio/L{lid}.mp3', 'd': dur, 'sig': sig, 'v': {w: V.get(w, narrator) for _, _, w in items}, 'k': keys}
         mp.write_text(json.dumps(M))
-        print(lid, dur, 's', used, 'characters so far', flush=True)
+        print(lid, dur, 's;', SPENT[0], 'characters paid for so far', flush=True)
     mp.write_text(json.dumps(M))
-    print('recorded', len(M['lessons']), 'of', len(S['lessons']), 'lessons;', 'final done' if 'final' in M else 'final pending')
+    done = [k for k in S['lessons'] if k in M['lessons']]
+    print('recorded', len(done), 'of', len(S['lessons']), 'lessons;', 'final done' if 'final' in M['lessons'] else 'final pending')
+
+
+def main():
+    mode, narrator = sys.argv[1], sys.argv[2]
+    if mode not in ('samples', 'test', 'cast', 'lesson', 'full') or narrator not in ALL:
+        sys.exit('bad input')
+    with httpx.Client() as c:
+        if mode == 'test':
+            d = OUT / 'samples-cf'
+            to_mp3(pcm(clip(c, (HERE / 'numbers_test.txt').read_text().strip(), narrator), PACE), d / f'numbers-{narrator}.mp3')
+            print('numbers test', narrator, flush=True)
+        elif mode == 'samples':
+            d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
+            for s in SPEAKERS:
+                (d / f'{s}.mp3').write_bytes(clip(c, SAMPLE, s))
+                print('sample', s, flush=True)
+        elif mode == 'cast':
+            auditions(c)
+        else:
+            only = None
+            if mode == 'lesson':
+                only = [x for x in os.environ.get('LESSONS', '').replace(' ', '').split(',') if x]
+                if not only or not all(re.fullmatch(r'\d\.\d\.\d|final', x) for x in only):
+                    sys.exit('LESSONS must look like 1.1.1,1.1.2')
+            try:
+                record(c, narrator, only)
+            except OverBudget:
+                sys.exit('stopped: budget reached')
+    print('characters paid for in this run:', SPENT[0], f'(about ${SPENT[0] * 0.03 / 1000:.2f})', flush=True)
+
 
 if __name__ == '__main__':
     main()
