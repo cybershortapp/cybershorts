@@ -6,16 +6,22 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "samples (voice samples), test (numbers test) or full (whole course)"
+        description: "test (numbers test), cast (story voice auditions), lesson (only the lessons below) or full (whole course)"
         type: choice
-        options: [samples, test, full]
-        default: samples
+        options: [test, cast, lesson, full, samples]
+        default: test
       voice:
         description: "Narrator voice, for example athena"
         default: athena
+      lessons:
+        description: "For lesson mode: which lessons, for example 1.1.1 or 1.1.1,1.1.2"
+        default: "1.1.1"
+      cast:
+        description: "Story voices, for example maya=pandora,dev=draco,caller=zeus,bank=theia (blank keeps the defaults)"
+        default: ""
       budget:
-        description: "Most characters to record in this run (the course is about 124000)"
-        default: "124000"
+        description: "Most characters to pay for in this run (about $0.03 per 1000; the whole course is about 125000). Lines already recorded are free."
+        default: "10000"
 
 permissions:
   contents: write
@@ -42,6 +48,8 @@ jobs:
           MODE: ${{ inputs.mode }}
           VOICE: ${{ inputs.voice }}
           BUDGET: ${{ inputs.budget }}
+          LESSONS: ${{ inputs.lessons }}
+          CAST: ${{ inputs.cast }}
         run: python academy/voice_cf.py "$MODE" "$VOICE"
       - name: Save the audio on the academy-voice branch
         env:
