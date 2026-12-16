@@ -37,7 +37,7 @@ jobs:
           python -m venv /tmp/kok && . /tmp/kok/bin/activate
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9" soundfile
-          python academy/voice_oss_refs.py
+          python -I academy/voice_oss_refs.py   # -I: ignore the script folder, which has its own segments.py
       - name: Samples (Chatterbox)
         env:
           EXAG: ${{ inputs.exaggeration }}
@@ -46,7 +46,7 @@ jobs:
           python -m venv /tmp/cb && . /tmp/cb/bin/activate
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
-          python academy/voice_oss.py
+          python -I academy/voice_oss.py
       - name: Save to the academy-voice branch
         run: |
           git config user.name "cybersid-bot"
