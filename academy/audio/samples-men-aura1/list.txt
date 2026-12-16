@@ -1,0 +1,7 @@
+1: angus
+2: arcas
+3: orion
+4: orpheus
+5: perseus
+6: helios
+7: zeus
