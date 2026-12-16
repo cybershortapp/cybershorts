@@ -1,0 +1,58 @@
+name: Academy voice (free, open source)
+
+# Free voice samples on GitHub's own runners: Kokoro (Apache 2.0) makes synthetic male reference clips,
+# then Chatterbox (MIT) reads the PSF sample expressively. No API keys or paid services are used.
+on:
+  workflow_dispatch:
+    inputs:
+      exaggeration:
+        description: "How expressive (0.25 calm to 1.0 very dramatic)"
+        default: "0.7"
+      cfg:
+        description: "Pacing (0.3 quicker to 0.7 slower)"
+        default: "0.4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: academy-voice
+  cancel-in-progress: false
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: academy-voice
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - name: Reference clips (Kokoro)
+        run: |
+          python -m venv /tmp/kok && . /tmp/kok/bin/activate
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9" soundfile
+          python academy/voice_oss_refs.py
+      - name: Samples (Chatterbox)
+        env:
+          EXAG: ${{ inputs.exaggeration }}
+          CFG: ${{ inputs.cfg }}
+        run: |
+          python -m venv /tmp/cb && . /tmp/cb/bin/activate
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+          python academy/voice_oss.py
+      - name: Save to the academy-voice branch
+        run: |
+          git config user.name "cybersid-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add academy/audio/samples-oss
+          git commit -m "Free voice samples (Chatterbox, exaggeration $EXAG)" || echo "nothing new"
+          git push origin HEAD:academy-voice
+        env:
+          EXAG: ${{ inputs.exaggeration }}
