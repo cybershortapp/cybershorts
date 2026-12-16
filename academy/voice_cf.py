@@ -42,9 +42,13 @@ class OverBudget(Exception):
     pass
 
 
+MODEL = '@cf/deepgram/aura-2-en'
+MEN1 = ['angus', 'arcas', 'orion', 'orpheus', 'perseus', 'helios', 'zeus']   # Aura-1 male voices
+
+
 def speak(client, text, speaker):
     acct, token = os.environ['CF_ACCOUNT_ID'].strip().strip('\'"'), os.environ['CF_API_TOKEN'].strip().strip('\'"')
-    url = f'https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/deepgram/aura-2-en'
+    url = f'https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{MODEL}'
     for attempt in range(4):
         r = client.post(url, headers={'Authorization': f'Bearer {token}'}, json={'text': text, 'speaker': speaker, 'encoding': 'mp3'}, timeout=120)
         ct = r.headers.get('content-type', '')
@@ -62,9 +66,9 @@ def speak(client, text, speaker):
 
 def clip(client, text, speaker):
     """the recorded mp3 for one line, from the saved clips when we already have it"""
-    if speaker not in ALL:
+    if speaker not in ALL and speaker not in MEN1:
         sys.exit(f'unknown voice {speaker}')
-    f = CLIPS / f"{speaker}-{hashlib.sha1(text.encode()).hexdigest()[:16]}.mp3"
+    f = CLIPS / f"{'a1-' if MODEL.endswith('aura-1') else ''}{speaker}-{hashlib.sha1(text.encode()).hexdigest()[:16]}.mp3"
     if f.exists():
         return f.read_bytes()
     if SPENT[0] + len(text) > BUDGET:
@@ -180,8 +184,11 @@ def record(client, narrator, only):
 
 def main():
     mode, narrator = sys.argv[1], sys.argv[2]
-    if mode not in ('samples', 'test', 'cast', 'lesson', 'full') or narrator not in ALL:
+    global MODEL, MEN
+    if mode not in ('samples', 'test', 'cast', 'lesson', 'full') or (narrator not in ALL and not (mode == 'samples' and narrator == 'aura1')):
         sys.exit('bad input')
+    if narrator == 'aura1':   # older Aura-1 male voices, same account and billing
+        MODEL, MEN = '@cf/deepgram/aura-1', MEN1
     with httpx.Client() as c:
         if mode == 'test':
             d = OUT / 'samples-cf'
@@ -197,12 +204,13 @@ def main():
             out, listing = [silence(.3)], []
             for i, v in enumerate(MEN):
                 one = [pcm(clip(c, f'Voice {NUMW[i + 1]}. {v.capitalize()}.', v), pace), silence(.5), pcm(clip(c, SAMPLE, v), pace), silence(1.2)]
-                to_mp3(b''.join(one), OUT / 'samples-men' / f'{i + 1:02d}-{v}.mp3')
+                to_mp3(b''.join(one), OUT / ('samples-men-aura1' if MODEL.endswith('aura-1') else 'samples-men') / f'{i + 1:02d}-{v}.mp3')
                 out += one
                 listing.append(f'{i + 1}: {v}')
                 print('sample', i + 1, v, flush=True)
-            to_mp3(b''.join(out), OUT / 'samples-men' / 'all-men-narrators.mp3')
-            (OUT / 'samples-men' / 'list.txt').write_text('\n'.join(listing) + '\n')
+            sub = 'samples-men-aura1' if MODEL.endswith('aura-1') else 'samples-men'
+            to_mp3(b''.join(out), OUT / sub / 'all-men-narrators.mp3')
+            (OUT / sub / 'list.txt').write_text('\n'.join(listing) + '\n')
         elif mode == 'cast':
             auditions(c)
         else:
