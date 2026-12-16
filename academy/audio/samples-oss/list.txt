@@ -1,0 +1,9 @@
+1: builtin
+2: am_michael
+3: am_fenrir
+4: am_puck
+5: am_liam
+6: bm_george
+7: bm_lewis
+8: bm_daniel
+exaggeration 0.7, cfg 0.4
