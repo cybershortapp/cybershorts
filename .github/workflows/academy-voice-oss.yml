@@ -35,8 +35,9 @@ jobs:
       - name: Reference clips (Kokoro)
         run: |
           python -m venv /tmp/kok && . /tmp/kok/bin/activate
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9" soundfile
+          pip uninstall -y -q spacy-curated-transformers curated-transformers || true
           python -I academy/voice_oss_refs.py   # -I: ignore the script folder, which has its own segments.py
       - name: Samples (Chatterbox)
         env:
