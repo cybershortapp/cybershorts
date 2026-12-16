@@ -26,8 +26,9 @@ BUDGET = int(os.environ.get('BUDGET', '10000'))
 SPENT = [0]
 
 SPEAKERS = ['draco', 'pandora', 'hyperion', 'theia', 'orion', 'arcas', 'zeus', 'athena']
-SAMPLE = ("Criminals rarely pick one person and study them. They send the same scam to millions of people at once. "
-          "If a caller says they are from your bank, hang up, and call the number on the back of your card.")
+SAMPLE = ("Three messages just landed on your phone. One of them is a trap. Can you tell which one? "
+          "By the end of this lesson, you will. Here's the secret: every scam has three parts. The bait. The pressure. And the ask. "
+          "Spot all three, and the trap stops working. Even when it's only one pound ninety-nine.")
 WOMEN = ['amalthea', 'andromeda', 'asteria', 'athena', 'aurora', 'callista', 'cora', 'cordelia', 'delia', 'electra', 'harmonia', 'helena',
          'hera', 'iris', 'juno', 'luna', 'minerva', 'ophelia', 'pandora', 'phoebe', 'thalia', 'theia', 'vesta']
 MEN = ['apollo', 'arcas', 'aries', 'atlas', 'draco', 'hermes', 'hyperion', 'janus', 'jupiter', 'mars', 'neptune', 'odysseus', 'orion',
@@ -187,10 +188,21 @@ def main():
             to_mp3(pcm(clip(c, (HERE / 'numbers_test.txt').read_text().strip(), narrator), PACE), d / f'numbers-{narrator}.mp3')
             print('numbers test', narrator, flush=True)
         elif mode == 'samples':
-            d = OUT / 'samples-cf'; d.mkdir(parents=True, exist_ok=True)
-            for s in SPEAKERS:
-                (d / f'{s}.mp3').write_bytes(clip(c, SAMPLE, s))
-                print('sample', s, flush=True)
+            # narrator auditions: every male voice says its number and name, then reads the same lively sample at natural speed
+            pace = float(os.environ.get('SPACE', '1.0'))
+            need = cost_of([(SAMPLE, v) for v in MEN] + [(f'Voice {NUMW[i + 1]}. {v.capitalize()}.', v) for i, v in enumerate(MEN)])
+            print('samples need', need, 'new characters, budget', BUDGET, flush=True)
+            if need > BUDGET:
+                sys.exit('budget too small for the samples; nothing recorded')
+            out, listing = [silence(.3)], []
+            for i, v in enumerate(MEN):
+                one = [pcm(clip(c, f'Voice {NUMW[i + 1]}. {v.capitalize()}.', v), pace), silence(.5), pcm(clip(c, SAMPLE, v), pace), silence(1.2)]
+                to_mp3(b''.join(one), OUT / 'samples-men' / f'{i + 1:02d}-{v}.mp3')
+                out += one
+                listing.append(f'{i + 1}: {v}')
+                print('sample', i + 1, v, flush=True)
+            to_mp3(b''.join(out), OUT / 'samples-men' / 'all-men-narrators.mp3')
+            (OUT / 'samples-men' / 'list.txt').write_text('\n'.join(listing) + '\n')
         elif mode == 'cast':
             auditions(c)
         else:
