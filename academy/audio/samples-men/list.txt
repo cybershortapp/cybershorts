@@ -1,0 +1,17 @@
+1: apollo
+2: arcas
+3: aries
+4: atlas
+5: draco
+6: hermes
+7: hyperion
+8: janus
+9: jupiter
+10: mars
+11: neptune
+12: odysseus
+13: orion
+14: orpheus
+15: pluto
+16: saturn
+17: zeus
