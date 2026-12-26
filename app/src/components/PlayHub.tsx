@@ -5,7 +5,6 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 
 import type { GameStyle, PoolGame } from '../lib/extras';
 import { BADGES, getProgress, levelOf, markDone, rankOf, streakOf, totalPlays, useProgress } from '../lib/progress';
-import { loadNewsGames, type NewsGames, useWanted } from '../lib/newsGames';
 import { READY } from '../lib/readyGames';
 import { F } from '../theme';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -43,13 +42,6 @@ export function PlayHub({ backRef }: { backRef: MutableRefObject<() => boolean> 
   const [box, setBox] = useState({ w: 0, h: 0 });
   const { width } = useWindowDimensions();
   const playsAtOpen = useRef(0);
-  const [news, setNews] = useState<NewsGames | null>(null);
-  const wanted = useWanted();
-  useEffect(() => {
-    let live = true;
-    loadNewsGames().then((n) => { if (live) setNews(n); });
-    return () => { live = false; };
-  }, []);
   const done = new Set(p.done ?? []);
   const panelW = Math.min(width - (width >= 600 ? 48 : 24), 760);
   // four badges to a row, each wide enough for its name on two lines
@@ -143,32 +135,6 @@ export function PlayHub({ backRef }: { backRef: MutableRefObject<() => boolean> 
           Earn XP with the games between the news cards and inside each attack chain. Play every day to keep your streak.
         </Text>
       </View>
-      <Text style={[styles.section, { marginTop: 18 }]}>Today's news games</Text>
-      {!news ? (
-        <Text style={[styles.empty, { marginBottom: 8 }]}>Loading today's games...</Text>
-      ) : (
-        news.games.map((g) => <Row key={g.id} g={g} about={g.headline} done={done.has(g.id)} onPress={() => start(g)} />)
-      )}
-      {news && (
-        <View style={styles.wanted}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <MaterialCommunityIcons name="card-account-details-star" size={18} color="#D8B4FE" />
-            <Text style={{ flex: 1, color: '#FFFFFF', fontFamily: F.head, fontSize: 14 }}>Your Most Wanted collection</Text>
-            <Text style={{ color: '#D8B4FE', fontFamily: F.head, fontSize: 13 }}>
-              {Object.keys(wanted).length}{news.groupTotal ? ` of ${news.groupTotal}` : ''}
-            </Text>
-          </View>
-          {Object.keys(wanted).length ? (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-              {Object.entries(wanted).map(([id, w]) => (
-                <Text key={id} style={styles.card}>{w.name || news.groupNames[id] || id}</Text>
-              ))}
-            </View>
-          ) : (
-            <Text style={[styles.empty, { fontSize: 12.5, marginTop: 6 }]}>Name a group in Most Wanted, or read a story about one, to collect its card.</Text>
-          )}
-        </View>
-      )}
       <Text style={[styles.section, { marginTop: 18 }]}>Always ready</Text>
       {READY.map((g) => <Row key={g.id} g={g} about={g.headline} done={done.has(g.id)} onPress={() => start(g)} />)}
       <Text style={[styles.empty, { marginTop: 14 }]}>Your XP, streak and badges are kept on this phone only.</Text>

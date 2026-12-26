@@ -7,7 +7,10 @@ export const GAME_STYLES = ['scam_or_legit', 'patch_or_panic', 'red_flags', 'rea
   'cyberdle', 'chain_breaker', 'bigger_smaller', 'most_wanted'] as const;
 export type GameStyle = (typeof GAME_STYLES)[number];
 // a style this app version can't draw yet (sent by a newer server) is simply left out
-const knownStyle = (s: unknown) => (GAME_STYLES as readonly unknown[]).includes(s);
+// retired after testing (Dec 2026): the house game and Which link is real? kept repeating, and the four news games are dropped.
+// They are never shown, even if the server still sends them.
+const RETIRED = new Set<string>(['home', 'real_link', 'cyberdle', 'chain_breaker', 'bigger_smaller', 'most_wanted']);
+const knownStyle = (s: unknown) => (GAME_STYLES as readonly unknown[]).includes(s) && !RETIRED.has(s as string);
 export type Game = { id: string; story_id: string; style: GameStyle; data: any };
 export type DeckSlide = {
   kicker: string; title: string; text: string; points: string[]; image: string | null;

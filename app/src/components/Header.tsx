@@ -8,10 +8,11 @@ import { F, type Palette, tabColour, useTheme } from '../theme';
 type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
 type Props = {
-  view: 'feed' | 'prefs' | 'play';
+  view: 'feed' | 'prefs' | 'play' | 'academy';
   onSaved: () => void;
   onPrefs: () => void;
   onPlay: () => void;
+  onAcademy: () => void;
   hasPrefs: boolean;
   filter: Filter;
   onFilterChange: (f: Filter) => void;
@@ -31,7 +32,7 @@ const TAB_ICON: Partial<Record<Filter, IconName>> = {
   Saved: 'bookmark',
 };
 
-export function Header({ view, onSaved, onPrefs, onPlay, hasPrefs, filter, onFilterChange, counter, progress, searching, query, onSearchOpen, onSearchClose, onQueryChange }: Props) {
+export function Header({ view, onSaved, onPrefs, onPlay, onAcademy, hasPrefs, filter, onFilterChange, counter, progress, searching, query, onSearchOpen, onSearchClose, onQueryChange }: Props) {
   const C = useTheme();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { width } = useWindowDimensions();
@@ -57,6 +58,9 @@ export function Header({ view, onSaved, onPrefs, onPlay, hasPrefs, filter, onFil
               {counter}
             </Text>
           )}
+          <Pressable onPress={onAcademy} hitSlop={8} style={[styles.iconBtn, view === 'academy' && styles.iconOn]} accessibilityLabel="CyberSid Academy: free course">
+            <MaterialCommunityIcons name="school-outline" size={17 * k} color={view === 'academy' ? C.onBrand : C.brandDark} />
+          </Pressable>
           <Pressable onPress={onPlay} hitSlop={8} style={[styles.iconBtn, view === 'play' && styles.iconOn]} accessibilityLabel="Play games">
             <MaterialCommunityIcons name="gamepad-variant" size={17 * k} color={view === 'play' ? C.onBrand : C.brandDark} />
           </Pressable>

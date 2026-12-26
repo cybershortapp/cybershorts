@@ -46,6 +46,18 @@ jobs:
             || { echo "::error::Supabase settings missing from the ${{ inputs.profile }} profile in eas.json"; exit 1; }
       - name: Type check
         run: npx tsc --noEmit
+      # Raj's signature for the PSF certificate lives in a repository secret, never in the public code
+      - name: Add the certificate signature
+        env:
+          SIG: ${{ secrets.ACADEMY_SIGNATURE }}
+        run: |
+          if [ -f src/academy/signature.ts ] && [ -n "$SIG" ]; then
+            case "$SIG" in data:image/png\;base64,*) ;; *) echo "::error::ACADEMY_SIGNATURE should start with data:image/png;base64,"; exit 1;; esac
+            printf 'const signature: string = %s;\nexport default signature;\n' "$(jq -Rn --arg s "$SIG" '$s')" > src/academy/signature.ts
+            echo "Signature added to the certificate"
+          elif [ -f src/academy/signature.ts ]; then
+            echo "::warning::No ACADEMY_SIGNATURE secret: certificates will show the signature line only"
+          fi
       - name: Build the app here
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

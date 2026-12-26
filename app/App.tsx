@@ -46,8 +46,8 @@ import { DeckCard } from './src/components/DeckCard';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
 import { GameCard } from './src/components/Games';
 import { Header } from './src/components/Header';
+import { Academy } from './src/components/Academy';
 import { PlayHub } from './src/components/PlayHub';
-import { collectGroup, loadNewsGames } from './src/lib/newsGames';
 import { handleBack } from './src/lib/back';
 import { Preferences } from './src/components/Preferences';
 import { Welcome, welcomeDone } from './src/components/Welcome';
@@ -104,8 +104,9 @@ function Main() {
   const { savedIds, toggleSaved } = useSaved();
   const prefs = usePrefs();
   // the app opens straight on the news
-  const [view, setView] = useState<'feed' | 'prefs' | 'play'>('feed');
+  const [view, setView] = useState<'feed' | 'prefs' | 'play' | 'academy'>('feed');
   const playBack = useRef<() => boolean>(() => false);
+  const academyBack = useRef<() => boolean>(() => false);
   // first open: a short welcome (null while we check whether it was already seen)
   const [welcome, setWelcome] = useState<boolean | null>(null);
   useEffect(() => {
@@ -352,7 +353,9 @@ function Main() {
       // an open attack chain (or a game or sheet on it) closes first
       if (view === 'feed' && handleBack()) return true;
       if (view === 'play' && playBack.current()) return true;
-      if (view === 'prefs' || view === 'play') {
+      // the Academy steps back through the course itself, and closes when there is nowhere left to go back to
+      if (view === 'academy' && academyBack.current()) return true;
+      if (view === 'prefs' || view === 'play' || view === 'academy') {
         setView('feed');
         return true;
       }
@@ -417,16 +420,8 @@ function Main() {
     if (loading || (filter !== 'All' && filter !== 'For you')) return;
     const countries = regionCountries(region);
     fetchDeck(countries).then(setDeck);
-    // the server's story games, mixed with today's news games (Cyberdle, Chain Breaker, Bigger or Smaller,
-    // Most Wanted): a news game first, then a story game, and so on
-    Promise.all([fetchGamePool(countries), loadNewsGames(countries).then((n) => n.games).catch(() => [] as PoolGame[])]).then(([story, news]) => {
-      const mixed: PoolGame[] = [];
-      for (let i = 0; i < Math.max(story.length, news.length); i++) {
-        if (news[i]) mixed.push(news[i]);
-        if (story[i]) mixed.push(story[i]);
-      }
-      setPool(mixed);
-    });
+    // the server's story games (the phone-made news games were retired after testing, Dec 2026)
+    fetchGamePool(countries).then(setPool);
     fetchDailyCards(countries, storyFields()).then((d) => {
       const [tip, history] = cleanStories([d.tip, d.history].filter(Boolean) as Story[]).reduce<(Story | null)[]>(
         (acc, s) => (s.source === 'CyberSid Tips' ? [s, acc[1]] : [acc[0], s]), [null, null]);
@@ -499,8 +494,6 @@ function Main() {
     markCardRead();
     if (it.kind === 'game') markGameSeen(it.game.id);
     if (it.kind === 'deck') markDeckSeen(it.deck.id);
-    // reading a story that names a hacker group collects its Most Wanted card
-    if (it.kind === 'story' && it.story.actor_group) collectGroup(it.story.actor_group);
     if (it.kind === 'story' && (it.story.source === 'CyberSid Tips' || it.story.source === 'CyberSid History')) markPinnedSeen(it.story.id);
   }, [index, feed]);
 
@@ -613,7 +606,7 @@ function Main() {
   const prefsSig = [...prefs.products, '|', ...prefs.terms].join(',');
   // the card on screen when Games or Preferences opened: coming back always lands on it again
   const resumeKey = useRef<string | null>(null);
-  const leaveFeed = (to: 'play' | 'prefs') => {
+  const leaveFeed = (to: 'play' | 'prefs' | 'academy') => {
     if (view === 'feed') resumeKey.current = feedRef.current[indexRef.current]?.key ?? null;
     setView(to);
   };
@@ -633,6 +626,9 @@ function Main() {
   if (view === 'play') {
     // the games work offline too, so the Play section opens even when the news can't load
     overlay = <PlayHub backRef={playBack} />;
+  } else if (view === 'academy') {
+    // the PSF course is bundled with the app, so it opens offline too
+    overlay = <Academy backRef={academyBack} onClose={() => setView('feed')} />;
   } else if (view === 'prefs') {
     overlay = (
       <Preferences
@@ -727,6 +723,15 @@ function Main() {
           }
           if (view === 'play') setView('feed');
           else leaveFeed('play');
+        }}
+        onAcademy={() => {
+          if (searching) {
+            setSearching(false);
+            tabMemory.current.delete('Search');
+            changeFilter(beforeSearch.current);
+          }
+          if (view === 'academy') setView('feed');
+          else leaveFeed('academy');
         }}
         hasPrefs={prefs.products.length + prefs.terms.length > 0}
         filter={filter}
