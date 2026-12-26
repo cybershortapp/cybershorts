@@ -1,0 +1,60 @@
+name: expo-go-preview
+
+# Puts a branch of the app online for Expo Go on iPhone, so Raj can open it by scanning a QR code (no PC needed).
+# Safety: it publishes ONLY to the "expo-go" update branch. No build channel points there, so the
+# preview test app and Play Store users never receive it. The run prints the link to scan.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Code branch to put in Expo Go"
+        required: true
+        default: "feature/academy-psf"
+
+permissions:
+  contents: read
+
+jobs:
+  expo-go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.inputs.branch }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Write app settings (public address and publishable key from eas.json)
+        run: |
+          jq -r '.build.preview.env | to_entries[] | "\(.key)=\(.value)"' eas.json > .env
+          cat .env >> "$GITHUB_ENV"
+          grep -q '^EXPO_PUBLIC_SUPABASE_URL=https://' .env && grep -q '^EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_' .env \
+            || { echo "::error::Supabase settings missing from eas.json"; exit 1; }
+      - name: Add the certificate signature
+        env:
+          SIG: ${{ secrets.ACADEMY_SIGNATURE }}
+        run: |
+          if [ -f src/academy/signature.ts ] && [ -n "$SIG" ]; then
+            printf 'const signature: string = %s;\nexport default signature;\n' "$(jq -Rn --arg s "$SIG" '$s')" > src/academy/signature.ts
+          fi
+      - name: Type check
+        run: npx tsc --noEmit
+      # Expo Go only opens updates made for its SDK, so this copy uses the SDK as its runtime version
+      - name: Make this copy Expo Go compatible
+        run: |
+          jq '.expo.runtimeVersion = {"policy": "sdkVersion"}' app.json > app.tmp && mv app.tmp app.json
+      - name: Publish to the expo-go branch only
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          SRC: ${{ github.event.inputs.branch }}
+        run: |
+          npx eas-cli update --branch expo-go --platform ios --message "Expo Go test of $SRC" --non-interactive --json > update.json
+          GROUP=$(jq -r '.[0].group' update.json)
+          PROJECT=$(jq -r '.expo.extra.eas.projectId' app.json)
+          echo "::notice title=Expo Go link::exp://u.expo.dev/$PROJECT/group/$GROUP"
+          echo "EXPO_GO_LINK=exp://u.expo.dev/$PROJECT/group/$GROUP"
