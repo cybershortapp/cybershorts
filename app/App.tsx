@@ -32,6 +32,7 @@ import {
   BackHandler,
   Dimensions,
   FlatList,
+  Platform,
   Pressable,
   RefreshControl,
   StyleSheet,
@@ -514,6 +515,16 @@ function Main() {
   useEffect(() => {
     if (view === 'feed' && feed.length && index >= feed.length - LOAD_MORE_AT) loadMore();
   }, [index, feed.length, view, loadMore]);
+  // Sitting on the last cards and the next page hasn't come (a dropped connection, a slow phone): keep asking
+  // every few seconds instead of stopping there for good. It used to try once, so the feed could end at card 20.
+  useEffect(() => {
+    if (view !== 'feed' || filter === 'Search' || !feed.length || index < feed.length - 3 || noMore.current.has(filter)) return;
+    const t = setInterval(() => {
+      if (noMore.current.has(filter)) clearInterval(t);
+      else loadMore();
+    }, 3000);
+    return () => clearInterval(t);
+  }, [index, feed.length, view, filter, loadMore]);
 
   // download the next few pictures while the reader is still on this card, so they appear instantly
   useEffect(() => {
@@ -663,10 +674,14 @@ function Main() {
         scrollEnabled={!chainOpen}
         showsVerticalScrollIndicator={false}
         decelerationRate="fast"
-        windowSize={3}
+        // iPhones keep a couple more cards ready (pictures already loaded when they arrive); removing off-screen
+        // cards is Android only, because on iPhones it can leave cards and pictures blank
+        windowSize={Platform.OS === 'ios' ? 5 : 3}
         initialNumToRender={2}
         maxToRenderPerBatch={2}
-        removeClippedSubviews
+        removeClippedSubviews={Platform.OS === 'android'}
+        onEndReached={() => loadMore()}
+        onEndReachedThreshold={3}
         onViewableItemsChanged={onViewable}
         viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
         getItemLayout={(_, i) => ({ length: pageHeight, offset: pageHeight * i, index: i })}

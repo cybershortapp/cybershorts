@@ -195,6 +195,9 @@ function SpatialGL({ uri, depth }: { uri: string; depth: string }) {
       };
       upload(0, imgSrc);
       upload(1, depSrc);
+      // a picture that didn't make it into the drawing (seen on iPhones) would show as a dark box over the
+      // normal picture: stop here and keep the normal picture instead
+      if (gl.getError() !== gl.NO_ERROR) throw new Error('texture');
       gl.uniform1i(gl.getUniformLocation(prog, 'uImg'), 0);
       gl.uniform1i(gl.getUniformLocation(prog, 'uDep'), 1);
       const uTilt = gl.getUniformLocation(prog, 'uTilt');
