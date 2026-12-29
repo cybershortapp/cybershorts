@@ -48,6 +48,7 @@ import { Header } from './src/components/Header';
 import { Academy } from './src/components/Academy';
 import { AccountPages } from './src/components/AccountPages';
 import { AcademyHome } from './src/components/AcademyHome';
+import { AcademyLogo } from './src/components/Brand';
 import { Menu } from './src/components/Menu';
 import { SearchList } from './src/components/SearchList';
 import { handleBack } from './src/lib/back';
@@ -748,8 +749,16 @@ function Main() {
             }}
           />
         ) : (
-          // the PSF course is bundled with the app, so it opens offline too
-          <Academy key={courseStart ?? 'course'} backRef={academyBack} start={courseStart} onClose={() => setView('academy')} />
+          // the PSF course is bundled with the app, so it opens offline too. iPhones have no back button,
+          // so a slim bar above the course always leads back to the Academy page
+          <View style={{ flex: 1 }}>
+            <Pressable onPress={() => setView('academy')} style={styles.courseBar} hitSlop={6} accessibilityRole="button" accessibilityLabel="Back to CyberSid Academy">
+              <MaterialCommunityIcons name="chevron-left" size={24} color="#0A0F1F" />
+              <AcademyLogo size={22} />
+              <Text style={styles.courseBarText}>CyberSid Academy</Text>
+            </Pressable>
+            <Academy key={courseStart ?? 'course'} backRef={academyBack} start={courseStart} onClose={() => setView('academy')} />
+          </View>
         )}
       </SafeAreaView>
     );
@@ -933,4 +942,6 @@ const makeStyles = (C: Palette) =>
     borderWidth: 1, borderColor: C.glass || C.dark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.75)',
   },
   latestText: { fontFamily: F.label, fontSize: 13 },
+  courseBar: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 46, paddingHorizontal: 8, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#E3E8F2' },
+  courseBarText: { fontFamily: F.head, fontSize: 15, color: '#0A0F1F' },
 });

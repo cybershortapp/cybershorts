@@ -2,10 +2,11 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Linking, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, Ellipse, G, Line, LinearGradient as SvgGradient, Path, Polygon, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
+import { buzz } from '../lib/buzz';
 import { F, useTheme } from '../theme';
 import { AcademyLogo } from './Brand';
 import { PRIVACY_URL } from './Menu';
@@ -63,13 +64,7 @@ export function AcademyHome({ onBack, onOpen, onCheck }: { onBack: () => void; o
         <Text style={[styles.body, { color: C.muted, marginHorizontal: 16, marginBottom: 14 }]}>New courses are on the way.</Text>
         <View style={styles.locked}>
           {LOCKED.map((g, i) => (
-            <LinearGradient key={i} colors={g} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.lockedBook, { width: lockedW, height: Math.round(lockedW * 1.36) }]} accessible accessibilityLabel="Locked course, coming soon">
-              <View style={styles.shine} />
-              <Image source={require('../../assets/logo-mark.png')} style={{ width: lockedW * 0.45, height: lockedW * 0.45, opacity: 0.2 }} tintColor="#FFFFFF" contentFit="contain" />
-              <View style={styles.lock}>
-                <MaterialCommunityIcons name="lock" size={13} color="#0A0F1F" />
-              </View>
-            </LinearGradient>
+            <LockedBook key={i} colors={g} width={lockedW} />
           ))}
         </View>
       </ScrollView>
@@ -83,6 +78,38 @@ export function AcademyHome({ onBack, onOpen, onCheck }: { onBack: () => void; o
         </Pressable>
       </View>
     </View>
+  );
+}
+
+/** A locked course: shakes and buzzes when tapped, like the locked lessons inside the course. */
+function LockedBook({ colors, width }: { colors: [string, string]; width: number }) {
+  const x = useRef(new Animated.Value(0)).current;
+  const [said, setSaid] = useState(false);
+  const shake = () => {
+    buzz.wrong();
+    setSaid(true);
+    x.setValue(0);
+    Animated.sequence(
+      [10, -10, 8, -8, 4, 0].map((v) => Animated.timing(x, { toValue: v, duration: 55, useNativeDriver: true })),
+    ).start();
+  };
+  return (
+    <Pressable onPress={shake} accessibilityRole="button" accessibilityLabel="Locked course, coming soon">
+      <Animated.View style={{ transform: [{ translateX: x }] }}>
+        <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.lockedBook, { width, height: Math.round(width * 1.36) }]}>
+          <View style={styles.shine} />
+          <Image source={require('../../assets/logo-mark.png')} style={{ width: width * 0.45, height: width * 0.45, opacity: 0.2 }} tintColor="#FFFFFF" contentFit="contain" />
+          <View style={styles.lock}>
+            <MaterialCommunityIcons name="lock" size={13} color="#0A0F1F" />
+          </View>
+          {said && (
+            <View style={styles.soon}>
+              <Text style={styles.soonText}>Coming soon</Text>
+            </View>
+          )}
+        </LinearGradient>
+      </Animated.View>
+    </Pressable>
   );
 }
 
@@ -159,6 +186,8 @@ const styles = StyleSheet.create({
   lockedBook: { borderTopLeftRadius: 4, borderBottomLeftRadius: 4, borderTopRightRadius: 10, borderBottomRightRadius: 10, borderLeftWidth: 9, borderLeftColor: 'rgba(6,16,42,0.35)', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   shine: { position: 'absolute', top: -40, left: -30, width: 70, height: 260, backgroundColor: 'rgba(255,255,255,0.12)', transform: [{ rotate: '25deg' }] },
   lock: { position: 'absolute', top: 8, right: 8, width: 26, height: 26, borderRadius: 13, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
+  soon: { position: 'absolute', bottom: 10, alignSelf: 'center', backgroundColor: 'rgba(10,15,31,0.75)', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
+  soonText: { color: '#FFFFFF', fontFamily: F.label, fontSize: 11 },
   foot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, borderTopWidth: 1 },
   footText: { fontSize: 14, fontFamily: F.medium },
 });
