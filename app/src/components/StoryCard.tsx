@@ -241,7 +241,7 @@ function StoryCardBase({ story, height, active, saved, onToggleSave, isNew, caug
           </View>
         )}
         <Text style={{ color: C.muted, opacity: 0.85, fontSize: L.metaSize - 1, fontFamily: F.body, marginTop: 7, paddingRight: hasChain ? 52 * scale : 0 }} numberOfLines={1}>
-          {historyCard ? historyDate(story.id, story.published_at) : `${story.source} · ${timeAgo(story.published_at)}`}
+          {historyCard ? historyDate(story.id, story.published_at) : timeAgo(story.published_at)}
         </Text>
 
         <Pressable onPress={openArticle}>
@@ -366,7 +366,8 @@ function StoryCardBase({ story, height, active, saved, onToggleSave, isNew, caug
       saved={saved}
       showImage={showImage}
       showSeverity={showSeverity}
-      meta={historyCard ? historyDate(story.id, story.published_at) : `${story.source} · ${timeAgo(story.published_at)}`}
+      historyLabel={historyCard}
+      meta={historyCard ? historyDate(story.id, story.published_at) : timeAgo(story.published_at)}
       caughtUp={caughtUp}
       onImageError={() => setImageFailed(true)}
       onOpen={openArticle}
@@ -419,9 +420,14 @@ function StoryCardBase({ story, height, active, saved, onToggleSave, isNew, caug
       >
         {hasChain && C.mode !== 'aurora' && !styled && (
           // revealed for a moment when the card slides to hint at the chain (Aurora's see-through card would show it all the time)
-          <View style={[styles.peekPanel, { width: cardWidth * 0.3 }]}>
-            <MaterialCommunityIcons name="link-variant" size={26 * scale} color={C.onBrand} />
-          </View>
+          <LinearGradient
+            colors={['#22B8F0', '#2563F5', '#6A3FE0']}
+            start={{ x: 0.2, y: 0 }}
+            end={{ x: 0.8, y: 1 }}
+            style={[styles.peekPanel, { width: cardWidth * 0.3 }]}
+          >
+            <MaterialCommunityIcons name="link-variant" size={26 * scale} color="#FFFFFF" />
+          </LinearGradient>
         )}
         <Animated.View style={{ flex: 1, backgroundColor: styled ? STYLE_BG[cardStyle as keyof typeof STYLE_BG] : focus ? (C.mode === 'aurora' ? 'transparent' : vivid ? deepen(tint) : C.bg) : vivid ? tint : C.card, transform: [{ translateX: nudge }] }}>
           {hasChain ? (
@@ -561,7 +567,7 @@ const makeStyles = (C: Palette) =>
     position: 'absolute', right: 12, bottom: 8, maxWidth: '70%', color: 'rgba(255,255,255,0.5)', fontSize: 9.5, fontFamily: F.medium,
     textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 3,
   },
-  peekPanel: { position: 'absolute', right: 0, top: 0, bottom: 0, backgroundColor: C.brand, alignItems: 'flex-end', justifyContent: 'center', paddingRight: 18 },
+  peekPanel: { position: 'absolute', right: 0, top: 0, bottom: 0, alignItems: 'flex-end', justifyContent: 'center', paddingRight: 18 },
   tab: {
     alignItems: 'center',
     gap: 2,

@@ -269,19 +269,6 @@ export function Preferences({ onDone, onShowWelcome }: Props) {
           </View>
         </View>
 
-        {/* 2b. games */}
-        <View style={styles.panel}>
-          <View style={styles.switchRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.h, { fontSize: 16 * s }]}>Awareness games</Text>
-              <Text style={[styles.p, { fontSize: 13.5 * s }]}>
-                A 30 second game after some scam and safety stories. At most 3 a day, never the same one twice.
-              </Text>
-            </View>
-            <Switch testID="switch-games" value={prefs.games} onValueChange={(v) => setPrefs({ games: v })} trackColor={{ true: C.glass ? '#34C759' : C.brand, false: C.border }} thumbColor="#FFFFFF" ios_backgroundColor={C.border} />
-          </View>
-        </View>
-
         {/* 2c. opening sound */}
         <View style={styles.panel}>
           <View style={styles.switchRow}>

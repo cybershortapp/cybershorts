@@ -183,19 +183,19 @@ def style_for(story, recent_styles):
         return turn(["overshare", "scam_or_legit"])
     scammy = cat == "Scams" or re.search(r"\b(phish\w*|smish\w*|scam\w*|fake (text|email|message|website)s?)\b", text)
     if scammy:
-        options = ["scam_or_legit", "red_flags"] + (["real_link"] if _brand(text)[0] else [])
+        options = ["scam_or_legit", "red_flags"]  # "Which link is real?" was retired in the app (Dec 2026)
         # take turns with the styles used most recently
         options.sort(key=lambda s: recent_styles.count(s))
         return options[0]
     if cat == "Breaches":
         if re.search(r"\bpasswords?\b", text) and "crack_meter" not in recent_styles[:6]:
             return "crack_meter"
-        return turn(["order_steps", "home"])
+        return turn(["order_steps", "scam_or_legit"])  # breach victims get the follow-up scams
     serious = story.get("zero_day") or story.get("severity") == "Critical"
     if serious and set(story.get("products") or []) & CONSUMER:
-        return turn(["patch_or_panic", "home"])
+        return "patch_or_panic"  # the house game was retired in the app (Dec 2026)
     if HOME.search(text):
-        return "home"
+        return "patch_or_panic"
     return None
 
 
@@ -320,8 +320,10 @@ def make_games(db, ai, budget, deadline):
     have = {g["story_id"] for g in recent}
     recent_styles = [g["style"] for g in recent]
     recent_cores = [_norm(_core(g["style"], g["data"])) for g in recent if g["style"] != "crack_meter"]
-    stories = (db.table("stories").select("id,source,headline,technical,category,severity,zero_day,products")
+    stories = (db.table("stories").select("id,source,headline,technical,category,severity,zero_day,products,attack_chain")
                .gte("created_at", (now - timedelta(hours=36)).isoformat()).order("created_at", desc=True).limit(80).execute().data)
+    # games now live only inside attack chains (Dec 2026): stories with a chain get theirs first
+    stories.sort(key=lambda st: 0 if st.get("attack_chain") else 1)
     made, calls, skipped = [], 0, 0
     for st in stories:
         if len(made) >= room or datetime.now(timezone.utc) > deadline or calls >= budget:

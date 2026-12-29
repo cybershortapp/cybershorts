@@ -5,7 +5,7 @@ import { Animated, Easing, Pressable, Share, StyleSheet, Text, View } from 'reac
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Stop } from 'react-native-svg';
 
 import { buzz } from '../lib/buzz';
-import { BADGES, getProgress, levelOf, rankOf, streakOf } from '../lib/progress';
+import { BADGES, getProgress, streakOf } from '../lib/progress';
 import { F } from '../theme';
 
 /**
@@ -77,10 +77,6 @@ export function TopBar({ seconds, lives, done, total, xp, ink, chip, hearts }: {
           ))}
         </View>
       )}
-      <View style={[styles.xp, { backgroundColor: chip }]}>
-        <MaterialCommunityIcons name="lightning-bolt" size={14} color="#FFB800" />
-        <Text style={{ color: ink, fontFamily: F.brand, fontSize: 12 }}>+{xp} XP</Text>
-      </View>
     </View>
   );
 }
@@ -211,22 +207,20 @@ export type WinInfo = Finish & { name: string; gotXp: number; newBadge: string |
 export function WinScreen({ info, width, height, onAgain, onDone, doneLabel }: { info: WinInfo; width: number; height: number; onAgain: () => void; onDone?: () => void; doneLabel?: string }) {
   const p = getProgress();
   const streak = streakOf(p);
-  const lvl = levelOf(p.xp);
-  const into = p.xp % 250;
-  const rank = rankOf(p.xp);
   const pop = usePop(1, 0.5);
   const small = height < 560;
   useEffect(() => {
     (info.won ? buzz.right : buzz.wrong)();
   }, [info.won]);
   const title = !info.won ? (info.score === 0 ? 'Out of hearts' : 'Good try') : info.perfect ? 'Perfect!' : 'Nice work!';
-  const sub = info.won ? `Done in ${info.secs} seconds${info.bonus ? ` · speed bonus +${info.bonus} XP` : ''}` : 'Have another go: they are sneaky.';
+  const sub = info.won ? `Done in ${info.secs} seconds` : 'Have another go: they are sneaky.';
   const share = () =>
     Share.share({ message: `I just earned the ${BADGES[info.newBadge!]?.name ?? ''} badge on CyberSid by spotting today's cyber tricks. Can you beat it?` }).catch(() => {});
+  // no XP or levels any more (Dec 2026): just how it went
   const tiles = [
-    { big: `+${info.gotXp}`, small: 'XP earned' },
+    { big: `${info.score}/${info.total}`, small: 'right' },
+    { big: `${info.secs}s`, small: 'time' },
     { big: `${streak} 🔥`, small: 'day streak' },
-    { big: `Lv ${lvl}`, small: rank.name },
   ];
   return (
     <View style={[StyleSheet.absoluteFill, { borderRadius: 24, overflow: 'hidden' }]}>
@@ -265,15 +259,6 @@ export function WinScreen({ info, width, height, onAgain, onDone, doneLabel }: {
                 <Text style={styles.tileSmall} numberOfLines={1}>{t.small}</Text>
               </View>
             ))}
-          </View>
-          <View style={{ marginTop: 12 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={styles.levelText}>Level {lvl}</Text>
-              <Text style={styles.levelText}>{250 - into} XP to Level {lvl + 1}</Text>
-            </View>
-            <View style={styles.levelTrack}>
-              <LinearGradient colors={['#FFE27A', '#FFB13B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ width: `${Math.max(4, (into / 250) * 100)}%`, height: '100%', borderRadius: 5 }} />
-            </View>
           </View>
           <View style={{ gap: 10, marginTop: 14 }}>
             {onDone ? (

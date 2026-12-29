@@ -153,7 +153,7 @@ function Magazine({ story, width, height, saved, showImage, onImageError, onOpen
           )}
           <Text style={{ color: '#fff', fontFamily: F.brand, fontSize: 33 * s, lineHeight: 37 * s, letterSpacing: -1, marginTop: 12 }}>{story.headline}</Text>
           <Text style={{ color: '#B8B8B8', fontFamily: F.medium, fontSize: 12.5 * s, marginTop: 12 }}>
-            {story.source} · {timeAgo(story.published_at)}
+            {timeAgo(story.published_at)}
           </Text>
           <Rich
             text={story.technical}
@@ -292,7 +292,7 @@ function Terminal({ story, width, saved, showImage, onImageError, onOpen, onSave
         <Text style={mono(13.5, GREEN)} numberOfLines={1}>
           reader@cybersid:~$ <Text style={{ color: '#FFFFFF' }}>news --latest</Text>
         </Text>
-        <Text style={mono(12)} numberOfLines={1}>source: {story.source.toLowerCase()} · {timeAgo(story.published_at)}</Text>
+        <Text style={mono(12)} numberOfLines={1}>published: {timeAgo(story.published_at)}</Text>
 
         {showImage && (
           // the story picture in a terminal window, in green screen colours with scan lines

@@ -35,7 +35,8 @@ type Props = {
   saved: boolean;
   showImage: boolean;
   showSeverity: boolean;
-  meta: string; // "Source · 44 min ago" (or the date of a history card)
+  historyLabel?: boolean; // Cyber History cards: a purple label where the severity goes
+  meta: string; // "44 min ago" (or the date of a history card)
   caughtUp?: boolean;
   onImageError: () => void;
   onOpen: () => void;
@@ -311,7 +312,13 @@ export function FocusFace(p: Props) {
           </View>
         )}
         <View style={[styles.meta, { paddingRight: p.onChain ? 52 * scale : 0 }]}>
-          {p.showSeverity && !!story.severity && (
+          {p.historyLabel && (
+            <View style={styles.history}>
+              <MaterialCommunityIcons name="clock-outline" size={L.metaSize} color="#5B32C8" />
+              <Text style={{ color: '#5B32C8', fontFamily: F.label, fontSize: L.metaSize - 1 }}>Cyber History</Text>
+            </View>
+          )}
+          {!p.historyLabel && p.showSeverity && !!story.severity && (
             <>
               <View style={[styles.dot, { backgroundColor: SEV_DOT[story.severity] ?? SEV_DOT.Info }]} />
               <Text style={{ color: K.ink, fontFamily: F.head, fontSize: L.metaSize }}>{story.severity}</Text>
@@ -471,6 +478,7 @@ const styles = StyleSheet.create({
   },
   caught: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5, marginBottom: 8 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  history: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EEE8FF', borderRadius: 7, paddingHorizontal: 8, paddingVertical: 3 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   measure: { position: 'absolute', left: 0, right: 0, top: 0, opacity: 0 },
   links: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 4 },

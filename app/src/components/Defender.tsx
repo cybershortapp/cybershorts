@@ -134,7 +134,6 @@ export function Defender({ story, explainer, dark, s, onClose }: Props) {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
               <View style={[styles.score, { borderColor: stars ? P.green : P.red }]}>
                 <Text style={{ color: P.text, fontSize: 18 * s, letterSpacing: 1 }}>{'★'.repeat(stars) + '☆'.repeat(3 - stars)}</Text>
-                <Text style={{ color: P.muted, fontFamily: F.head, fontSize: 11 * s, marginTop: 2 }}>+{reward?.xp ?? 0} XP</Text>
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ color: stars ? P.green : P.red, fontFamily: F.head, fontSize: 10.5 * s, letterSpacing: 1.4 }}>{stars === 3 ? 'STOPPED AT THE DOOR' : stars ? 'YOU LIMITED THE DAMAGE' : 'BREACHED'}</Text>

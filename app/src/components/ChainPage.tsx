@@ -6,7 +6,7 @@ import { Animated, Easing, Linking, Pressable, ScrollView, StyleSheet, Text, Vie
 import { chainLink } from '../lib/actions';
 import { useBack } from '../lib/back';
 import { fetchGames, type Game, markGamePlayed } from '../lib/extras';
-import { readyFor } from '../lib/readyGames';
+import { markChainGame, readyFor } from '../lib/readyGames';
 import type { ChainStep, Story } from '../lib/types';
 import { F, FS } from '../theme';
 import { Defender } from './Defender';
@@ -178,6 +178,7 @@ export function ChainPage({ story, s, dark, onBack, renderGroup }: Props) {
             <Pressable
               onPress={() => {
                 if (game.own) markGamePlayed(game.g.id);
+                markChainGame(game.g.style);
                 setGameOpen(true);
               }}
               style={[styles.barBtn, { backgroundColor: dark ? 'rgba(255,255,255,0.1)' : '#FFFFFF', borderWidth: 1, borderColor: dark ? 'rgba(255,255,255,0.16)' : LIGHT.chipBorder }]}

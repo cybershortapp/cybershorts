@@ -12,7 +12,6 @@ import { type Finish, GAME_SECONDS, type Hud, HudContext, INK, LIVES, TopBar, us
 import { Approve, HotSeat, Overshare } from './GamesPlus';
 import { BiggerSmaller, ChainBreaker, Cyberdle, MostWanted } from './NewsGames';
 import { FlagMail, HouseLock, LinkCheck, linkTitle, ScamSwipe, StepSlots, VaultCrack } from './GamesVisual';
-import { XpPop } from './XpPop';
 
 type GameProps = { game: Game; active: boolean; image?: string | null };
 type Style = Game['style'];
@@ -206,7 +205,6 @@ export function GameCard({ game, headline, brief, width, height, active, foot, i
         </View>
       </Fit>
       <Text style={[styles.foot, { color: look.sub }]} numberOfLines={1}>{hint}</Text>
-      {!win && !look.kit && <XpPop active={active} />}
       {win && <WinScreen info={win} width={width} height={height} onAgain={again} onDone={onDone} doneLabel={doneLabel} />}
     </View>
   );

@@ -44,23 +44,26 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ParticleIntro } from './src/components/ParticleIntro';
 import { DeckCard } from './src/components/DeckCard';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
-import { GameCard } from './src/components/Games';
 import { Header } from './src/components/Header';
 import { Academy } from './src/components/Academy';
-import { PlayHub } from './src/components/PlayHub';
+import { AccountPages } from './src/components/AccountPages';
+import { AcademyHome } from './src/components/AcademyHome';
+import { Menu } from './src/components/Menu';
+import { SearchList } from './src/components/SearchList';
 import { handleBack } from './src/lib/back';
 import { Preferences } from './src/components/Preferences';
 import { Welcome, welcomeDone } from './src/components/Welcome';
 import { StoryCard } from './src/components/StoryCard';
 import { alertsAvailable, enableAlerts, onAlertTapped, refreshAlerts } from './src/lib/notifications';
 import { cleanStories } from './src/lib/clean';
-import { type Deck, extrasAllReady, fetchDailyCards, fetchDeck, fetchGamePool, GAME_GAP, gameSeen, gamesPlayedToday, gamesQuotaToday, markCardRead, markDeckSeen, markGameFinished, markGameSeen, markPinnedSeen, pinnedSeen, type PoolGame } from './src/lib/extras';
+import { type Deck, extrasAllReady, fetchDailyCards, fetchDeck, markCardRead, markDeckSeen, markPinnedSeen, pinnedSeen } from './src/lib/extras';
 import { useCardLayout } from './src/lib/layout';
 import { installCrashHandler } from './src/lib/crash';
 import { cleanTerm, getPrefs, prefsLoaded, usePrefs } from './src/lib/prefs';
 import { getRegion, regionCountries } from './src/lib/region';
 import { useSaved } from './src/lib/saved';
 import { configMissing, supabase } from './src/lib/supabase';
+import { useAccountSync } from './src/lib/sync';
 import { storyFields, tintMissing, type Filter, type Story } from './src/lib/types';
 import { deepen, F, type Palette, storyTint, useCardStyle, useTheme } from './src/theme';
 
@@ -70,13 +73,11 @@ const LOAD_MORE_AT = 8; // start fetching the next page this many cards before t
 const MAX_CARDS = 600; // about 3 weeks of news in one sitting; keeps memory use low
 const REFRESH_AFTER_MS = 30 * 60 * 1000; // back after 30+ minutes away: start again from the newest
 const SEEN_KEY = 'seen-upto'; // newest story the reader has been shown, for the NEW tags
-const FIRST_GAME = 5; // the first game comes after the 5th story (the trending deck is after the 3rd)
 
-/** One page of the feed: a story, a trending deck, or a short game about the story before it. */
+/** One page of the feed: a story or a trending deck. Games live only inside attack chains now (Dec 2026). */
 type FeedItem =
   | { kind: 'story'; key: string; story: Story }
-  | { kind: 'deck'; key: string; deck: Deck }
-  | { kind: 'game'; key: string; game: PoolGame };
+  | { kind: 'deck'; key: string; deck: Deck };
 
 const EMPTY_TEXT: Partial<Record<Filter, string>> = {
   'Zero-day': "No zero-days right now. Stay tuned: we'll flag the next one the moment it's reported.",
@@ -103,10 +104,15 @@ function Main() {
   const styles = useMemo(() => makeStyles(C), [C]);
   const { savedIds, toggleSaved } = useSaved();
   const prefs = usePrefs();
-  // the app opens straight on the news
-  const [view, setView] = useState<'feed' | 'prefs' | 'play' | 'academy'>('feed');
-  const playBack = useRef<() => boolean>(() => false);
+  useAccountSync(); // saved stories, preferences and the profile picture follow a signed-in person
+  // the app opens straight on the news; the Academy page and the course open on top of it
+  const [view, setView] = useState<'feed' | 'prefs' | 'academy' | 'course'>('feed');
+  const [courseStart, setCourseStart] = useState<'check' | undefined>(undefined);
   const academyBack = useRef<() => boolean>(() => false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [accountPage, setAccountPage] = useState<'account' | 'avatar' | null>(null);
+  // a story opened from the search list, shown on its own over the list
+  const [opened, setOpened] = useState<Story | null>(null);
   // first open: a short welcome (null while we check whether it was already seen)
   const [welcome, setWelcome] = useState<boolean | null>(null);
   useEffect(() => {
@@ -148,10 +154,8 @@ function Main() {
   const firstLoad = useRef(true);
   const loadingMore = useRef(false);
   const noMore = useRef(new Set<Filter>()); // tabs where every story is already loaded
-  // games and the trending deck (release 1.0.4)
-  const [pool, setPool] = useState<PoolGame[]>([]);
+  // the trending deck and today's tip and history cards
   const [daily, setDaily] = useState<{ tip: Story | null; history: Story | null }>({ tip: null, history: null });
-  const placedSlots = useRef<string[]>([]); // the game given to each game spot, so games never jump around
   const pinnedNow = useRef(new Set<string>()); // tip/history pinned near the top in this visit
   const [deck, setDeck] = useState<Deck | null>(null);
   const [extrasLoaded, setExtrasLoaded] = useState(false);
@@ -350,12 +354,23 @@ function Main() {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (welcome) return false;
+      if (menuOpen) {
+        setMenuOpen(false);
+        return true;
+      }
       // an open attack chain (or a game or sheet on it) closes first
-      if (view === 'feed' && handleBack()) return true;
-      if (view === 'play' && playBack.current()) return true;
-      // the Academy steps back through the course itself, and closes when there is nowhere left to go back to
-      if (view === 'academy' && academyBack.current()) return true;
-      if (view === 'prefs' || view === 'play' || view === 'academy') {
+      if ((view === 'feed' || opened) && handleBack()) return true;
+      if (opened) {
+        setOpened(null);
+        return true;
+      }
+      // the course steps back through itself, and returns to the Academy page when there is nowhere left to go back to
+      if (view === 'course' && academyBack.current()) return true;
+      if (view === 'course') {
+        setView('academy');
+        return true;
+      }
+      if (view === 'prefs' || view === 'academy') {
         setView('feed');
         return true;
       }
@@ -372,7 +387,7 @@ function Main() {
       return false;
     });
     return () => sub.remove();
-  }, [welcome, view, searching, index]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [welcome, view, searching, index, menuOpen, opened]); // eslint-disable-line react-hooks/exhaustive-deps
 
 
   // back in the app after being AWAY for 30+ minutes: fresh stories, starting from the newest.
@@ -415,13 +430,11 @@ function Main() {
   useEffect(() => {
     extrasAllReady.then(() => setExtrasLoaded(true));
   }, []);
-  // on each fresh load: the trending deck, the games pool and today's tip and history for this region
+  // on each fresh load: the trending deck and today's tip and history for this region
   useEffect(() => {
     if (loading || (filter !== 'All' && filter !== 'For you')) return;
     const countries = regionCountries(region);
     fetchDeck(countries).then(setDeck);
-    // the server's story games (the phone-made news games were retired after testing, Dec 2026)
-    fetchGamePool(countries).then(setPool);
     fetchDailyCards(countries, storyFields()).then((d) => {
       const [tip, history] = cleanStories([d.tip, d.history].filter(Boolean) as Story[]).reduce<(Story | null)[]>(
         (acc, s) => (s.source === 'CyberSid Tips' ? [s, acc[1]] : [acc[0], s]), [null, null]);
@@ -432,11 +445,8 @@ function Main() {
   // The feed, built from the stories:
   // - after 9am, today's cyber tip comes after the 2nd card and today's history card after the 4th,
   //   until they've been read once today (before 9am they aren't out yet)
-  // - the trending deck after the 3rd story (All and For you), every time, for as long as it's trending
-  // - games, whatever the news: the first after the 5th story, then one every 8 cards. Everyone can play
-  //   at least 3 a day; readers who read a lot get one more per 20 cards, up to 6. Only games actually
-  //   played count (scrolling past one doesn't use up the day). Never a game already shown,
-  //   never the same kind twice in a row. A game keeps its spot once given.
+  // - the trending deck after the 3rd story (All and For you), for as long as it's trending
+  // - no games between the cards any more (Dec 2026): they live inside the attack chains
   const feed = useMemo<FeedItem[]>(() => {
     const out: FeedItem[] = [];
     const extrasOn = (filter === 'All' || filter === 'For you') && extrasLoaded;
@@ -447,10 +457,6 @@ function Main() {
     if (pinTip) pinnedNow.current.add(pinTip.id);
     if (pinHistory) pinnedNow.current.add(pinHistory.id);
     const skip = new Set([pinTip?.id, pinHistory?.id].filter(Boolean) as string[]);
-    const unplayed = pool.filter((g) => !gameSeen(g.id) || placedSlots.current.includes(g.id));
-    let left = gamesQuotaToday() - gamesPlayedToday() - placedSlots.current.filter((id) => !gameSeen(id)).length;
-    let slot = 0;
-    let lastStyle = '';
     let n = 0; // stories so far
     for (const s of stories) {
       if (skip.has(s.id)) continue;
@@ -458,41 +464,22 @@ function Main() {
       n++;
       if (n === 2 && pinTip) out.push({ kind: 'story', key: pinTip.id, story: pinTip });
       if (n === 4 && pinHistory) out.push({ kind: 'story', key: pinHistory.id, story: pinHistory });
-      // the trending deck: after the 3rd story, for as long as it's trending (it no longer disappears once seen)
       if (n === 3 && extrasOn && deck) {
         placedDeck.current = deck.id;
         out.push({ kind: 'deck', key: `deck-${deck.id}`, deck });
       }
-      if (!extrasOn || !prefs.games || n < FIRST_GAME || (n - FIRST_GAME) % GAME_GAP !== 0) continue;
-      // a game spot: the game it already had, or a new one if today's allowance isn't used up
-      let g = pool.find((x) => x.id === placedSlots.current[slot]);
-      if (!g && left > 0) {
-        const used = new Set(placedSlots.current);
-        g = unplayed.find((x) => !used.has(x.id) && x.style !== lastStyle) ?? unplayed.find((x) => !used.has(x.id));
-        if (g) {
-          placedSlots.current[slot] = g.id;
-          left--;
-        }
-      }
-      if (g) {
-        out.push({ kind: 'game', key: `game-${g.id}`, game: g });
-        lastStyle = g.style;
-      }
-      slot++;
     }
     return out;
-  }, [stories, pool, deck, daily, filter, prefs.games, extrasLoaded]);
+  }, [stories, deck, daily, filter, extrasLoaded]);
   useEffect(() => {
     feedRef.current = feed;
   }, [feed]);
   useEffect(() => setChainOpen(false), [filter]); // a new tab starts on a card, never on a chain
-  // what's been on screen: games and the deck count as seen, tips and history as read today,
-  // and every card read counts towards a busy reader's extra games
+  // what's been on screen: the deck counts as seen, tips and history as read today
   useEffect(() => {
     const it = feed[index];
     if (!it) return;
     markCardRead();
-    if (it.kind === 'game') markGameSeen(it.game.id);
     if (it.kind === 'deck') markDeckSeen(it.deck.id);
     if (it.kind === 'story' && (it.story.source === 'CyberSid Tips' || it.story.source === 'CyberSid History')) markPinnedSeen(it.story.id);
   }, [index, feed]);
@@ -562,17 +549,11 @@ function Main() {
   };
   const renderItem = useCallback(
     ({ item, index: i }: { item: FeedItem; index: number }) => {
-      if (item.kind === 'deck' || item.kind === 'game') {
+      if (item.kind === 'deck') {
         return (
           <ErrorBoundary resetKey={item.key} fallback={() => <BrokenCard height={pageHeight} />}>
             <ExtraPage height={pageHeight}>
-              {(w, h) =>
-                item.kind === 'deck' ? (
-                  <DeckCard deck={item.deck} width={w} height={h} active={index === i} onDone={() => goNext(i)} />
-                ) : (
-                  <GameCard game={item.game} headline={item.game.headline} brief={item.game.brief} image={item.game.image} width={w} height={h} active={index === i} onDone={() => goNext(i)} onPlayed={() => markGameFinished(item.game.id)} />
-                )
-              }
+              {(w, h) => <DeckCard deck={item.deck} width={w} height={h} active={index === i} onDone={() => goNext(i)} />}
             </ExtraPage>
           </ErrorBoundary>
         );
@@ -598,15 +579,13 @@ function Main() {
   const extraData = `${index}|${savedIds.length}|${savedIds[0] ?? ''}|${marker}|${firstOld}`;
 
   const focusCards = cardStyle === 'focus';
-  const counter = !feed.length ? '' : focusCards ? `${index + 1} of ${feed.length}` : `${String(index + 1).padStart(2, '0')} / ${String(feed.length).padStart(2, '0')}`;
 
-  // Play and Preferences open on top of the news, which stays exactly where the reader left it
-  // (it used to be swapped out, so coming back always started again from the first card)
+  // Preferences and the Academy open on top of the news, which stays exactly where the reader left it
   const prefsAtOpen = useRef('');
   const prefsSig = [...prefs.products, '|', ...prefs.terms].join(',');
-  // the card on screen when Games or Preferences opened: coming back always lands on it again
+  // the card on screen when Preferences or the Academy opened: coming back always lands on it again
   const resumeKey = useRef<string | null>(null);
-  const leaveFeed = (to: 'play' | 'prefs' | 'academy') => {
+  const leaveFeed = (to: 'prefs' | 'academy') => {
     if (view === 'feed') resumeKey.current = feedRef.current[indexRef.current]?.key ?? null;
     setView(to);
   };
@@ -623,13 +602,7 @@ function Main() {
     }
   };
   let overlay = null;
-  if (view === 'play') {
-    // the games work offline too, so the Play section opens even when the news can't load
-    overlay = <PlayHub backRef={playBack} />;
-  } else if (view === 'academy') {
-    // the PSF course is bundled with the app, so it opens offline too
-    overlay = <Academy backRef={academyBack} onClose={() => setView('feed')} />;
-  } else if (view === 'prefs') {
+  if (view === 'prefs') {
     overlay = (
       <Preferences
         onShowWelcome={() => setWelcome(true)}
@@ -639,7 +612,13 @@ function Main() {
   }
 
   let content;
-  if (loading && stories.length === 0) {
+  if (filter === 'Search') {
+    content = (
+      <View style={{ flex: 1, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+        <SearchList stories={stories} term={searchTerm} loading={loading} more={!noMore.current.has('Search') && stories.length > 0} onEnd={loadMore} onOpen={setOpened} />
+      </View>
+    );
+  } else if (loading && stories.length === 0) {
     content = <ActivityIndicator style={styles.center} color={C.brand} />;
   } else if (error) {
     content = (
@@ -657,11 +636,7 @@ function Main() {
         <Text style={styles.message}>
           {noPrefs
             ? 'Tell us which products you use (Defender, Mimecast, Fortinet...) and their news will show up here.'
-            : filter === 'Search'
-              ? searchTerm.length < 2
-                ? 'Search every story: try a product, a company or a CVE number.'
-                : `No stories match "${searchTerm}".`
-              : EMPTY_TEXT[filter] ?? `No ${filter === 'All' ? '' : filter + ' '}stories right now. Stay tuned.`}
+            : EMPTY_TEXT[filter] ?? `No ${filter === 'All' ? '' : filter + ' '}stories right now. Stay tuned.`}
         </Text>
         {noPrefs && (
           <Pressable onPress={openPrefs} style={[styles.retry, { backgroundColor: C.brand, borderColor: C.brand }]}>
@@ -701,62 +676,84 @@ function Main() {
 
   if (welcome) return <Welcome onDone={() => setWelcome(false)} />;
 
+  const leaveSearch = () => {
+    if (!searching) return;
+    setSearching(false);
+    setOpened(null);
+    tabMemory.current.delete('Search');
+    changeFilter(beforeSearch.current);
+  };
   const header = (
     <Header
-        view={view}
-        onSaved={() => {
-          setView('feed');
-          if (searching) {
-            setSearching(false);
-            tabMemory.current.delete('Search');
-          }
-          // tap again to leave Saved and go back to the news
-          if (filter === 'Saved') changeFilter(prefs.products.length + prefs.terms.length ? 'For you' : 'All');
-          else changeFilter('Saved');
-        }}
-        onPrefs={() => (view === 'prefs' ? closePrefs() : openPrefs())}
-        onPlay={() => {
-          if (searching) {
-            setSearching(false);
-            tabMemory.current.delete('Search');
-            changeFilter(beforeSearch.current);
-          }
-          if (view === 'play') setView('feed');
-          else leaveFeed('play');
-        }}
-        onAcademy={() => {
-          if (searching) {
-            setSearching(false);
-            tabMemory.current.delete('Search');
-            changeFilter(beforeSearch.current);
-          }
-          if (view === 'academy') setView('feed');
-          else leaveFeed('academy');
-        }}
-        hasPrefs={prefs.products.length + prefs.terms.length > 0}
-        filter={filter}
-        onFilterChange={changeFilter}
-        counter={counter}
-        progress={focusCards && feed.length > 1 && stories.length > 0 ? (index + 1) / feed.length : undefined}
-        searching={searching}
-        query={query}
-        onQueryChange={setQuery}
-        onSearchOpen={() => {
-          setView('feed');
-          if (filter !== 'Search') beforeSearch.current = filter;
-          setQuery('');
-          setSearchTerm('');
-          tabMemory.current.delete('Search');
-          setSearching(true);
-          changeFilter('Search');
-        }}
-        onSearchClose={() => {
-          setSearching(false);
-          tabMemory.current.delete('Search');
-          changeFilter(beforeSearch.current);
-        }}
-      />
+      view={view === 'prefs' ? 'prefs' : 'feed'}
+      onMenu={() => setMenuOpen(true)}
+      hasPrefs={prefs.products.length + prefs.terms.length > 0}
+      filter={filter}
+      onFilterChange={changeFilter}
+      onLeaveSaved={() => changeFilter(prefs.products.length + prefs.terms.length ? 'For you' : 'All')}
+      progress={focusCards && feed.length > 1 && stories.length > 0 ? (index + 1) / feed.length : undefined}
+      searching={searching}
+      query={query}
+      onQueryChange={setQuery}
+      onSearchOpen={() => {
+        setView('feed');
+        if (filter !== 'Search') beforeSearch.current = filter;
+        setQuery('');
+        setSearchTerm('');
+        tabMemory.current.delete('Search');
+        setSearching(true);
+        changeFilter('Search');
+      }}
+      onSearchClose={leaveSearch}
+    />
   );
+
+  const menu = (
+    <Menu
+      open={menuOpen}
+      onClose={() => setMenuOpen(false)}
+      onAcademy={() => {
+        leaveSearch();
+        leaveFeed('academy');
+      }}
+      onSaved={() => {
+        leaveSearch();
+        setView('feed');
+        changeFilter('Saved');
+      }}
+      onPrefs={() => {
+        leaveSearch();
+        if (view !== 'prefs') openPrefs();
+      }}
+      onAccount={() => setAccountPage('account')}
+      onAvatar={() => setAccountPage('avatar')}
+    />
+  );
+  const accountPages = <AccountPages page={accountPage} onClose={() => setAccountPage(null)} onPage={setAccountPage} />;
+
+  // the Academy page and the course take the whole screen (they have their own top bars)
+  if (view === 'academy' || view === 'course') {
+    return (
+      <SafeAreaView style={[styles.root, { backgroundColor: view === 'course' ? '#FFFFFF' : C.bg }]} edges={['top', 'bottom']}>
+        {view === 'academy' ? (
+          <AcademyHome
+            onBack={() => setView('feed')}
+            onOpen={() => {
+              setCourseStart(undefined);
+              setView('course');
+            }}
+            onCheck={() => {
+              setCourseStart('check');
+              setView('course');
+            }}
+          />
+        ) : (
+          // the PSF course is bundled with the app, so it opens offline too
+          <Academy key={courseStart ?? 'course'} backRef={academyBack} start={courseStart} onClose={() => setView('academy')} />
+        )}
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: C.mode === 'aurora' ? '#0A0F2C' : C.bg }]} edges={['top', 'bottom']}>
@@ -765,13 +762,13 @@ function Main() {
       )}
       {C.mode === 'vivid' && <ScreenColour colour={screenColour} />}
       {header}
-      {/* the header is shorter on Play and Preferences: only the news view sets the card height,
+      {/* the header is shorter on Preferences: only the news view sets the card height,
           so the news underneath keeps its size and its place */}
       <View style={styles.feed} onLayout={(e) => view === 'feed' && setPageHeight(Math.floor(e.nativeEvent.layout.height))}>
         <View style={{ flex: 1, opacity: overlay ? 0 : 1 }} pointerEvents={overlay ? 'none' : 'auto'} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={!!overlay}>
           {content}
-          {/* not on a game or the trending deck: they have their own controls up there */}
-          {view === 'feed' && index >= 2 && !chainOpen && stories.length > 0 && !loading && feed[index]?.kind === 'story' && (
+          {/* not on the trending deck: it has its own controls up there */}
+          {view === 'feed' && filter !== 'Search' && index >= 2 && !chainOpen && stories.length > 0 && !loading && feed[index]?.kind === 'story' && (
             <Pressable onPress={goLatest} style={styles.latest} hitSlop={8} accessibilityRole="button" accessibilityLabel="Back to the latest stories">
               <MaterialCommunityIcons name="arrow-up" size={15} color={C.glass || C.dark ? '#FFFFFF' : '#14161F'} />
               <Text style={[styles.latestText, { color: C.glass || C.dark ? '#FFFFFF' : '#14161F' }]}>Latest</Text>
@@ -779,7 +776,31 @@ function Main() {
           )}
         </View>
         {overlay && <View style={StyleSheet.absoluteFill}>{overlay}</View>}
+        {opened && pageHeight > 0 && (
+          // a story picked from the search list: its full card, with a way back to the list
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]}>
+            <ErrorBoundary resetKey={opened.id} fallback={() => <BrokenCard height={pageHeight} />}>
+              <StoryCard
+                story={opened}
+                height={pageHeight}
+                active
+                saved={savedSet.has(opened.id)}
+                onToggleSave={toggleSaved}
+                isNew={false}
+                caughtUp={false}
+                onNext={() => setOpened(null)}
+                onChainOpen={() => {}}
+              />
+            </ErrorBoundary>
+            <Pressable onPress={() => setOpened(null)} style={styles.latest} hitSlop={8} accessibilityRole="button" accessibilityLabel="Back to the search results">
+              <MaterialCommunityIcons name="arrow-left" size={15} color={C.glass || C.dark ? '#FFFFFF' : '#14161F'} />
+              <Text style={[styles.latestText, { color: C.glass || C.dark ? '#FFFFFF' : '#14161F' }]}>Results</Text>
+            </Pressable>
+          </View>
+        )}
       </View>
+      {menu}
+      {accountPages}
     </SafeAreaView>
   );
 }

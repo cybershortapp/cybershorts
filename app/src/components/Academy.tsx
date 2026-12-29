@@ -30,7 +30,7 @@ const SAFE_LINK = /^https:\/\/(www\.linkedin\.com|cybersid\.co\.uk)\//;
 type Done = Record<string, number>;
 type Msg = { id?: number; t: string; fn?: string; args?: Record<string, unknown>; done?: Done; html?: string; url?: string };
 
-export function Academy({ backRef, onClose }: { backRef: MutableRefObject<() => boolean>; onClose: () => void }) {
+export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject<() => boolean>; onClose: () => void; start?: 'check' }) {
   const web = useRef<WebView<object>>(null); // WebView's own typings need a props type here
   const [boot, setBoot] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -136,7 +136,11 @@ export function Academy({ backRef, onClose }: { backRef: MutableRefObject<() => 
         originWhitelist={['*']}
         injectedJavaScriptBeforeContentLoaded={boot}
         onMessage={onMessage}
-        onLoadEnd={() => syncFromAccount().catch(() => {})}
+        onLoadEnd={() => {
+          // opened from "Check a certificate" on the Academy page: go straight to the check
+          if (start === 'check') js("typeof nav==='function'&&nav({t:'check'})");
+          syncFromAccount().catch(() => {});
+        }}
         // the course is one page: any other link opens outside the app, and only our own safe links
         onShouldStartLoadWithRequest={(r: { url: string }) => {
           if (r.url === BASE || r.url.startsWith('about:') || r.url.startsWith('data:')) return true;

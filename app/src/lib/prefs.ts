@@ -38,10 +38,18 @@ export function prefsLoaded() {
   return loaded;
 }
 
+const changed = new Set<(p: Prefs) => void>(); // told when a preference changes (account sync)
+
 export function setPrefs(change: Partial<Prefs>) {
   state = { ...state, ...change };
   AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
   listeners.forEach((l) => l());
+  changed.forEach((fn) => fn(state));
+}
+
+export function onPrefsChange(fn: (p: Prefs) => void) {
+  changed.add(fn);
+  return () => changed.delete(fn);
 }
 
 export function usePrefs(): Prefs {
