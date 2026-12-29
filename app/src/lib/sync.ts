@@ -13,9 +13,22 @@ import { getSaved, onSavedChange, setSaved } from './saved';
  * Needs the account_settings table (supabase/account/01-settings.sql). Until it exists, sync quietly does nothing.
  */
 const AVATAR_KEY = 'avatar';
+// whose data is on this phone: 'guest' (made while signed out) or the account's id.
+// Only a guest's data is merged into an account; another account's data is never carried over.
+const OWNER_KEY = 'data-owner';
+const DEFAULT_AVATAR = 'operator';
+export const getDataOwner = async () => (await AsyncStorage.getItem(OWNER_KEY).catch(() => null)) || 'guest';
+
+/** Take everything personal off this phone (on sign-out, or before another account's data comes in). */
+function clearLocal() {
+  setSaved([]);
+  setPrefs({ products: [], terms: [] });
+  set({ avatar: DEFAULT_AVATAR });
+  AsyncStorage.multiRemove([AVATAR_KEY, 'psf-progress']).catch(() => {});
+}
 
 type State = { session: Session | null; avatar: string; ready: boolean };
-let state: State = { session: null, avatar: 'operator', ready: false };
+let state: State = { session: null, avatar: DEFAULT_AVATAR, ready: false };
 const listeners = new Set<() => void>();
 const set = (change: Partial<State>) => {
   state = { ...state, ...change };
@@ -36,10 +49,18 @@ export function useAccount() {
 
 const union = (a: string[], b: string[]) => [...a, ...b.filter((x) => !a.includes(x))];
 
-/** Pull the account's copy, merge it with the phone's, and save the result in both places. */
+/**
+ * Pull the account's copy and bring it onto the phone. What's already on the phone is merged in only if it
+ * was made while signed out (or by this same account); if it belonged to a different account it is replaced.
+ */
 async function pullAndMerge(session: Session) {
   try {
-    const { data, error } = await account.from('account_settings').select('saved,prefs,avatar').eq('user_id', session.user.id).maybeSingle();
+    const uid = session.user.id;
+    const owner = await getDataOwner();
+    const mine = owner === 'guest' || owner === uid;
+    if (!mine) clearLocal(); // someone else's saved stories, picture and course progress never carry over
+    await AsyncStorage.setItem(OWNER_KEY, uid).catch(() => {});
+    const { data, error } = await account.from('account_settings').select('saved,prefs,avatar').eq('user_id', uid).maybeSingle();
     if (error) return; // table not created yet: stay on the phone's copy
     const remote = (data ?? {}) as { saved?: string[]; prefs?: { products?: string[]; terms?: string[]; region?: string }; avatar?: string | null };
     const saved = union(getSaved(), Array.isArray(remote.saved) ? remote.saved : []).slice(0, 1000);
@@ -98,6 +119,12 @@ export function useAccountSync() {
     account.auth.onAuthStateChange((event, session) => {
       const wasIn = !!state.session;
       set({ session, ready: true });
+      if (event === 'SIGNED_OUT') {
+        // signed out: the account keeps everything; the phone goes back to a clean, signed-out state
+        clearLocal();
+        AsyncStorage.setItem(OWNER_KEY, 'guest').catch(() => {});
+        return;
+      }
       // run outside the callback: calling the database from inside it can stall the sign-in library
       if (session && (!wasIn || event === 'SIGNED_IN')) setTimeout(() => pullAndMerge(session), 0);
     });

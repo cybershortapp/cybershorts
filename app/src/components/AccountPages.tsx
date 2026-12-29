@@ -78,7 +78,7 @@ export function AccountPages({ page, onClose, onPage }: { page: 'account' | 'ava
                 <Text style={[styles.btnText, { color: C.text }]}>Sign out</Text>
               </Pressable>
             )}
-            <Text style={[styles.small, { color: C.muted }]}>Signing out keeps everything on this phone too.</Text>
+            <Text style={[styles.small, { color: C.muted }]}>Signing out takes your saved stories, picture and course progress off this phone. They come back when you sign in again.</Text>
             <Pressable
               onPress={() => Linking.openURL(`mailto:cybershort.app@gmail.com?subject=${encodeURIComponent('Delete my CyberSid account')}&body=${encodeURIComponent(`Please delete the account for ${user?.email ?? ''}.`)}`).catch(() => {})}
               hitSlop={6}

@@ -7,6 +7,7 @@ import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import html from '../academy/psfHtml';
 import signature from '../academy/signature';
 import { account, signInWithGoogle, signOut, who } from '../lib/account';
+import { getDataOwner } from '../lib/sync';
 
 /**
  * CyberSid Academy: the free PSF course, bundled with the app so it works offline.
@@ -57,12 +58,15 @@ export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject
 
   /** Progress: kept on the phone, and in the account when signed in (both merged, nothing is lost). */
   const syncFromAccount = useCallback(async () => {
-    const local: Done = JSON.parse((await AsyncStorage.getItem(LOCAL)) || '{}');
+    let local: Done = JSON.parse((await AsyncStorage.getItem(LOCAL)) || '{}');
     let done = local;
     let cert = null;
     const { data } = await account.auth.getSession();
     if (data.session) {
       const uid = data.session.user.id;
+      // progress on the phone is only merged if it was made signed out or by this same account
+      const owner = await getDataOwner();
+      if (owner !== 'guest' && owner !== uid) local = {};
       const [p, c] = await Promise.all([
         account.from('academy_progress').select('done').eq('course', COURSE).maybeSingle(),
         account.from('academy_certificates').select('id,name,issued_on,hidden').eq('course', COURSE).maybeSingle(),
