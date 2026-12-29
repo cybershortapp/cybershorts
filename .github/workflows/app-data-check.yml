@@ -29,3 +29,20 @@ jobs:
           echo "::notice title=Their stories::$(ask "stories?select=id,category,created_at,country&id=in.($IDS)" | jq -c 'if type=="array" then map(.id[0:10]+" "+.category+" "+.country+" "+.created_at[5:16]) else . end')"
           echo "::notice title=Newest story ids::$(echo "$S" | cut -c1-120)"
           echo "::notice title=Trending decks::$(echo "$D" | jq -c '.')"
+      - name: Feed pages and pictures, exactly as the phone asks
+        run: |
+          URL=$(jq -r '.build.production.env.EXPO_PUBLIC_SUPABASE_URL' app/eas.json)
+          KEY=$(jq -r '.build.production.env.EXPO_PUBLIC_SUPABASE_KEY' app/eas.json)
+          F='id,source,url,headline,technical,why_it_matters,severity,action,cves,attack_chain,also_reported,incident,actor_group,category,image_url,published_at,created_at,products,zero_day,tint'
+          page() { curl -s -o /tmp/p.json -w '%{http_code} %{size_download}B %{time_total}s' "$URL/rest/v1/stories?select=$F&country=in.(INTL,GB)&order=published_at.desc,created_at.desc&offset=$1&limit=$2" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"; echo " rows=$(jq 'if type=="array" then length else tostring end' /tmp/p.json)"; }
+          echo "::notice title=Page 1 (0-19)::$(page 0 20)"
+          jq -r '.[].image_url // "none"' /tmp/p.json > /tmp/imgs.txt
+          echo "::notice title=Page 2 (20-59)::$(page 20 40)"
+          jq -r '.[].image_url // "none"' /tmp/p.json >> /tmp/imgs.txt
+          echo "::notice title=Page 3 (60-99)::$(page 60 40)"
+          echo "::notice title=Picture hosts::$(sed -E 's#^(https?://[^/]+).*#\1#' /tmp/imgs.txt | sort | uniq -c | tr '\n' ';')"
+          n=0; while read -r u; do n=$((n+1)); [ "$u" = none ] && { echo "$n none"; continue; }
+            r=$(curl -s -o /tmp/i -w '%{http_code} %{content_type} %{size_download}' -A 'Expo/2.33 CFNetwork Darwin' --max-time 15 "$u"); echo "$n $r $(file -b /tmp/i | cut -c1-30) ${u:0:90}"; done < /tmp/imgs.txt > /tmp/res.txt
+          cat /tmp/res.txt
+          echo "::notice title=Picture results::$(awk '{print $2" "$3}' /tmp/res.txt | sort | uniq -c | tr '\n' ';')"
+
