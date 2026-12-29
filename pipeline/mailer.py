@@ -29,7 +29,7 @@ class Mailer:
     def ready(self):
         return bool(self.user and self.password)
 
-    def send(self, to, subject, text, html_body, unsubscribe=None):
+    def send(self, to, subject, text, html_body, unsubscribe=None, reply_to=None):
         if self.server is None:
             self.server = smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=30)
             self.server.login(self.user, self.password)
@@ -39,6 +39,8 @@ class Mailer:
         msg["Subject"] = subject
         if unsubscribe:
             msg["List-Unsubscribe"] = f"<{unsubscribe}>"
+        if reply_to:
+            msg["Reply-To"] = reply_to
         msg.set_content(text)
         msg.add_alternative(html_body, subtype="html")
         self.server.send_message(msg)

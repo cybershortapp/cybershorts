@@ -168,3 +168,14 @@ export function useAccountSync() {
     onPrefsChange(pushSoon);
   }, []);
 }
+
+/**
+ * Delete the signed-in person's CyberSid account and everything kept with it (their certificate stays valid,
+ * unlinked, and is only removed on request). Then the phone is cleared, as on sign-out.
+ */
+export async function deleteMyAccount() {
+  const { error } = await account.rpc('delete_my_account');
+  if (error) throw new Error(/network|fetch/i.test(error.message) ? 'No connection. Check your internet and try again.' : 'Could not delete the account. Please try again.');
+  await account.auth.signOut({ scope: 'local' }).catch(() => {});
+}
+

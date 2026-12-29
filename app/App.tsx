@@ -50,6 +50,7 @@ import { Academy } from './src/components/Academy';
 import { AccountPages } from './src/components/AccountPages';
 import { AcademyHome } from './src/components/AcademyHome';
 import { AcademyLogo } from './src/components/Brand';
+import { FeedbackPage, type Topic } from './src/components/FeedbackPage';
 import { Menu } from './src/components/Menu';
 import { ProfileSetup } from './src/components/ProfileSetup';
 import { SearchList } from './src/components/SearchList';
@@ -114,6 +115,7 @@ function Main() {
   const academyBack = useRef<() => boolean>(() => false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountPage, setAccountPage] = useState<'account' | 'avatar' | null>(null);
+  const [feedback, setFeedback] = useState<{ topic?: Topic } | null>(null);
   // a story opened from the search list, shown on its own over the list
   const [opened, setOpened] = useState<Story | null>(null);
   // first open: a short welcome (null while we check whether it was already seen)
@@ -744,9 +746,23 @@ function Main() {
       }}
       onAccount={() => setAccountPage('account')}
       onAvatar={() => setAccountPage('avatar')}
+      onFeedback={() => setFeedback({})}
     />
   );
-  const accountPages = <AccountPages page={accountPage} onClose={() => setAccountPage(null)} onPage={setAccountPage} />;
+  const accountPages = (
+    <>
+      <AccountPages
+        page={accountPage}
+        onClose={() => setAccountPage(null)}
+        onPage={setAccountPage}
+        onFeedback={(topic) => {
+          setAccountPage(null);
+          setFeedback({ topic });
+        }}
+      />
+      <FeedbackPage open={!!feedback} topic={feedback?.topic} onClose={() => setFeedback(null)} />
+    </>
+  );
 
   // the Academy page and the course take the whole screen (they have their own top bars)
   if (view === 'academy' || view === 'course') {

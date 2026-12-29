@@ -9,11 +9,8 @@ import { saveProfile, setAvatar, useAccount } from '../lib/sync';
 import { F, useTheme } from '../theme';
 import { Avatar, AVATARS } from './Brand';
 
-/** A first name worth suggesting: Google's given name, unless it looks like an email handle or random letters. */
-function suggest(name: string) {
-  const first = name.trim().split(/\s+/)[0] ?? '';
-  return /^[A-Za-zÀ-ÿ'-]{2,20}$/.test(first) ? first : '';
-}
+/** The name from their Google account, ready to edit (Google names can be odd, so it's never final). */
+const suggest = (name: string) => name.replace(/\s+/g, ' ').trim().slice(0, 40);
 
 /**
  * The first time someone signs in: two quick steps before anything else.

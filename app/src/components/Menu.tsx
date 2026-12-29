@@ -23,6 +23,7 @@ type Props = {
   onPrefs: () => void;
   onAccount: () => void;
   onAvatar: () => void;
+  onFeedback: () => void;
 };
 
 /**
@@ -30,7 +31,7 @@ type Props = {
  * Signed out it offers Google sign-in (which also creates the account the first time);
  * signed in it shows the person's picture, name and email.
  */
-export function Menu({ open, onClose, onAcademy, onSaved, onPrefs, onAccount, onAvatar }: Props) {
+export function Menu({ open, onClose, onAcademy, onSaved, onPrefs, onAccount, onAvatar, onFeedback }: Props) {
   const C = useTheme();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -159,6 +160,10 @@ export function Menu({ open, onClose, onAcademy, onSaved, onPrefs, onAccount, on
             <Pressable onPress={go(onPrefs)} style={styles.row} accessibilityRole="button">
               <View style={styles.iconBox}><MaterialCommunityIcons name="tune-variant" size={22} color={ink} /></View>
               <Text style={[styles.rowText, { color: ink }]}>Preferences</Text>
+            </Pressable>
+            <Pressable onPress={go(onFeedback)} style={styles.row} accessibilityRole="button">
+              <View style={styles.iconBox}><MaterialCommunityIcons name="message-text-outline" size={22} color={ink} /></View>
+              <Text style={[styles.rowText, { color: ink }]}>Feedback</Text>
             </Pressable>
           </View>
 

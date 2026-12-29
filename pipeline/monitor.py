@@ -9,7 +9,7 @@ No state is stored: the timing works from how long the problem has lasted.
 If GitHub Actions itself is down this check can't run either, but GitHub emails failed runs on its own.
 Sends from the app Gmail to ALERT_EMAIL (default: the app Gmail itself). Run: python monitor.py
 """
-import os, sys
+import html, os, sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -76,10 +76,43 @@ def due(problem, now):
     return over < timedelta(hours=1) or (over.total_seconds() // 3600) % 24 == 0
 
 
+def forward_feedback(db):
+    """New feedback sent from the app's menu: email it to the app Gmail (one email per message, so a reply goes
+    straight back to the person), then mark it as forwarded. Quietly does nothing until the table exists."""
+    try:
+        rows = (db.table("feedback").select("id,created_at,email,topic,message,app_version")
+                .is_("forwarded_at", "null").order("created_at").limit(20).execute().data)
+    except Exception:
+        return
+    if not rows:
+        return
+    mailer = Mailer()
+    if not mailer.ready:
+        print("No SMTP settings, can't forward feedback.")
+        return
+    to = os.getenv("ALERT_EMAIL", "").strip() or mailer.user
+    sent = 0
+    for r in rows:
+        who = r.get("email") or "no email given (signed out)"
+        text = (f"{r['topic']}\nFrom: {who}\nApp version: {r.get('app_version') or '?'}\nSent: {r['created_at'][:16]} UTC\n\n{r['message']}\n")
+        html_body = (f"<p><b>{html.escape(r['topic'])}</b><br>From: {html.escape(who)}<br>App version: {html.escape(r.get('app_version') or '?')}"
+                     f"<br>Sent: {html.escape(r['created_at'][:16])} UTC</p><p style='white-space:pre-wrap'>{html.escape(r['message'])}</p>")
+        try:
+            mailer.send(to, f"CyberSid feedback: {r['topic']}", text, html_body, reply_to=r.get("email"))
+            db.table("feedback").update({"forwarded_at": datetime.now(timezone.utc).isoformat()}).eq("id", r["id"]).execute()
+            sent += 1
+        except Exception as ex:
+            print(f"::warning title=Feedback not forwarded::{str(ex)[:150]}")
+            break
+    mailer.close()
+    print(f"Forwarded {sent} feedback message(s)")
+
+
 def main():
     from supabase import create_client
     now = datetime.now(timezone.utc)
     db = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+    forward_feedback(db)
     problems = check(db, now)
     for p in problems:
         print(f"PROBLEM: {p[3]}")
