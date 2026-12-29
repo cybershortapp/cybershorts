@@ -44,7 +44,26 @@ export function useAccount() {
     },
     () => state,
   );
-  return { ...s, user: who(s.session) };
+  const base = who(s.session);
+  const meta = (s.session?.user.user_metadata ?? {}) as { display_name?: string; profile_done?: boolean };
+  return {
+    ...s,
+    // the name they chose in setup (or later in Account), else Google's
+    user: base ? { ...base, name: meta.display_name || base.name } : null,
+    // first sign-in: they choose their name and picture before anything else
+    needsSetup: !!s.session && !meta.profile_done,
+  };
+}
+
+/** Save the name they want shown (and mark setup as done). Kept with the sign-in itself, so it follows them. */
+export async function saveProfile(change: { name?: string; done?: boolean }) {
+  const data: Record<string, unknown> = {};
+  if (change.name !== undefined) data.display_name = change.name.trim().slice(0, 40);
+  if (change.done) data.profile_done = true;
+  if (state.avatar) data.avatar = state.avatar;
+  const { data: res, error } = await account.auth.updateUser({ data });
+  if (error) throw new Error('Could not save. Check your connection and try again.');
+  if (res.user && state.session) set({ session: { ...state.session, user: res.user } });
 }
 
 const union = (a: string[], b: string[]) => [...a, ...b.filter((x) => !a.includes(x))];
@@ -61,7 +80,12 @@ async function pullAndMerge(session: Session) {
     if (!mine) clearLocal(); // someone else's saved stories, picture and course progress never carry over
     await AsyncStorage.setItem(OWNER_KEY, uid).catch(() => {});
     const { data, error } = await account.from('account_settings').select('saved,prefs,avatar').eq('user_id', uid).maybeSingle();
-    if (error) return; // table not created yet: stay on the phone's copy
+    if (error) {
+      // settings table not created yet: the picture still comes back from the sign-in itself
+      const a = (session.user.user_metadata as { avatar?: string } | undefined)?.avatar;
+      if (a) set({ avatar: a });
+      return;
+    }
     const remote = (data ?? {}) as { saved?: string[]; prefs?: { products?: string[]; terms?: string[]; region?: string }; avatar?: string | null };
     const saved = union(getSaved(), Array.isArray(remote.saved) ? remote.saved : []).slice(0, 1000);
     if (saved.join() !== getSaved().join()) setSaved(saved);
@@ -71,9 +95,11 @@ async function pullAndMerge(session: Session) {
     const terms = union(p.terms, rp.terms ?? []);
     const region = (p.region || rp.region || '') as typeof p.region;
     if (products.join() !== p.products.join() || terms.join() !== p.terms.join() || region !== p.region) setPrefs({ products, terms, region });
-    if (remote.avatar) {
-      set({ avatar: remote.avatar });
-      AsyncStorage.setItem(AVATAR_KEY, remote.avatar).catch(() => {});
+    const metaAvatar = (session.user.user_metadata as { avatar?: string } | undefined)?.avatar;
+    const pick = remote.avatar || metaAvatar;
+    if (pick) {
+      set({ avatar: pick });
+      AsyncStorage.setItem(AVATAR_KEY, pick).catch(() => {});
     }
     await push();
   } catch {}
@@ -103,6 +129,7 @@ export function setAvatar(id: string) {
   set({ avatar: id });
   AsyncStorage.setItem(AVATAR_KEY, id).catch(() => {});
   pushSoon();
+  if (state.session) account.auth.updateUser({ data: { avatar: id } }).catch(() => {});
 }
 
 let started = false;

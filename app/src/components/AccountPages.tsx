@@ -1,9 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { signOut } from '../lib/account';
-import { setAvatar, useAccount } from '../lib/sync';
+import { saveProfile, setAvatar, useAccount } from '../lib/sync';
 import { F, useTheme } from '../theme';
 import { Avatar, AVATARS } from './Brand';
 
@@ -15,6 +16,24 @@ export function AccountPages({ page, onClose, onPage }: { page: 'account' | 'ava
   const cols = width >= 600 ? 5 : 3;
   const cell = Math.floor((Math.min(width, 640) - 32 - (cols - 1) * 12) / cols);
   const card = C.dark ? '#161E2E' : '#FFFFFF';
+  // the name shown in the menu: change it here any time
+  const [name, setName] = useState(user?.name ?? '');
+  const [saving, setSaving] = useState<'' | 'busy' | 'saved' | 'error'>('');
+  useEffect(() => {
+    if (page === 'account') {
+      setName(user?.name ?? '');
+      setSaving('');
+    }
+  }, [page]); // eslint-disable-line react-hooks/exhaustive-deps
+  const saveName = async () => {
+    setSaving('busy');
+    try {
+      await saveProfile({ name });
+      setSaving('saved');
+    } catch {
+      setSaving('error');
+    }
+  };
 
   return (
     <Modal visible={page !== null} animationType="slide" onRequestClose={onClose} presentationStyle="fullScreen">
@@ -59,6 +78,33 @@ export function AccountPages({ page, onClose, onPage }: { page: 'account' | 'ava
                 <Text style={[styles.body, { color: C.muted }]} numberOfLines={1}>{user?.email}</Text>
                 <Text style={[styles.small, { color: C.muted, marginTop: 4 }]}>Signed in with Google</Text>
               </View>
+            </View>
+            <View style={{ gap: 6 }}>
+              <Text style={[styles.label, { color: C.text, fontFamily: F.head, fontSize: 14 }]}>Your name</Text>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                <TextInput
+                  value={name}
+                  onChangeText={(v) => {
+                    setName(v);
+                    setSaving('');
+                  }}
+                  maxLength={40}
+                  autoCapitalize="words"
+                  autoCorrect={false}
+                  style={[styles.input, { color: C.text, borderColor: C.border, backgroundColor: card }]}
+                  accessibilityLabel="Your name"
+                />
+                <Pressable
+                  onPress={saveName}
+                  disabled={name.trim().length < 2 || name.trim() === (user?.name ?? '') || saving === 'busy'}
+                  style={[styles.save, { backgroundColor: C.brand, opacity: name.trim().length < 2 || name.trim() === (user?.name ?? '') ? 0.4 : 1 }]}
+                  accessibilityRole="button"
+                >
+                  {saving === 'busy' ? <ActivityIndicator color="#FFFFFF" /> : <Text style={[styles.btnText, { color: '#FFFFFF' }]}>Save</Text>}
+                </Pressable>
+              </View>
+              {saving === 'saved' && <Text style={[styles.small, { color: '#0F6E3E' }]}>Saved.</Text>}
+              {saving === 'error' && <Text style={[styles.small, { color: '#B42318' }]}>Could not save. Check your connection and try again.</Text>}
             </View>
             <Text style={[styles.body, { color: C.text }]}>
               Your saved stories, the products you follow, your course progress and your certificate are kept with this account, so they come back when you sign in on any phone.
@@ -107,4 +153,6 @@ const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 16, borderWidth: 1 },
   btn: { borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
   btnText: { fontFamily: F.label, fontSize: 14.5 },
+  input: { flex: 1, height: 46, borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, fontFamily: F.medium, fontSize: 15.5 },
+  save: { borderRadius: 12, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
 });

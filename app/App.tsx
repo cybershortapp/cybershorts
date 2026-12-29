@@ -50,6 +50,7 @@ import { AccountPages } from './src/components/AccountPages';
 import { AcademyHome } from './src/components/AcademyHome';
 import { AcademyLogo } from './src/components/Brand';
 import { Menu } from './src/components/Menu';
+import { ProfileSetup } from './src/components/ProfileSetup';
 import { SearchList } from './src/components/SearchList';
 import { handleBack } from './src/lib/back';
 import { Preferences } from './src/components/Preferences';
@@ -760,6 +761,7 @@ function Main() {
             <Academy key={courseStart ?? 'course'} backRef={academyBack} start={courseStart} onClose={() => setView('academy')} />
           </View>
         )}
+        <ProfileSetup />
       </SafeAreaView>
     );
   }
@@ -810,6 +812,7 @@ function Main() {
       </View>
       {menu}
       {accountPages}
+      <ProfileSetup />
     </SafeAreaView>
   );
 }

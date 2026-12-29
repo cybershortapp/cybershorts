@@ -7,6 +7,7 @@ import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import html from '../academy/psfHtml';
 import signature from '../academy/signature';
 import { account, signInWithGoogle, signOut, who } from '../lib/account';
+import { buzz } from '../lib/buzz';
 import { getDataOwner } from '../lib/sync';
 
 /**
@@ -29,12 +30,75 @@ const RPC = new Set([
 const SAFE_LINK = /^https:\/\/(www\.linkedin\.com|cybersid\.co\.uk)\//;
 
 type Done = Record<string, number>;
+
+/**
+ * Vibrations for the course (Dec 2026). The page itself stays unchanged: this script, added before it loads,
+ * watches it and asks the app for a haptic at the right moments. iPhones ignore the web vibrate call, so
+ * that is passed to the app too.
+ *  - a light tick on every tap of a button, option or message
+ *  - success / error when an answer is marked right or wrong (green or red feedback), a softer one otherwise
+ *  - an error buzz when something locked or a wrong part is tapped (the page's shake)
+ *  - ticks while the big numbers count up
+ */
+const HAPTICS = `(function(){
+  var send=function(k){try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'buzz',k:k}))}catch(e){}};
+  try{navigator.vibrate=function(){send('wrong');return true}}catch(e){}
+  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button,.opt,.sms,.pch,.ph-b,a');if(b&&!b.disabled)send('tick')},true);
+  var lastFb='';
+  var watch=function(){
+    var fb=document.getElementById('fb');
+    if(fb&&fb.innerHTML!==lastFb){lastFb=fb.innerHTML;if(lastFb){send(lastFb.indexOf('--c:var(--sg)')>=0?'right':lastFb.indexOf('--c:var(--vm)')>=0?'wrong':'soft')}}
+  };
+  var seenCount=null;
+  new MutationObserver(function(ms){
+    watch();
+    ms.forEach(function(m){
+      if(m.type==='attributes'&&m.attributeName==='class'&&m.target.classList&&m.target.classList.contains('shake')&&!(m.oldValue||'').match(/\\bshake\\b/))send('wrong');
+    });
+    var c=document.querySelector('#slide [data-count]');
+    if(c&&c!==seenCount){seenCount=c;send('count')}
+  }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+})();true;`;
 type Msg = { id?: number; t: string; fn?: string; args?: Record<string, unknown>; done?: Done; html?: string; url?: string };
 
 export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject<() => boolean>; onClose: () => void; start?: 'check' }) {
   const web = useRef<WebView<object>>(null); // WebView's own typings need a props type here
   const [boot, setBoot] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lessonsDone = useRef(-1); // -1 until the first progress message, so opening the course doesn't buzz
+  const lastBuzz = useRef(0);
+  const lastKind = useRef('');
+  const counting = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(() => () => {
+    if (counting.current) clearInterval(counting.current);
+  }, []);
+  const haptic = (k?: string) => {
+    const now = Date.now();
+    if (k === 'count') {
+      // ticks while the number climbs (it takes about 1.6 seconds), then a firmer one as it lands
+      if (counting.current) clearInterval(counting.current);
+      let n = 0;
+      counting.current = setInterval(() => {
+        n++;
+        if (n >= 12) {
+          if (counting.current) clearInterval(counting.current);
+          counting.current = null;
+          buzz.medium();
+        } else buzz.tick();
+      }, 120);
+      return;
+    }
+    // a tap is often followed by its result: let the result through, but not two of the same in a row
+    if (now - lastBuzz.current < 60 && k === 'tick') return;
+    // one tap can raise the same signal twice (a shake and the page's own vibrate): buzz once
+    if (k === lastKind.current && now - lastBuzz.current < 300) return;
+    lastBuzz.current = now;
+    lastKind.current = k ?? 'tick';
+    if (k === 'right') buzz.right();
+    else if (k === 'wrong') buzz.wrong();
+    else if (k === 'soft') buzz.soft();
+    else buzz.tick();
+  };
 
   const js = (code: string) => web.current?.injectJavaScript(`${code};true;`);
   const reply = (id: number | undefined, ok: boolean, data: unknown) =>
@@ -42,7 +106,7 @@ export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject
 
   // who is signed in, before the page starts (no tokens go to the page)
   useEffect(() => {
-    account.auth.getSession().then(({ data }) => setBoot(`window.__PSF_AUTH=${JSON.stringify(who(data.session))};window.__PSF_SIG=${JSON.stringify(signature)};true;`));
+    account.auth.getSession().then(({ data }) => setBoot(`window.__PSF_AUTH=${JSON.stringify(who(data.session))};window.__PSF_SIG=${JSON.stringify(signature)};document.addEventListener('DOMContentLoaded',function(){${HAPTICS}});true;`));
   }, []);
 
   // hardware back: the course's own Back first; leave the Academy only when the page has nowhere to go back to
@@ -98,7 +162,14 @@ export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject
       return;
     }
     try {
-      if (m.t === 'progress' && m.done) return saveProgress(m.done);
+      if (m.t === 'buzz') return haptic((m as { k?: string }).k);
+      if (m.t === 'progress' && m.done) {
+        // a lesson just finished: a little celebration
+        const n = Object.keys(m.done).length;
+        if (lessonsDone.current >= 0 && n > lessonsDone.current) buzz.right();
+        lessonsDone.current = n;
+        return saveProgress(m.done);
+      }
       if (m.t === 'back') return void (!(m as { handled?: boolean }).handled && onClose());
       if (m.t === 'signin') {
         const s = await signInWithGoogle();
@@ -112,6 +183,11 @@ export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject
       if (m.t === 'rpc' && m.fn && RPC.has(m.fn)) {
         const { data, error } = await account.rpc(m.fn, m.args ?? {});
         if (error) return reply(m.id, false, friendly(error.message));
+        if (m.fn === 'academy_issue_certificate') {
+          // passed and certified: the biggest moment gets the biggest buzz
+          buzz.right();
+          setTimeout(() => buzz.thump(), 350);
+        }
         return reply(m.id, true, data);
       }
       if (m.t === 'pdf' && m.html) {
