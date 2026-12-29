@@ -8,7 +8,7 @@ import html from '../academy/psfHtml';
 import signature from '../academy/signature';
 import { account, signInWithGoogle, signOut, who } from '../lib/account';
 import { buzz } from '../lib/buzz';
-import { getDataOwner } from '../lib/sync';
+import { getDataOwner, openProfileSetup } from '../lib/sync';
 
 /**
  * CyberSid Academy: the free PSF course, bundled with the app so it works offline.
@@ -173,6 +173,7 @@ export function Academy({ backRef, onClose, start }: { backRef: MutableRefObject
       if (m.t === 'back') return void (!(m as { handled?: boolean }).handled && onClose());
       if (m.t === 'signin') {
         const s = await signInWithGoogle();
+        openProfileSetup(); // first time for this account: name and picture next
         reply(m.id, true, who(s));
         return syncFromAccount();
       }

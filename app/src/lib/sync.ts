@@ -27,8 +27,8 @@ function clearLocal() {
   AsyncStorage.multiRemove([AVATAR_KEY, 'psf-progress']).catch(() => {});
 }
 
-type State = { session: Session | null; avatar: string; ready: boolean };
-let state: State = { session: null, avatar: DEFAULT_AVATAR, ready: false };
+type State = { session: Session | null; avatar: string; ready: boolean; setupNow: boolean };
+let state: State = { session: null, avatar: DEFAULT_AVATAR, ready: false, setupNow: false };
 const listeners = new Set<() => void>();
 const set = (change: Partial<State>) => {
   state = { ...state, ...change };
@@ -50,16 +50,24 @@ export function useAccount() {
     ...s,
     // the name they chose in setup (or later in Account), else Google's
     user: base ? { ...base, name: meta.display_name || base.name } : null,
-    // first sign-in: they choose their name and picture before anything else
-    needsSetup: !!s.session && !meta.profile_done,
+    // profile setup is offered right after they sign in (or when they tap "Finish your profile"),
+    // never by itself when the app opens
+    needsSetup: !!s.session && !meta.profile_done && s.setupNow,
+    profileDone: !!meta.profile_done,
   };
 }
+
+/** Show the profile setup now: called after a sign-in the person just did, or from "Finish your profile". */
+export const openProfileSetup = () => set({ setupNow: true });
 
 /** Save the name they want shown (and mark setup as done). Kept with the sign-in itself, so it follows them. */
 export async function saveProfile(change: { name?: string; done?: boolean }) {
   const data: Record<string, unknown> = {};
   if (change.name !== undefined) data.display_name = change.name.trim().slice(0, 40);
-  if (change.done) data.profile_done = true;
+  if (change.done) {
+    data.profile_done = true;
+    set({ setupNow: false });
+  }
   if (state.avatar) data.avatar = state.avatar;
   const { data: res, error } = await account.auth.updateUser({ data });
   if (error) throw new Error('Could not save. Check your connection and try again.');
@@ -147,6 +155,7 @@ export function useAccountSync() {
       const wasIn = !!state.session;
       set({ session, ready: true });
       if (event === 'SIGNED_OUT') {
+        set({ setupNow: false });
         // signed out: the account keeps everything; the phone goes back to a clean, signed-out state
         clearLocal();
         AsyncStorage.setItem(OWNER_KEY, 'guest').catch(() => {});

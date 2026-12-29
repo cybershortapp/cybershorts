@@ -8,7 +8,7 @@ import { ActivityIndicator, Animated, Easing, Linking, Pressable, ScrollView, St
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { signInWithGoogle, signOut } from '../lib/account';
-import { useAccount } from '../lib/sync';
+import { openProfileSetup, useAccount } from '../lib/sync';
 import { F, useTheme } from '../theme';
 import { AcademyLogo, Avatar, GoogleG } from './Brand';
 
@@ -37,7 +37,7 @@ export function Menu({ open, onClose, onAcademy, onSaved, onPrefs, onAccount, on
   const W = Math.round(Math.min(360, Math.max(232, width * 0.56)));
   const slide = useRef(new Animated.Value(0)).current;
   const [shown, setShown] = useState(open);
-  const { session, user, avatar } = useAccount();
+  const { session, user, avatar, profileDone } = useAccount();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [lessons, setLessons] = useState(0);
@@ -62,6 +62,7 @@ export function Menu({ open, onClose, onAcademy, onSaved, onPrefs, onAccount, on
     setProblem('');
     try {
       await signInWithGoogle();
+      openProfileSetup(); // first time for this account: name and picture next
     } catch (e) {
       setProblem(e instanceof Error ? e.message : 'Sign-in did not finish. Please try again.');
     } finally {
@@ -106,6 +107,11 @@ export function Menu({ open, onClose, onAcademy, onSaved, onPrefs, onAccount, on
                 <View>
                   <Text style={[styles.name, { color: ink }]} numberOfLines={1}>{user.name || 'Your account'}</Text>
                   <Text style={[styles.small, { color: C.muted }]} numberOfLines={1}>{user.email}</Text>
+                  {!profileDone && (
+                    <Pressable onPress={go(openProfileSetup)} hitSlop={6} accessibilityRole="button" style={{ marginTop: 6 }}>
+                      <Text style={[styles.small, { color: C.brandDark, fontFamily: F.label }]}>Finish your profile</Text>
+                    </Pressable>
+                  )}
                 </View>
                 <View style={styles.twoBtns}>
                   <Pressable onPress={go(onAccount)} style={[styles.softBtn, { backgroundColor: C.dark ? '#1E2638' : '#EEF1F6' }]} accessibilityRole="button">
